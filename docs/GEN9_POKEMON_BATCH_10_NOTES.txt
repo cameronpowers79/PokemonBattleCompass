@@ -1,0 +1,15 @@
+GEN IX POKEMON BATCH 10 — 2026-12-08
+
+Adds 15 species/form records: Tandemaus, Maushold, three Paldean Tauros breeds, Hoppip/Skiploom/Jumpluff, Fletchling/Fletchinder/Talonflame, Houndour/Houndoom, Yungoos/Gumshoos. Eight new Paldea Journey acquisition plans.
+
+Source: base-game Scarlet/Violet-specific RotomLabs species pages, plus Serebii's Maushold level-up form details. Original 209 Galar Journey records preserved. No production Python code changed.
+
+Stats and abilities verified for all; level-up learnsets transcribed. Maushold level-up coverage was cross-checked with the complete Serebii Scarlet/Violet listing; TM compatibility is not populated for this batch. Fletchinder evolution-specific Flame Charge is included. Egg moves and post-launch TMs excluded.
+
+Paldean Tauros Combat available in both games, Blaze Scarlet only, Aqua Violet only; all three have distinct type and learnset records. Our default Maushold form is Family of Four; cosmetic Family of Three is not a separate stat entry.
+
+All acquisition traversal requirements explicitly unverified. Area danger remains an on-demand UI calculation, not JSON data. Houndour's selected recommended acquisition is its verified wild location South Province (Area Four); its Inlet Grotto story encounter is deliberately not treated as an ordinary early catchable encounter.
+
+A caveat: required_badge is derived from the highest level of the acquisition span; the active Gen IX rules interpret it as catch penalty/obedience guidance, not a hard capture prohibition.
+
+References: https://rotomlabs.net/dex/scarlet-violet/{species} and https://www.serebii.net/pokedex-sv/maushold/

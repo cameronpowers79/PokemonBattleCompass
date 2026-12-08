@@ -1,0 +1,10 @@
+GEN IX POKÉMON BATCH 18 — 2026-12-08
+15 species: Drifloon/Drifblim, Flabébé/Floette/Florges (representative Red Flower form), Torkoal, Numel/Camerupt, Bronzor/Bronzong, Axew/Fraxure/Haxorus, Mankey/Primeape. Seven new Paldea Journey acquisition plans (Mankey -> existing Annihilape).
+
+IMPORTANT DATA QUALITY: This batch contains verified base stats and ability eligibility plus VERIFIED BUT PARTIAL Scarlet/Violet level-up move lists for some species (particularly Drifblim, Floette/Flabébé, Numel/Camerupt, Fraxure/Haxorus, Primeape). TM compatibility is intentionally incomplete. Do NOT mark these entries recommendation-ready or interpret partial move lists as exhaustive. The dedicated learnset-completion milestone must complete them before Gen IX recommendations are enabled. No egg moves or DLC TMs were added.
+
+Shared-stat lookup: exact Gen VIII base-stat IDs reused when available; do not duplicate. All 209 Galar Journey plans preserved. Acquisition locations and source-verified levels entered; Bronzor levels explicitly unverified. Traversal unverified. Flabébé Red Flower is the representative artwork/typing, without support for the other cosmetic flower colors.
+
+Sources: Scarlet/Violet species pages at https://rotomlabs.net/dex/scarlet-violet/; for flower forms https://rotomlabs.net/dex/scarlet-violet/flabebe/red-flower and corresponding Floette/Florges pages. Drifloon is Scarlet-exclusive in base game.
+
+Numel acquisition correction: base-game wild West Province Area One verified on Serebii; no unverified levels filled. Evolve Numel to Camerupt at Level 33.

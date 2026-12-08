@@ -1,0 +1,415 @@
+pokemon_id,recorded_moves,recorded_tm_moves,level_up_verified,evolution_verified,tm_verified,other_methods_verified,ready_for_recommendations,review_status,notes
+abomasnow,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+alomomola,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+altaria,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+amoonguss,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+ampharos,20,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+annihilape,19,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+appletun,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+applin,2,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+arboliva,45,32,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+arcanine,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+arctibax,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+armarouge,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+arrokuda,10,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+avalugg,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+axew,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+azumarill,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+azurill,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+bagon,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+banette,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+barboach,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+barraskewda,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+basculin,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+baxcalibur,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+beartic,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+bellibolt,39,28,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+bergmite,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+bisharp,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+blissey,20,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+bombirdier,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+bonsly,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+bounsweet,9,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+brambleghast,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+bramblin,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+braviary,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+breloom,19,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+bronzong,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+bronzor,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+brute_bonnet,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+bruxish,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+buizel,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+cacnea,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+cacturne,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+camerupt,2,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+capsakid,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+carkol,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+ceruledge,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+cetitan,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+cetoddle,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+chansey,20,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+charcadet,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+chewtle,9,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+chi-yu,18,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+chien-pao,19,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+clauncher,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+clawitzer,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+clodsire,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+cloyster,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+coalossal,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+combee,4,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+copperajah,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+corviknight,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+corvisquire,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+crabominable,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+crabrawler,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+croagunk,9,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+crocalor,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+cryogonal,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+cubchoo,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+cufant,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+cyclizar,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+dachsbun,45,34,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+dedenne,5,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+deerling,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+deino,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+delibird,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+diglett,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+ditto,1,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+dolliv,31,22,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+dondozo,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+donphan,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+dragalge,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+dragapult,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+dragonair,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+dragonite,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+drakloak,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+dratini,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+drednaw,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+dreepy,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+drifblim,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+drifloon,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+drowzee,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+dudunsparce,3,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+dugtrio,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+dunsparce,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+eelektrik,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+eelektross,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+eevee,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+eiscue,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+electrode,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+espathra,22,8,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+espeon,5,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+falinks,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+farigiraf,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+fidough,40,29,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+finizen,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+finneon,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+flaaffy,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+flabebe,4,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+flamigo,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+flapple,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+flareon,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+fletchinder,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+fletchling,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+flittle,15,8,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+floatzel,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+floette,4,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+floragato,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+florges,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+flutter_mane,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+fomantis,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+foongus,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+forretress,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+fraxure,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+frigibax,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+froslass,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+frosmoth,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+fuecoco,33,22,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gabite,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gallade,33,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+garchomp,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gardevoir,21,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+garganacl,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+gastly,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gastrodon,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+gengar,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gholdengo,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gible,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gimmighoul,2,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+girafarig,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+glaceon,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+glalie,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+glimmet,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+glimmora,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gogoat,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+golduck,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+goodra,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+goomy,9,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gothita,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+gothitelle,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+gothorita,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+grafaiai,48,39,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+great_tusk,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+greavard,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+greedent,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+grimer,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+grimmsnarl,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+growlithe,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+grumpig,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gulpin,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gumshoos,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+gyarados,19,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+happiny,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+hariyama,19,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+hatenna,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+hatterene,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+hattrem,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+haunter,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+hawlucha,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+haxorus,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+heracross,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+hippopotas,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+hippowdon,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+honchkrow,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+hoppip,18,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+houndoom,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+houndour,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+houndstone,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+hydreigon,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+hypno,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+igglybuff,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+impidimp,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+indeedee-female,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+indeedee-male,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+iron_bundle,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+iron_hands,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+iron_jugulis,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+iron_moth,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+iron_thorns,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+iron_treads,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+iron_valiant,18,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+jigglypuff,20,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+jolteon,5,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+jumpluff,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+kilowattrel,41,31,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+kingambit,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+kirlia,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+klawf,15,2,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+klefki,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+komala,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+koraidon,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+kricketot,4,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+kricketune,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+krokorok,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+krookodile,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+larvesta,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+larvitar,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+leafeon,5,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+lechonk,35,26,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+lilligant,20,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+litleo,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+lokix,45,30,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+lucario,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+lumineon,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+lurantis,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+luvdisc,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+luxio,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+luxray,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+lycanroc,9,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+mabosstiff,45,33,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+magikarp,3,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+magnemite,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+magneton,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+magnezone,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+makuhita,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+mankey,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+mareanie,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+mareep,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+marill,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+maschiff,39,28,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+masquerain,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+maushold,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+medicham,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+meditite,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+meowscarada,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+meowth,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+mimikyu,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+miraidon,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+misdreavus,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+mismagius,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+morgrem,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+mudbray,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+mudsdale,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+muk,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+murkrow,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+nacli,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+naclstack,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+noibat,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+noivern,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+numel,2,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+nymble,29,19,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+oinkologne-female,42,32,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+oinkologne-male,42,32,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+oranguru,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+oricorio,4,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+orthworm,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+pachirisu,5,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+palafin,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+palafin-hero,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+palossand,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+passimian,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+pawmi,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+pawmo,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+pawmot,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+pawniard,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+pelipper,18,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+persian,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+petilil,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+phanpy,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+pichu,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+pikachu,20,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+pincurchin,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+pineco,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+polteageist,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+primeape,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+psyduck,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+pupitar,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+pyroar,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+quaquaval,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+quaxly,35,26,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+quaxwell,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+qwilfish,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+rabsca,31,17,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+raichu,21,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+ralts,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+rellor,28,22,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+revavroom,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+riolu,2,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+roaring_moon,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+rockruff,2,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+rolycoly,10,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+rookidee,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+rotom,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+rotom-fan,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+rotom-frost,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+rotom-heat,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+rotom-mow,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+rotom-wash,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+rufflet,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+sableye,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+salamence,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+salandit,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+salazzle,20,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+sandaconda,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+sandile,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+sandy_shocks,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+sandygast,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+sawsbuck,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+scatterbug,4,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+scizor,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+scovillain,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+scream_tail,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+scyther,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+seviper,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+shelgon,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+shellder,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+shellos,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+shinx,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+shroodle,41,32,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+shroomish,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+shuppet,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+silicobra,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+sinistea,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+skeledirge,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+skiddo,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+skiploom,18,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+skrelp,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+skuntank,7,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+skwovet,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+slaking,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+slakoth,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+sliggoo,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+slither_wing,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+slowbro,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+slowking,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+slowpoke,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+smoliv,31,22,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+sneasel,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+snom,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+snorunt,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+snover,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+spewpa,2,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+spidops,50,36,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+spiritomb,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+spoink,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+sprigatito,40,32,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+squawkabilly-blue,39,29,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+squawkabilly-green,39,29,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+squawkabilly-white,39,29,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+squawkabilly-yellow,39,29,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+stantler,5,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+staraptor,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+staravia,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+starly,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+steenee,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+stonjourner,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+stunky,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+sudowoodo,18,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+sunflora,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+sunkern,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+surskit,10,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+swablu,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+swalot,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+sylveon,5,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tadbulb,36,26,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+talonflame,16,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tandemaus,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tarountula,39,26,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tatsugiri,12,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tauros_paldea_aqua,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tauros_paldea_blaze,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tauros_paldea_combat,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+teddiursa,5,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+ting-lu,18,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tinkatink,31,17,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tinkaton,31,16,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tinkatuff,25,11,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+toedscool,17,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+toedscruel,22,6,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+torkoal,18,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+toxapex,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+toxel,4,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+toxicroak,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+toxtricity,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+toxtricity-low-key,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tropius,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+tsareena,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+tynamo,0,0,False,False,False,False,False,EMPTY,Batch 25: move data not yet populated; requires full verification
+tyranitar,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+umbreon,5,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+ursaring,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+vaporeon,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+varoom,15,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+veluza,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+venomoth,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+venonat,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+vespiquen,19,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+vigoroth,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+vivillon,13,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+volcarona,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+voltorb,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+wattrel,38,28,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+weavile,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+whiscash,8,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+wigglytuff,21,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+wiglett,17,7,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+wingull,11,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+wo-chien,18,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+wooper-paldea,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+wugtrio,26,16,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+yungoos,14,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+zangoose,6,0,False,False,False,False,False,INCOMPLETE_OR_UNVERIFIED,Existing moves are not certified exhaustive
+zoroark,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+zorua,0,0,False,False,False,False,False,EMPTY,Missing all move entries
+zweilous,0,0,False,False,False,False,False,EMPTY,"Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."

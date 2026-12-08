@@ -65,3 +65,23 @@ def role_base_stats(pokemon: dict, role: str) -> dict[str, int] | None:
     if role == 'defense':
         return dict(max(profiles, key=lambda p: p[1]['HP'] * (p[1]['DEF'] + p[1]['SPD']))[1])
     return dict(profiles[0][1])
+
+
+def base_stats_for_id(pokemon_id: str, *, game: str = 'Sword') -> dict[str, int] | None:
+    """Resolve existing exact species/form IDs; SV records override shared stats.
+
+    Does not infer or cross-map forms, and does not determine learnset eligibility.
+    Consumer game-context propagation is a separate integration milestone.
+    """
+    from engine.game_support import mechanics_for
+    if mechanics_for(game) == 'sv':
+        path = Path(__file__).resolve().parents[1] / 'data' / 'pokemon_base_stats_sv.json'
+        try:
+            records = json.loads(path.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            records = []
+        for row in records if isinstance(records, list) else []:
+            if row.get('pokemon_id') == pokemon_id and all(type(row.get(k)) is int for k in _KEYS):
+                return {k: row[k] for k in _KEYS}
+    stats = _rows().get(pokemon_id)
+    return dict(stats) if stats is not None else None

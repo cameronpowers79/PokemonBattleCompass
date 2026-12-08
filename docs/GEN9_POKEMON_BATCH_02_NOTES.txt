@@ -1,0 +1,43 @@
+POKÉMON BATTLE COMPASS — GEN IX SPECIES / JOURNEY BATCH 02
+December 8, 2026
+
+Scope
+- Six new National Pokédex species (Lechonk, Oinkologne, Tarountula, Spidops, Nymble, Lokix).
+- Seven distinct species/form records because Oinkologne has gender-dependent stats and abilities.
+- Three new journey acquisition family plans, for Oinkologne, Spidops, and Lokix.
+- Original 20 Batch 01 form records and eight Paldea journey plans retained.
+- Original 209 Galar journey records retained.
+
+Data files updated
+  data/pokemon_base_stats_sv.json — 27 form records (20 previous + 7)
+  data/abilities_registry_sv.json — 27 form records
+  data/learnsets_sv.json — 27 form records; seven new records contain verified level-up moves, base-game TMs, and applicable evolution moves
+  data/journey_pokemon.json — 220 plans (209 Galar + 11 Paldea)
+
+Tests
+  tests/test_gen9_catalog_batch_02.py — new seven-test batch validation
+  tests/test_gen9_catalog_batch_01.py — existing batch assertions adapted to allow catalog growth
+  tests/test_gen9_journey_acquisition.py — existing batch assertions adapted to allow journey catalog growth
+  Full automated suite: 83 tests passed.
+
+Important limitations
+- New learnset records contain verified level-up and the checked base-game TM entries; some level-up/move reminder and other non-TM acquisition nuances may still require follow-up verification prior to enabling strategy recommendations.
+- No egg moves or DLC-only TM methods are recommended. The catalog is not yet wired to UI/strategy selectors.
+- Each new acquisition record explicitly leaves traversal unverified, with empty required_traversal. Danger is not stored here.
+- Oinkologne genders have separate stats/abilities and level-up tables. They share one journey plan for Lechonk evolution.
+- No changes to production Python engine or UI code.
+
+References
+https://rotomlabs.net/dex/scarlet-violet/lechonk
+https://rotomlabs.net/dex/scarlet-violet/oinkologne/male
+https://rotomlabs.net/dex/scarlet-violet/oinkologne/female
+https://rotomlabs.net/dex/scarlet-violet/tarountula
+https://rotomlabs.net/dex/scarlet-violet/spidops
+https://rotomlabs.net/dex/scarlet-violet/nymble
+https://rotomlabs.net/dex/scarlet-violet/lokix
+https://pokemondb.net/pokedex/lechonk/moves/9
+https://pokemondb.net/pokedex/oinkologne/moves/9
+https://pokemondb.net/pokedex/tarountula/moves/9
+https://pokemondb.net/pokedex/spidops/moves/9
+https://pokemondb.net/pokedex/nymble/moves/9
+https://pokemondb.net/pokedex/lokix/moves/9

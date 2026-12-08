@@ -1,0 +1,49 @@
+POKÉMON BATTLE COMPASS — GEN IX SPECIES DATA, BATCH 01
+2026-12-08
+
+SCOPE
+- 20 confirmed base Scarlet/Violet species/forms (three starter lines, Pawmi line,
+  Nacli line, Charcadet/Armarouge/Ceruledge, Paldean Wooper and Clodsire).
+- All 20 have six base stats and normal/hidden ability eligibility.
+- Only Sprigatito, Fuecoco, and Quaxly have populated learnsets in this batch.
+  Those three contain verified base Scarlet/Violet level-up and base-game TM
+  methods; only TMs 001–171 are included to avoid post-launch DLC machines.
+- For the other 17 entries, the empty moves mapping means NOT YET RESEARCHED.
+  Do not use those incomplete learnsets for validation or strategy guidance.
+- Egg moves are excluded, consistent with Compass policy. Move-reminder and
+  evolution-specific sources still require later review for a complete roster.
+- Note that the data contract's key-set validation permits empty move maps;
+  successful structural validation does NOT indicate complete learnset coverage.
+
+NEW FILES
+- data/pokemon_base_stats_sv.json
+- data/abilities_registry_sv.json
+- data/learnsets_sv.json
+- tests/test_gen9_catalog_batch_01.py
+
+VALIDATION
+- engine.gen9_data.load_sv_catalogs(): PASSED
+- python -m unittest discover -s tests -p 'test_*.py' -q: 65 tests PASSED
+- No existing production Python code changed. No UI wiring changed.
+
+SOURCES / SCOPE
+- Pokemon Database Gen 9 base stats:
+  https://pokemondb.net/pokedex/stats/gen9
+- Individual species pages (stats and ability slots):
+  https://pokemondb.net/pokedex/sprigatito
+  https://pokemondb.net/pokedex/fuecoco
+  https://pokemondb.net/pokedex/quaxly
+  https://pokemondb.net/pokedex/charcadet
+  https://pokemondb.net/pokedex/armarouge
+  https://pokemondb.net/pokedex/ceruledge
+  https://pokemondb.net/pokedex/pawmi
+  https://pokemondb.net/pokedex/pawmo
+  https://pokemondb.net/pokedex/pawmot
+  https://pokemondb.net/pokedex/nacli
+  https://pokemondb.net/pokedex/clodsire
+  https://pokemondb.net/pokedex/wooper
+- SV learnsets shown on the species pages linked above.
+
+NEXT
+- Complete Gen IX species/form roster, then fill every learnset and distinguish
+  incomplete/verified coverage before activating recommendations.

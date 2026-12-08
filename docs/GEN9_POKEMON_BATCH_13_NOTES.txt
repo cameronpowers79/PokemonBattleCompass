@@ -1,0 +1,9 @@
+GEN IX POKEMON BATCH 13 — December 8, 2026
+
+Adds 15 returning species across seven Journey plans: Buizel/Floatzel, Psyduck/Golduck, Chewtle/Drednaw, Igglybuff/Jigglypuff/Wigglytuff, Ralts/Kirlia/Gardevoir/Gallade, Drowzee/Hypno.
+
+Source: Scarlet/Violet-specific RotomLabs pages at https://rotomlabs.net/dex/scarlet-violet/{pokemon}. Verified base stats, abilities, level-up and evolution moves, plus first-stage acquisition locations and encounter levels.
+
+TM compatibility remains pending a dedicated compatibility pass. Egg moves not included. Travel requirements remain UNVERIFIED; regional danger not stored. Galar's first 209 Journey entries unchanged.
+
+This batch includes a Gen IX-relevant Gallade ability (Sharpness), and separate Ralts branches for Gardevoir and male-only Gallade.

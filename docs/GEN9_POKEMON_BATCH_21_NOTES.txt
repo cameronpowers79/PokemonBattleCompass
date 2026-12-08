@@ -1,0 +1,9 @@
+GEN IX POKEMON BATCH 21 — December 8, 2026
+
+25 distinct base-Paldea species (#198–201, #204–212, #215–222, #224–227), plus a mechanically distinct Low Key Toxtricity form: 26 species/form records. Reuse Gen VIII stats for Ditto and Skuntank, and retain separate Gen IX abilities/learnsets for each. Toxtricity Amped uses Plus while Low Key uses Minus; nature determines form.
+
+15 new family-level Journey plans. Encounter locations use Scarlet/Violet geographic sources; levels are left NULL unless confirmed (Toxel South Province Area Four 16–23, Magnemite East Province Area Two 19–26). Traversal explicitly unverified. Stunky/Skuntank wild acquisition is Scarlet-exclusive.
+
+IMPORTANT LEARNSET STATUS: These records contain partial indicative move entries only, marked method=other and supported_for_strategy=false because exact Gen IX level-up levels and launch-era TMs have not yet been audited. They must NOT be presented as complete or enabled for strategy recommendations. No egg moves or DLC TMs included. This is STRUCTURAL coverage, not learnset completion. See RotomLabs Scarlet/Violet species pages.
+
+Sources: https://rotomlabs.net/dex/scarlet-violet and individual species links in Journey records.

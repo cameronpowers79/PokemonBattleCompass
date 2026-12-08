@@ -1,0 +1,10 @@
+GEN IX POKEMON BATCH 25 — 25 SPECIES/FORM RECORDS
+
+Includes Indeedee Male/Female, Rotom base + Heat/Wash/Frost/Fan/Mow forms, Eiscue Ice Face (no state switch modeling), Finneon/Lumineon, Bruxish, Alomomola, Skrelp/Dragalge, Clauncher/Clawitzer, Tynamo/Eelektrik/Eelektross, Mareanie/Toxapex, and Dratini/Dragonair/Dragonite.
+
+Rotom display naming: Rotom [Form] (e.g. Rotom Heat); each form has a separate form ID and its proper Electric secondary typing. Indeedee's different gender stats and abilities are separate records, as with Oinkologne. Eiscue only gets the Ice Face state as one normal species record; no in-battle transition simulation.
+
+Stat source: https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_base_stats_in_Generation_IX
+Abilities and game availability: https://www.serebii.net/pokedex-sv/ and https://rotomlabs.net/dex/scarlet-violet
+
+All 25 Gen IX learnsets intentionally empty and unverified (NOT recommendation ready). Base Scarlet/Violet move and TM completion must be performed before UI wiring. All 11 Journey plans have explicitly unverified locations, levels, and traversal. Original 209 Galar Journey records preserved; no engine/UI changes.

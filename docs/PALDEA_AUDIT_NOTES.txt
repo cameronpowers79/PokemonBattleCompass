@@ -1,0 +1,33 @@
+Pokémon Battle Compass — Milestone 0.6: Paldea Species Reconciliation
+
+READ-ONLY: no existing data or engine files modified.
+
+Install:
+  tools/audit_paldea_coverage.py
+  data/paldea_base_400.csv
+  tests/test_paldea_coverage_audit.py
+
+Run from project root:
+  python tools/audit_paldea_coverage.py --out audit_reports/paldea
+  python -m unittest discover -s tests -p "test_*.py" -v
+
+The provided audit_reports/paldea/ folder contains a snapshot of this run
+against cumulative Batch 09.
+
+Coverage logic:
+ - 400 base-game regional Dex entries, both versions.
+ - Existing species/form base stats, abilities, learnsets separately.
+ - Journey plans matched through acquire_as and evolution steps, not a
+   mistaken requirement for one Journey plan per evolved species.
+ - No assertions of learnset completeness, TM compatibility, or correctness.
+ - Does not validate artwork, which was intentionally omitted from ZIP.
+ - Gen VIII stat matches are informational only, never Gen IX completeness.
+ - Reports missing expected Paldean Tauros stat form records.
+
+Canonical roster cross-checked with:
+ https://www.serebii.net/scarletviolet/paldeapokedex.shtml
+ https://www.pokemony.com/en/pokedex/paldea
+
+Findings: Tandemaus and Maushold are missing from Gen IX catalogs.
+Additional priority: returning Pokémon missing from Gen IX catalogs.
+Complete TM/level-up verification remains a separate milestone.

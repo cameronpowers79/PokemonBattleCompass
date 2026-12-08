@@ -1,0 +1,12 @@
+MILESTONE — Gen IX Journey Acquisition Schema & Batch 01
+
+Files: data/journey_pokemon.json (appended 8 Paldea family plans), engine/gen9_acquisition.py (new), tests/test_gen9_journey_acquisition.py (new)
+
+Eight family plans represent all 20 species/forms from the initial SV base-stat batch: three starters, Pawmi line, Nacli line, both Charcadet branches, and Paldean Wooper line.
+Galar's 209 existing entries are preserved verbatim as JSON objects.
+Gen IX source verification is explicit: traversal_verified=false and required_traversal=[] indicates unknown, NOT confirmed accessible. On completing all five Titans, traversal notices disappear. Region danger is deliberately NOT persisted.
+SV required_badge remains in schema but its meaning is a warning threshold, not a hard acquisition restriction. Initial encounters are level <= 20 so the earliest recommended source has 0 badges. Encounter weights are null when no consistent reliable rate was established.
+IMPORTANT: engine/gen9_acquisition.py is a new rules/validation module, not yet integrated into My Journey UI, Planner, or progression state. Do NOT treat the existing Gen VIII hard badge filtering as valid for SV until that future wiring is changed.
+Starter gift is one-of-three per playthrough (not three simultaneous gifts). Armor family records are version-scoped to native evolution; trading can bypass this.
+Geographic traversal was NOT manually verified, so all first-batch acquisition locations are flagged unverified as agreed.
+Sources: https://www.serebii.net/scarletviolet/giftpokemon.shtml ; https://rotomlabs.net/locations/scarlet-violet/south-province/area-one ; https://rotomlabs.net/locations/scarlet-violet/south-province/area-three ; https://www.serebii.net/pokedex-sv/charcadet/ ; https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_evolutionary_line ; https://www.powerpyx.com/pokemon-scarlet-violet-auspicious-armor-location/

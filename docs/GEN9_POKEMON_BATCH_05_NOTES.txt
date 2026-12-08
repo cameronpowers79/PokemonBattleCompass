@@ -1,0 +1,40 @@
+Pokémon Battle Compass — Gen IX Pokémon Batch 05
+Date: 2026-12-08
+Scope: Base-game Scarlet/Violet only. No engine or UI code changed.
+
+Added six species records (all with base stats, ability eligibility, level-up,
+evolution where appropriate, and base-game TM learnsets):
+  #0940 Wattrel; #0941 Kilowattrel
+  #0942 Maschiff; #0943 Mabosstiff
+  #0944 Shroodle; #0945 Grafaiai
+
+Updated total: 44 species/form records, 230 journey_pokemon.json records
+(209 original Galar, 21 SV acquisition plans).
+
+Three new Journey acquisition plans:
+  Kilowattrel from Wattrel (Lv 25), West Province (Area One), Lv 14-20
+  Mabosstiff from Maschiff (Lv 30), South Province (Area Two), Lv 10-14
+  Grafaiai from Shroodle (Lv 28), South Province (Area One), Lv 5-8
+All three traversal requirements are explicitly unverified; danger is not stored.
+Required_badge is retained at 0 for these starting-level encounters.
+
+Sources used for stats, abilities, level-up learnsets, TM compatibility,
+evolution levels, and locations:
+  https://rotomlabs.net/dex/scarlet-violet/wattrel
+  https://rotomlabs.net/dex/scarlet-violet/kilowattrel
+  https://rotomlabs.net/dex/scarlet-violet/maschiff
+  https://rotomlabs.net/dex/scarlet-violet/mabosstiff
+  https://rotomlabs.net/dex/scarlet-violet/shroodle
+  https://rotomlabs.net/dex/scarlet-violet/grafaiai
+
+Original launch TM IDs 001–171 only. No DLC TMs or egg-only methods included.
+Moves are verified against the existing moves.json dictionary; no missing
+move references in this batch. The upstream site includes later DLC TMs in
+its SV tables; excluded here by TM identifier.
+
+Tests: python -m unittest discover -s tests -p 'test_*.py' -q
+Result: 102 tests pass, including seven tests in test_gen9_catalog_batch_05.py.
+
+Notes: This batch is acquisition data only; still not wired to Gen IX UI.
+No inference of traversal requirements. The current early-game recommendation
+is a verified encounter option, not a claim that alternative areas are absent.

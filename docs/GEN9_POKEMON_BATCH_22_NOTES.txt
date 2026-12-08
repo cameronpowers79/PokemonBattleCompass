@@ -1,0 +1,12 @@
+GEN IX POKEMON BATCH 22 — December 8, 2026
+
+25 returning Pokémon: Zorua/Zoroark; Sneasel/Weavile; Murkrow/Honchkrow; Gothita/Gothorita/Gothitelle; Sinistea/Polteageist; Mimikyu; Klefki; Tropius; Fomantis/Lurantis; Cacnea/Cacturne; Venonat/Venomoth; Pineco/Forretress; Scyther/Scizor; Heracross.
+
+Stats and abilities transcribed from publicly published Gen IX data in addumm/pokemon-data pokemon_dataset.csv and checked against the shared Gen VIII base stat file. Existing exact stats are reused without SV duplication. 14 new family-level Journey plans added. Zorua, Sinistea and Cacnea primary acquisition locations and levels checked against RotomLabs Paldea location pages. All remaining locations and encounter levels are deliberately marked UNVERIFIED, with no fabricated area. Traversal requirements remain unverified for all records.
+
+CRITICAL DATA-COMPLETENESS NOTICE: The 25 learnset entries have empty move dictionaries. They are NOT recommendation-ready. This is preferable to inventing learning levels or presenting undocumented moves as valid. Complete Gen IX level-up, evolution, reminder and base-game TM sources in the planned learnset verification pass. These records count as STRUCTURAL coverage only. No egg or DLC moves added.
+
+Source: https://raw.githubusercontent.com/addumm/pokemon-data/main/pokemon_dataset.csv
+Encounter source: https://rotomlabs.net/locations/scarlet-violet
+
+Indeedee was intentionally deferred for separate male/female mechanics review rather than collapsing it into one record.

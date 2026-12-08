@@ -1,0 +1,9 @@
+GEN IX POKEMON BATCH 14 — December 8, 2026
+
+15 returning species: Gastly/Haunter/Gengar, Pichu/Pikachu/Raichu, Slakoth/Vigoroth/Slaking, Diglett/Dugtrio, Meowth/Persian, Growlithe/Arcanine.
+
+Sources: each Scarlet/Violet-specific RotomLabs page (https://rotomlabs.net/dex/scarlet-violet/{pokemon}). Source-verified base stats, abilities, level-up and evolution moves, and a verified first-stage acquisition route per family.
+
+TM compatibility remains OUTSTANDING for the dedicated base-game TM pass. Egg moves excluded. Traversal requirements remain unverified. Existing 209 Galar Journey records preserved unchanged.
+
+No engine or UI changes.

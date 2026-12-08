@@ -1,0 +1,8 @@
+GEN IX BATCH 06 — ORIGINAL SCARLET/VIOLET
+16 species #0946–#0961; 8 new acquisition-family records.
+All 16 stats, abilities, and verified level-up move records added. Signature evolution moves included.
+IMPORTANT: TM learnsets are PARTIAL, not exhaustive: only source-confirmed launch-era TM entries have been added; other compatibility awaits complete TM audit. Do not mark full move coverage ready for strategy recommendations.
+No egg moves or DLC TMs. Specific traversal requirements remain unverified.
+Source: RotomLabs SV species pages https://rotomlabs.net/dex/scarlet-violet/<species> (accessed Dec 8, 2026).
+Galar Journey records unchanged.
+Testing: OK

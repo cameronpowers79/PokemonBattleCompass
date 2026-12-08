@@ -1,0 +1,3107 @@
+[
+  {
+    "pokemon_id": "alomomola",
+    "HP": 165,
+    "ATK": 75,
+    "DEF": 80,
+    "SPA": 40,
+    "SPD": 45,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "altaria",
+    "HP": 75,
+    "ATK": 70,
+    "DEF": 90,
+    "SPA": 70,
+    "SPD": 105,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "amoonguss",
+    "HP": 114,
+    "ATK": 85,
+    "DEF": 70,
+    "SPA": 85,
+    "SPD": 80,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "ampharos",
+    "HP": 90,
+    "ATK": 75,
+    "DEF": 85,
+    "SPA": 115,
+    "SPD": 90,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "annihilape",
+    "HP": 110,
+    "ATK": 115,
+    "DEF": 80,
+    "SPA": 50,
+    "SPD": 90,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "appletun",
+    "HP": 110,
+    "ATK": 85,
+    "DEF": 80,
+    "SPA": 100,
+    "SPD": 80,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "applin",
+    "HP": 40,
+    "ATK": 40,
+    "DEF": 80,
+    "SPA": 40,
+    "SPD": 40,
+    "SPE": 20
+  },
+  {
+    "pokemon_id": "arboliva",
+    "HP": 78,
+    "ATK": 69,
+    "DEF": 90,
+    "SPA": 125,
+    "SPD": 109,
+    "SPE": 39
+  },
+  {
+    "pokemon_id": "arctibax",
+    "HP": 90,
+    "ATK": 95,
+    "DEF": 66,
+    "SPA": 45,
+    "SPD": 65,
+    "SPE": 62
+  },
+  {
+    "pokemon_id": "armarouge",
+    "HP": 85,
+    "ATK": 60,
+    "DEF": 100,
+    "SPA": 125,
+    "SPD": 80,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "arrokuda",
+    "HP": 41,
+    "ATK": 63,
+    "DEF": 40,
+    "SPA": 40,
+    "SPD": 30,
+    "SPE": 66
+  },
+  {
+    "pokemon_id": "axew",
+    "HP": 46,
+    "ATK": 87,
+    "DEF": 60,
+    "SPA": 30,
+    "SPD": 40,
+    "SPE": 57
+  },
+  {
+    "pokemon_id": "azumarill",
+    "HP": 100,
+    "ATK": 50,
+    "DEF": 80,
+    "SPA": 60,
+    "SPD": 80,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "azurill",
+    "HP": 50,
+    "ATK": 20,
+    "DEF": 40,
+    "SPA": 20,
+    "SPD": 40,
+    "SPE": 20
+  },
+  {
+    "pokemon_id": "bagon",
+    "HP": 45,
+    "ATK": 75,
+    "DEF": 60,
+    "SPA": 40,
+    "SPD": 30,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "banette",
+    "HP": 64,
+    "ATK": 115,
+    "DEF": 65,
+    "SPA": 83,
+    "SPD": 63,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "barboach",
+    "HP": 50,
+    "ATK": 48,
+    "DEF": 43,
+    "SPA": 46,
+    "SPD": 41,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "basculin",
+    "HP": 70,
+    "ATK": 92,
+    "DEF": 65,
+    "SPA": 80,
+    "SPD": 55,
+    "SPE": 98
+  },
+  {
+    "pokemon_id": "baxcalibur",
+    "HP": 115,
+    "ATK": 145,
+    "DEF": 92,
+    "SPA": 75,
+    "SPD": 86,
+    "SPE": 87
+  },
+  {
+    "pokemon_id": "bellibolt",
+    "HP": 109,
+    "ATK": 64,
+    "DEF": 91,
+    "SPA": 103,
+    "SPD": 83,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "bergmite",
+    "HP": 55,
+    "ATK": 69,
+    "DEF": 85,
+    "SPA": 32,
+    "SPD": 35,
+    "SPE": 28
+  },
+  {
+    "pokemon_id": "blissey",
+    "HP": 255,
+    "ATK": 10,
+    "DEF": 10,
+    "SPA": 75,
+    "SPD": 135,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "bombirdier",
+    "HP": 70,
+    "ATK": 103,
+    "DEF": 85,
+    "SPA": 60,
+    "SPD": 85,
+    "SPE": 82
+  },
+  {
+    "pokemon_id": "bonsly",
+    "HP": 50,
+    "ATK": 80,
+    "DEF": 95,
+    "SPA": 10,
+    "SPD": 45,
+    "SPE": 10
+  },
+  {
+    "pokemon_id": "bounsweet",
+    "HP": 42,
+    "ATK": 30,
+    "DEF": 38,
+    "SPA": 30,
+    "SPD": 38,
+    "SPE": 32
+  },
+  {
+    "pokemon_id": "brambleghast",
+    "HP": 55,
+    "ATK": 115,
+    "DEF": 70,
+    "SPA": 80,
+    "SPD": 70,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "bramblin",
+    "HP": 40,
+    "ATK": 65,
+    "DEF": 30,
+    "SPA": 45,
+    "SPD": 35,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "breloom",
+    "HP": 60,
+    "ATK": 130,
+    "DEF": 80,
+    "SPA": 60,
+    "SPD": 60,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "bronzor",
+    "HP": 57,
+    "ATK": 24,
+    "DEF": 86,
+    "SPA": 24,
+    "SPD": 86,
+    "SPE": 23
+  },
+  {
+    "pokemon_id": "brute_bonnet",
+    "HP": 111,
+    "ATK": 127,
+    "DEF": 99,
+    "SPA": 79,
+    "SPD": 99,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "bruxish",
+    "HP": 68,
+    "ATK": 105,
+    "DEF": 70,
+    "SPA": 70,
+    "SPD": 70,
+    "SPE": 92
+  },
+  {
+    "pokemon_id": "buizel",
+    "HP": 55,
+    "ATK": 65,
+    "DEF": 35,
+    "SPA": 60,
+    "SPD": 30,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "cacnea",
+    "HP": 50,
+    "ATK": 85,
+    "DEF": 40,
+    "SPA": 85,
+    "SPD": 40,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "cacturne",
+    "HP": 70,
+    "ATK": 115,
+    "DEF": 60,
+    "SPA": 115,
+    "SPD": 60,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "camerupt",
+    "HP": 70,
+    "ATK": 100,
+    "DEF": 70,
+    "SPA": 105,
+    "SPD": 75,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "capsakid",
+    "HP": 50,
+    "ATK": 62,
+    "DEF": 40,
+    "SPA": 62,
+    "SPD": 40,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "carkol",
+    "HP": 80,
+    "ATK": 60,
+    "DEF": 90,
+    "SPA": 60,
+    "SPD": 70,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "ceruledge",
+    "HP": 75,
+    "ATK": 125,
+    "DEF": 80,
+    "SPA": 60,
+    "SPD": 100,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "cetitan",
+    "HP": 170,
+    "ATK": 113,
+    "DEF": 65,
+    "SPA": 45,
+    "SPD": 55,
+    "SPE": 73
+  },
+  {
+    "pokemon_id": "cetoddle",
+    "HP": 108,
+    "ATK": 68,
+    "DEF": 45,
+    "SPA": 30,
+    "SPD": 40,
+    "SPE": 43
+  },
+  {
+    "pokemon_id": "chansey",
+    "HP": 250,
+    "ATK": 5,
+    "DEF": 5,
+    "SPA": 35,
+    "SPD": 105,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "charcadet",
+    "HP": 40,
+    "ATK": 50,
+    "DEF": 40,
+    "SPA": 50,
+    "SPD": 40,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "chewtle",
+    "HP": 50,
+    "ATK": 64,
+    "DEF": 50,
+    "SPA": 38,
+    "SPD": 38,
+    "SPE": 44
+  },
+  {
+    "pokemon_id": "chi-yu",
+    "HP": 55,
+    "ATK": 80,
+    "DEF": 80,
+    "SPA": 135,
+    "SPD": 120,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "chien-pao",
+    "HP": 80,
+    "ATK": 120,
+    "DEF": 80,
+    "SPA": 90,
+    "SPD": 65,
+    "SPE": 135
+  },
+  {
+    "pokemon_id": "clauncher",
+    "HP": 50,
+    "ATK": 53,
+    "DEF": 62,
+    "SPA": 58,
+    "SPD": 63,
+    "SPE": 44
+  },
+  {
+    "pokemon_id": "clawitzer",
+    "HP": 71,
+    "ATK": 73,
+    "DEF": 88,
+    "SPA": 120,
+    "SPD": 89,
+    "SPE": 59
+  },
+  {
+    "pokemon_id": "clodsire",
+    "HP": 130,
+    "ATK": 75,
+    "DEF": 60,
+    "SPA": 45,
+    "SPD": 100,
+    "SPE": 20
+  },
+  {
+    "pokemon_id": "combee",
+    "HP": 30,
+    "ATK": 30,
+    "DEF": 42,
+    "SPA": 30,
+    "SPD": 42,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "corvisquire",
+    "HP": 68,
+    "ATK": 67,
+    "DEF": 55,
+    "SPA": 43,
+    "SPD": 55,
+    "SPE": 77
+  },
+  {
+    "pokemon_id": "crabominable",
+    "HP": 97,
+    "ATK": 132,
+    "DEF": 77,
+    "SPA": 62,
+    "SPD": 67,
+    "SPE": 43
+  },
+  {
+    "pokemon_id": "crabrawler",
+    "HP": 47,
+    "ATK": 82,
+    "DEF": 57,
+    "SPA": 42,
+    "SPD": 47,
+    "SPE": 63
+  },
+  {
+    "pokemon_id": "croagunk",
+    "HP": 48,
+    "ATK": 61,
+    "DEF": 40,
+    "SPA": 61,
+    "SPD": 40,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "crocalor",
+    "HP": 81,
+    "ATK": 55,
+    "DEF": 78,
+    "SPA": 90,
+    "SPD": 58,
+    "SPE": 49
+  },
+  {
+    "pokemon_id": "cryogonal",
+    "HP": 80,
+    "ATK": 50,
+    "DEF": 50,
+    "SPA": 95,
+    "SPD": 135,
+    "SPE": 105
+  },
+  {
+    "pokemon_id": "cubchoo",
+    "HP": 55,
+    "ATK": 70,
+    "DEF": 40,
+    "SPA": 60,
+    "SPD": 40,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "cufant",
+    "HP": 72,
+    "ATK": 80,
+    "DEF": 49,
+    "SPA": 40,
+    "SPD": 49,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "cyclizar",
+    "HP": 70,
+    "ATK": 95,
+    "DEF": 65,
+    "SPA": 85,
+    "SPD": 65,
+    "SPE": 121
+  },
+  {
+    "pokemon_id": "dachsbun",
+    "HP": 57,
+    "ATK": 80,
+    "DEF": 115,
+    "SPA": 50,
+    "SPD": 80,
+    "SPE": 95
+  },
+  {
+    "pokemon_id": "dedenne",
+    "HP": 67,
+    "ATK": 58,
+    "DEF": 57,
+    "SPA": 81,
+    "SPD": 67,
+    "SPE": 101
+  },
+  {
+    "pokemon_id": "deerling",
+    "HP": 60,
+    "ATK": 60,
+    "DEF": 50,
+    "SPA": 40,
+    "SPD": 50,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "deino",
+    "HP": 52,
+    "ATK": 65,
+    "DEF": 50,
+    "SPA": 45,
+    "SPD": 50,
+    "SPE": 38
+  },
+  {
+    "pokemon_id": "diglett",
+    "HP": 10,
+    "ATK": 55,
+    "DEF": 25,
+    "SPA": 35,
+    "SPD": 45,
+    "SPE": 95
+  },
+  {
+    "pokemon_id": "dolliv",
+    "HP": 52,
+    "ATK": 53,
+    "DEF": 60,
+    "SPA": 78,
+    "SPD": 78,
+    "SPE": 33
+  },
+  {
+    "pokemon_id": "dondozo",
+    "HP": 150,
+    "ATK": 100,
+    "DEF": 115,
+    "SPA": 65,
+    "SPD": 65,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "donphan",
+    "HP": 90,
+    "ATK": 120,
+    "DEF": 120,
+    "SPA": 60,
+    "SPD": 60,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "dragalge",
+    "HP": 65,
+    "ATK": 75,
+    "DEF": 90,
+    "SPA": 97,
+    "SPD": 123,
+    "SPE": 44
+  },
+  {
+    "pokemon_id": "dragonair",
+    "HP": 61,
+    "ATK": 84,
+    "DEF": 65,
+    "SPA": 70,
+    "SPD": 70,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "dragonite",
+    "HP": 91,
+    "ATK": 134,
+    "DEF": 95,
+    "SPA": 100,
+    "SPD": 100,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "drakloak",
+    "HP": 68,
+    "ATK": 80,
+    "DEF": 50,
+    "SPA": 60,
+    "SPD": 50,
+    "SPE": 102
+  },
+  {
+    "pokemon_id": "dratini",
+    "HP": 41,
+    "ATK": 64,
+    "DEF": 45,
+    "SPA": 50,
+    "SPD": 50,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "dreepy",
+    "HP": 28,
+    "ATK": 60,
+    "DEF": 30,
+    "SPA": 40,
+    "SPD": 30,
+    "SPE": 82
+  },
+  {
+    "pokemon_id": "drifloon",
+    "HP": 90,
+    "ATK": 50,
+    "DEF": 34,
+    "SPA": 60,
+    "SPD": 44,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "drowzee",
+    "HP": 60,
+    "ATK": 48,
+    "DEF": 45,
+    "SPA": 43,
+    "SPD": 90,
+    "SPE": 42
+  },
+  {
+    "pokemon_id": "dudunsparce",
+    "HP": 125,
+    "ATK": 100,
+    "DEF": 80,
+    "SPA": 85,
+    "SPD": 75,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "dunsparce",
+    "HP": 100,
+    "ATK": 70,
+    "DEF": 70,
+    "SPA": 65,
+    "SPD": 65,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "eelektrik",
+    "HP": 65,
+    "ATK": 85,
+    "DEF": 70,
+    "SPA": 75,
+    "SPD": 70,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "eelektross",
+    "HP": 85,
+    "ATK": 115,
+    "DEF": 80,
+    "SPA": 105,
+    "SPD": 80,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "eevee",
+    "HP": 55,
+    "ATK": 55,
+    "DEF": 50,
+    "SPA": 45,
+    "SPD": 65,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "eiscue",
+    "HP": 75,
+    "ATK": 80,
+    "DEF": 110,
+    "SPA": 65,
+    "SPD": 90,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "electrode",
+    "HP": 60,
+    "ATK": 50,
+    "DEF": 70,
+    "SPA": 80,
+    "SPD": 80,
+    "SPE": 150
+  },
+  {
+    "pokemon_id": "espathra",
+    "HP": 95,
+    "ATK": 60,
+    "DEF": 60,
+    "SPA": 101,
+    "SPD": 60,
+    "SPE": 105
+  },
+  {
+    "pokemon_id": "farigiraf",
+    "HP": 120,
+    "ATK": 90,
+    "DEF": 70,
+    "SPA": 110,
+    "SPD": 70,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "fidough",
+    "HP": 37,
+    "ATK": 55,
+    "DEF": 70,
+    "SPA": 30,
+    "SPD": 55,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "finizen",
+    "HP": 70,
+    "ATK": 45,
+    "DEF": 40,
+    "SPA": 45,
+    "SPD": 40,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "finneon",
+    "HP": 49,
+    "ATK": 49,
+    "DEF": 56,
+    "SPA": 49,
+    "SPD": 61,
+    "SPE": 66
+  },
+  {
+    "pokemon_id": "flaaffy",
+    "HP": 70,
+    "ATK": 55,
+    "DEF": 55,
+    "SPA": 80,
+    "SPD": 60,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "flabebe",
+    "HP": 44,
+    "ATK": 38,
+    "DEF": 39,
+    "SPA": 61,
+    "SPD": 79,
+    "SPE": 42
+  },
+  {
+    "pokemon_id": "flamigo",
+    "HP": 82,
+    "ATK": 115,
+    "DEF": 74,
+    "SPA": 75,
+    "SPD": 64,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "fletchinder",
+    "HP": 62,
+    "ATK": 73,
+    "DEF": 55,
+    "SPA": 56,
+    "SPD": 52,
+    "SPE": 84
+  },
+  {
+    "pokemon_id": "fletchling",
+    "HP": 45,
+    "ATK": 50,
+    "DEF": 43,
+    "SPA": 40,
+    "SPD": 38,
+    "SPE": 62
+  },
+  {
+    "pokemon_id": "flittle",
+    "HP": 30,
+    "ATK": 35,
+    "DEF": 30,
+    "SPA": 55,
+    "SPD": 30,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "floatzel",
+    "HP": 85,
+    "ATK": 105,
+    "DEF": 55,
+    "SPA": 85,
+    "SPD": 50,
+    "SPE": 115
+  },
+  {
+    "pokemon_id": "floette",
+    "HP": 54,
+    "ATK": 45,
+    "DEF": 47,
+    "SPA": 75,
+    "SPD": 98,
+    "SPE": 52
+  },
+  {
+    "pokemon_id": "floragato",
+    "HP": 61,
+    "ATK": 80,
+    "DEF": 63,
+    "SPA": 60,
+    "SPD": 63,
+    "SPE": 83
+  },
+  {
+    "pokemon_id": "florges",
+    "HP": 78,
+    "ATK": 65,
+    "DEF": 68,
+    "SPA": 112,
+    "SPD": 154,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "flutter_mane",
+    "HP": 55,
+    "ATK": 55,
+    "DEF": 55,
+    "SPA": 135,
+    "SPD": 135,
+    "SPE": 135
+  },
+  {
+    "pokemon_id": "fomantis",
+    "HP": 40,
+    "ATK": 55,
+    "DEF": 35,
+    "SPA": 50,
+    "SPD": 35,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "foongus",
+    "HP": 69,
+    "ATK": 55,
+    "DEF": 45,
+    "SPA": 55,
+    "SPD": 55,
+    "SPE": 15
+  },
+  {
+    "pokemon_id": "forretress",
+    "HP": 75,
+    "ATK": 90,
+    "DEF": 140,
+    "SPA": 60,
+    "SPD": 60,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "fraxure",
+    "HP": 66,
+    "ATK": 117,
+    "DEF": 70,
+    "SPA": 40,
+    "SPD": 50,
+    "SPE": 67
+  },
+  {
+    "pokemon_id": "frigibax",
+    "HP": 65,
+    "ATK": 75,
+    "DEF": 45,
+    "SPA": 35,
+    "SPD": 45,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "fuecoco",
+    "HP": 67,
+    "ATK": 45,
+    "DEF": 59,
+    "SPA": 63,
+    "SPD": 40,
+    "SPE": 36
+  },
+  {
+    "pokemon_id": "gabite",
+    "HP": 68,
+    "ATK": 90,
+    "DEF": 65,
+    "SPA": 50,
+    "SPD": 55,
+    "SPE": 82
+  },
+  {
+    "pokemon_id": "garchomp",
+    "HP": 108,
+    "ATK": 130,
+    "DEF": 95,
+    "SPA": 80,
+    "SPD": 85,
+    "SPE": 102
+  },
+  {
+    "pokemon_id": "garganacl",
+    "HP": 100,
+    "ATK": 100,
+    "DEF": 130,
+    "SPA": 45,
+    "SPD": 90,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "gastly",
+    "HP": 30,
+    "ATK": 35,
+    "DEF": 30,
+    "SPA": 100,
+    "SPD": 35,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "gholdengo",
+    "HP": 87,
+    "ATK": 60,
+    "DEF": 95,
+    "SPA": 133,
+    "SPD": 91,
+    "SPE": 84
+  },
+  {
+    "pokemon_id": "gible",
+    "HP": 58,
+    "ATK": 70,
+    "DEF": 45,
+    "SPA": 40,
+    "SPD": 45,
+    "SPE": 42
+  },
+  {
+    "pokemon_id": "gimmighoul",
+    "HP": 45,
+    "ATK": 30,
+    "DEF": 70,
+    "SPA": 75,
+    "SPD": 70,
+    "SPE": 10
+  },
+  {
+    "pokemon_id": "girafarig",
+    "HP": 70,
+    "ATK": 80,
+    "DEF": 65,
+    "SPA": 90,
+    "SPD": 65,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "glimmet",
+    "HP": 48,
+    "ATK": 35,
+    "DEF": 42,
+    "SPA": 105,
+    "SPD": 60,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "glimmora",
+    "HP": 83,
+    "ATK": 55,
+    "DEF": 90,
+    "SPA": 130,
+    "SPD": 81,
+    "SPE": 86
+  },
+  {
+    "pokemon_id": "gogoat",
+    "HP": 123,
+    "ATK": 100,
+    "DEF": 62,
+    "SPA": 97,
+    "SPD": 81,
+    "SPE": 68
+  },
+  {
+    "pokemon_id": "golduck",
+    "HP": 80,
+    "ATK": 82,
+    "DEF": 78,
+    "SPA": 95,
+    "SPD": 80,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "goodra",
+    "HP": 90,
+    "ATK": 100,
+    "DEF": 70,
+    "SPA": 110,
+    "SPD": 150,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "goomy",
+    "HP": 45,
+    "ATK": 50,
+    "DEF": 35,
+    "SPA": 55,
+    "SPD": 75,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "gothita",
+    "HP": 45,
+    "ATK": 30,
+    "DEF": 50,
+    "SPA": 55,
+    "SPD": 65,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "gothorita",
+    "HP": 60,
+    "ATK": 45,
+    "DEF": 70,
+    "SPA": 75,
+    "SPD": 85,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "grafaiai",
+    "HP": 63,
+    "ATK": 95,
+    "DEF": 65,
+    "SPA": 80,
+    "SPD": 72,
+    "SPE": 110
+  },
+  {
+    "pokemon_id": "great_tusk",
+    "HP": 115,
+    "ATK": 131,
+    "DEF": 131,
+    "SPA": 53,
+    "SPD": 53,
+    "SPE": 87
+  },
+  {
+    "pokemon_id": "greavard",
+    "HP": 50,
+    "ATK": 61,
+    "DEF": 60,
+    "SPA": 30,
+    "SPD": 55,
+    "SPE": 34
+  },
+  {
+    "pokemon_id": "grimer",
+    "HP": 80,
+    "ATK": 80,
+    "DEF": 50,
+    "SPA": 40,
+    "SPD": 50,
+    "SPE": 25
+  },
+  {
+    "pokemon_id": "growlithe",
+    "HP": 55,
+    "ATK": 70,
+    "DEF": 45,
+    "SPA": 70,
+    "SPD": 50,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "grumpig",
+    "HP": 80,
+    "ATK": 45,
+    "DEF": 65,
+    "SPA": 90,
+    "SPD": 110,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "gulpin",
+    "HP": 70,
+    "ATK": 43,
+    "DEF": 53,
+    "SPA": 43,
+    "SPD": 53,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "gumshoos",
+    "HP": 88,
+    "ATK": 110,
+    "DEF": 60,
+    "SPA": 55,
+    "SPD": 60,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "happiny",
+    "HP": 100,
+    "ATK": 5,
+    "DEF": 5,
+    "SPA": 15,
+    "SPD": 65,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "hariyama",
+    "HP": 144,
+    "ATK": 120,
+    "DEF": 60,
+    "SPA": 40,
+    "SPD": 60,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "hatenna",
+    "HP": 42,
+    "ATK": 30,
+    "DEF": 45,
+    "SPA": 56,
+    "SPD": 53,
+    "SPE": 39
+  },
+  {
+    "pokemon_id": "hattrem",
+    "HP": 57,
+    "ATK": 40,
+    "DEF": 65,
+    "SPA": 86,
+    "SPD": 73,
+    "SPE": 49
+  },
+  {
+    "pokemon_id": "haunter",
+    "HP": 45,
+    "ATK": 50,
+    "DEF": 45,
+    "SPA": 115,
+    "SPD": 55,
+    "SPE": 95
+  },
+  {
+    "pokemon_id": "heracross",
+    "HP": 80,
+    "ATK": 125,
+    "DEF": 75,
+    "SPA": 40,
+    "SPD": 95,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "hippopotas",
+    "HP": 68,
+    "ATK": 72,
+    "DEF": 78,
+    "SPA": 38,
+    "SPD": 42,
+    "SPE": 32
+  },
+  {
+    "pokemon_id": "honchkrow",
+    "HP": 100,
+    "ATK": 125,
+    "DEF": 52,
+    "SPA": 105,
+    "SPD": 52,
+    "SPE": 71
+  },
+  {
+    "pokemon_id": "hoppip",
+    "HP": 35,
+    "ATK": 35,
+    "DEF": 40,
+    "SPA": 35,
+    "SPD": 55,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "houndoom",
+    "HP": 75,
+    "ATK": 90,
+    "DEF": 50,
+    "SPA": 110,
+    "SPD": 80,
+    "SPE": 95
+  },
+  {
+    "pokemon_id": "houndour",
+    "HP": 45,
+    "ATK": 60,
+    "DEF": 30,
+    "SPA": 80,
+    "SPD": 50,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "houndstone",
+    "HP": 72,
+    "ATK": 101,
+    "DEF": 100,
+    "SPA": 50,
+    "SPD": 97,
+    "SPE": 68
+  },
+  {
+    "pokemon_id": "hypno",
+    "HP": 85,
+    "ATK": 73,
+    "DEF": 70,
+    "SPA": 73,
+    "SPD": 115,
+    "SPE": 67
+  },
+  {
+    "pokemon_id": "igglybuff",
+    "HP": 90,
+    "ATK": 30,
+    "DEF": 15,
+    "SPA": 40,
+    "SPD": 20,
+    "SPE": 15
+  },
+  {
+    "pokemon_id": "impidimp",
+    "HP": 45,
+    "ATK": 45,
+    "DEF": 30,
+    "SPA": 55,
+    "SPD": 40,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "iron_bundle",
+    "HP": 56,
+    "ATK": 80,
+    "DEF": 114,
+    "SPA": 124,
+    "SPD": 60,
+    "SPE": 136
+  },
+  {
+    "pokemon_id": "iron_hands",
+    "HP": 154,
+    "ATK": 140,
+    "DEF": 108,
+    "SPA": 50,
+    "SPD": 68,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "iron_jugulis",
+    "HP": 94,
+    "ATK": 80,
+    "DEF": 86,
+    "SPA": 122,
+    "SPD": 80,
+    "SPE": 108
+  },
+  {
+    "pokemon_id": "iron_moth",
+    "HP": 80,
+    "ATK": 70,
+    "DEF": 60,
+    "SPA": 140,
+    "SPD": 110,
+    "SPE": 110
+  },
+  {
+    "pokemon_id": "iron_thorns",
+    "HP": 100,
+    "ATK": 134,
+    "DEF": 110,
+    "SPA": 70,
+    "SPD": 84,
+    "SPE": 72
+  },
+  {
+    "pokemon_id": "iron_treads",
+    "HP": 90,
+    "ATK": 112,
+    "DEF": 120,
+    "SPA": 72,
+    "SPD": 70,
+    "SPE": 106
+  },
+  {
+    "pokemon_id": "iron_valiant",
+    "HP": 74,
+    "ATK": 130,
+    "DEF": 90,
+    "SPA": 120,
+    "SPD": 60,
+    "SPE": 116
+  },
+  {
+    "pokemon_id": "jigglypuff",
+    "HP": 115,
+    "ATK": 45,
+    "DEF": 20,
+    "SPA": 45,
+    "SPD": 25,
+    "SPE": 20
+  },
+  {
+    "pokemon_id": "jumpluff",
+    "HP": 75,
+    "ATK": 55,
+    "DEF": 70,
+    "SPA": 55,
+    "SPD": 95,
+    "SPE": 110
+  },
+  {
+    "pokemon_id": "kilowattrel",
+    "HP": 70,
+    "ATK": 70,
+    "DEF": 60,
+    "SPA": 105,
+    "SPD": 60,
+    "SPE": 125
+  },
+  {
+    "pokemon_id": "kingambit",
+    "HP": 100,
+    "ATK": 135,
+    "DEF": 120,
+    "SPA": 60,
+    "SPD": 85,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "kirlia",
+    "HP": 38,
+    "ATK": 35,
+    "DEF": 35,
+    "SPA": 65,
+    "SPD": 55,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "klawf",
+    "HP": 70,
+    "ATK": 100,
+    "DEF": 115,
+    "SPA": 35,
+    "SPD": 55,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "klefki",
+    "HP": 57,
+    "ATK": 80,
+    "DEF": 91,
+    "SPA": 80,
+    "SPD": 87,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "komala",
+    "HP": 65,
+    "ATK": 115,
+    "DEF": 65,
+    "SPA": 75,
+    "SPD": 95,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "koraidon",
+    "HP": 100,
+    "ATK": 135,
+    "DEF": 115,
+    "SPA": 85,
+    "SPD": 100,
+    "SPE": 135
+  },
+  {
+    "pokemon_id": "kricketot",
+    "HP": 37,
+    "ATK": 25,
+    "DEF": 41,
+    "SPA": 25,
+    "SPD": 41,
+    "SPE": 25
+  },
+  {
+    "pokemon_id": "kricketune",
+    "HP": 77,
+    "ATK": 85,
+    "DEF": 51,
+    "SPA": 55,
+    "SPD": 51,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "krokorok",
+    "HP": 60,
+    "ATK": 82,
+    "DEF": 45,
+    "SPA": 45,
+    "SPD": 45,
+    "SPE": 74
+  },
+  {
+    "pokemon_id": "krookodile",
+    "HP": 95,
+    "ATK": 117,
+    "DEF": 80,
+    "SPA": 65,
+    "SPD": 70,
+    "SPE": 92
+  },
+  {
+    "pokemon_id": "larvesta",
+    "HP": 55,
+    "ATK": 85,
+    "DEF": 55,
+    "SPA": 50,
+    "SPD": 55,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "larvitar",
+    "HP": 50,
+    "ATK": 64,
+    "DEF": 50,
+    "SPA": 45,
+    "SPD": 50,
+    "SPE": 41
+  },
+  {
+    "pokemon_id": "lechonk",
+    "HP": 54,
+    "ATK": 45,
+    "DEF": 40,
+    "SPA": 35,
+    "SPD": 45,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "lilligant",
+    "HP": 70,
+    "ATK": 60,
+    "DEF": 75,
+    "SPA": 110,
+    "SPD": 75,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "litleo",
+    "HP": 62,
+    "ATK": 50,
+    "DEF": 58,
+    "SPA": 73,
+    "SPD": 54,
+    "SPE": 72
+  },
+  {
+    "pokemon_id": "lokix",
+    "HP": 71,
+    "ATK": 102,
+    "DEF": 78,
+    "SPA": 52,
+    "SPD": 55,
+    "SPE": 92
+  },
+  {
+    "pokemon_id": "lumineon",
+    "HP": 69,
+    "ATK": 69,
+    "DEF": 76,
+    "SPA": 69,
+    "SPD": 86,
+    "SPE": 91
+  },
+  {
+    "pokemon_id": "lurantis",
+    "HP": 70,
+    "ATK": 105,
+    "DEF": 90,
+    "SPA": 80,
+    "SPD": 90,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "luvdisc",
+    "HP": 43,
+    "ATK": 30,
+    "DEF": 55,
+    "SPA": 40,
+    "SPD": 65,
+    "SPE": 97
+  },
+  {
+    "pokemon_id": "luxio",
+    "HP": 60,
+    "ATK": 85,
+    "DEF": 49,
+    "SPA": 60,
+    "SPD": 49,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "luxray",
+    "HP": 80,
+    "ATK": 120,
+    "DEF": 79,
+    "SPA": 95,
+    "SPD": 79,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "lycanroc",
+    "HP": 75,
+    "ATK": 115,
+    "DEF": 65,
+    "SPA": 55,
+    "SPD": 65,
+    "SPE": 112
+  },
+  {
+    "pokemon_id": "mabosstiff",
+    "HP": 80,
+    "ATK": 120,
+    "DEF": 90,
+    "SPA": 60,
+    "SPD": 70,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "magikarp",
+    "HP": 20,
+    "ATK": 10,
+    "DEF": 55,
+    "SPA": 15,
+    "SPD": 20,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "magnemite",
+    "HP": 25,
+    "ATK": 35,
+    "DEF": 70,
+    "SPA": 95,
+    "SPD": 55,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "magneton",
+    "HP": 50,
+    "ATK": 60,
+    "DEF": 95,
+    "SPA": 120,
+    "SPD": 70,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "magnezone",
+    "HP": 70,
+    "ATK": 70,
+    "DEF": 115,
+    "SPA": 130,
+    "SPD": 90,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "makuhita",
+    "HP": 72,
+    "ATK": 60,
+    "DEF": 30,
+    "SPA": 20,
+    "SPD": 30,
+    "SPE": 25
+  },
+  {
+    "pokemon_id": "mankey",
+    "HP": 40,
+    "ATK": 80,
+    "DEF": 35,
+    "SPA": 35,
+    "SPD": 45,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "mareanie",
+    "HP": 50,
+    "ATK": 53,
+    "DEF": 62,
+    "SPA": 43,
+    "SPD": 52,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "mareep",
+    "HP": 55,
+    "ATK": 40,
+    "DEF": 40,
+    "SPA": 65,
+    "SPD": 45,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "marill",
+    "HP": 70,
+    "ATK": 20,
+    "DEF": 50,
+    "SPA": 20,
+    "SPD": 50,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "maschiff",
+    "HP": 60,
+    "ATK": 78,
+    "DEF": 60,
+    "SPA": 40,
+    "SPD": 51,
+    "SPE": 51
+  },
+  {
+    "pokemon_id": "masquerain",
+    "HP": 70,
+    "ATK": 60,
+    "DEF": 62,
+    "SPA": 100,
+    "SPD": 82,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "maushold",
+    "HP": 74,
+    "ATK": 75,
+    "DEF": 70,
+    "SPA": 65,
+    "SPD": 75,
+    "SPE": 111
+  },
+  {
+    "pokemon_id": "medicham",
+    "HP": 60,
+    "ATK": 60,
+    "DEF": 75,
+    "SPA": 60,
+    "SPD": 75,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "meditite",
+    "HP": 30,
+    "ATK": 40,
+    "DEF": 55,
+    "SPA": 40,
+    "SPD": 55,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "meowscarada",
+    "HP": 76,
+    "ATK": 110,
+    "DEF": 70,
+    "SPA": 81,
+    "SPD": 70,
+    "SPE": 123
+  },
+  {
+    "pokemon_id": "meowth",
+    "HP": 40,
+    "ATK": 45,
+    "DEF": 35,
+    "SPA": 40,
+    "SPD": 40,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "mimikyu",
+    "HP": 55,
+    "ATK": 90,
+    "DEF": 80,
+    "SPA": 50,
+    "SPD": 105,
+    "SPE": 96
+  },
+  {
+    "pokemon_id": "miraidon",
+    "HP": 100,
+    "ATK": 85,
+    "DEF": 100,
+    "SPA": 135,
+    "SPD": 115,
+    "SPE": 135
+  },
+  {
+    "pokemon_id": "misdreavus",
+    "HP": 60,
+    "ATK": 60,
+    "DEF": 60,
+    "SPA": 85,
+    "SPD": 85,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "mismagius",
+    "HP": 60,
+    "ATK": 60,
+    "DEF": 60,
+    "SPA": 105,
+    "SPD": 105,
+    "SPE": 105
+  },
+  {
+    "pokemon_id": "morgrem",
+    "HP": 65,
+    "ATK": 60,
+    "DEF": 45,
+    "SPA": 75,
+    "SPD": 55,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "mudbray",
+    "HP": 70,
+    "ATK": 100,
+    "DEF": 70,
+    "SPA": 45,
+    "SPD": 55,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "muk",
+    "HP": 105,
+    "ATK": 105,
+    "DEF": 75,
+    "SPA": 65,
+    "SPD": 100,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "murkrow",
+    "HP": 60,
+    "ATK": 85,
+    "DEF": 42,
+    "SPA": 85,
+    "SPD": 42,
+    "SPE": 91
+  },
+  {
+    "pokemon_id": "nacli",
+    "HP": 55,
+    "ATK": 55,
+    "DEF": 75,
+    "SPA": 35,
+    "SPD": 35,
+    "SPE": 25
+  },
+  {
+    "pokemon_id": "naclstack",
+    "HP": 60,
+    "ATK": 60,
+    "DEF": 100,
+    "SPA": 35,
+    "SPD": 65,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "noibat",
+    "HP": 40,
+    "ATK": 30,
+    "DEF": 35,
+    "SPA": 45,
+    "SPD": 40,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "numel",
+    "HP": 60,
+    "ATK": 60,
+    "DEF": 40,
+    "SPA": 65,
+    "SPD": 45,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "nymble",
+    "HP": 33,
+    "ATK": 46,
+    "DEF": 40,
+    "SPA": 21,
+    "SPD": 25,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "oinkologne-female",
+    "HP": 115,
+    "ATK": 90,
+    "DEF": 70,
+    "SPA": 59,
+    "SPD": 90,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "oinkologne-male",
+    "HP": 110,
+    "ATK": 100,
+    "DEF": 75,
+    "SPA": 59,
+    "SPD": 80,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "oranguru",
+    "HP": 90,
+    "ATK": 60,
+    "DEF": 80,
+    "SPA": 90,
+    "SPD": 110,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "oricorio",
+    "HP": 75,
+    "ATK": 70,
+    "DEF": 70,
+    "SPA": 98,
+    "SPD": 70,
+    "SPE": 93
+  },
+  {
+    "pokemon_id": "orthworm",
+    "HP": 70,
+    "ATK": 85,
+    "DEF": 145,
+    "SPA": 60,
+    "SPD": 55,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "pachirisu",
+    "HP": 60,
+    "ATK": 45,
+    "DEF": 70,
+    "SPA": 45,
+    "SPD": 90,
+    "SPE": 95
+  },
+  {
+    "pokemon_id": "palafin",
+    "HP": 100,
+    "ATK": 70,
+    "DEF": 72,
+    "SPA": 53,
+    "SPD": 62,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "palafin-hero",
+    "HP": 100,
+    "ATK": 160,
+    "DEF": 97,
+    "SPA": 106,
+    "SPD": 87,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "palossand",
+    "HP": 85,
+    "ATK": 75,
+    "DEF": 110,
+    "SPA": 100,
+    "SPD": 75,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "pawmi",
+    "HP": 45,
+    "ATK": 50,
+    "DEF": 20,
+    "SPA": 40,
+    "SPD": 25,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "pawmo",
+    "HP": 60,
+    "ATK": 75,
+    "DEF": 40,
+    "SPA": 50,
+    "SPD": 40,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "pawmot",
+    "HP": 70,
+    "ATK": 115,
+    "DEF": 70,
+    "SPA": 70,
+    "SPD": 60,
+    "SPE": 105
+  },
+  {
+    "pokemon_id": "pawniard",
+    "HP": 45,
+    "ATK": 85,
+    "DEF": 70,
+    "SPA": 40,
+    "SPD": 40,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "petilil",
+    "HP": 45,
+    "ATK": 35,
+    "DEF": 50,
+    "SPA": 70,
+    "SPD": 50,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "phanpy",
+    "HP": 90,
+    "ATK": 60,
+    "DEF": 60,
+    "SPA": 40,
+    "SPD": 40,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "pichu",
+    "HP": 20,
+    "ATK": 40,
+    "DEF": 15,
+    "SPA": 35,
+    "SPD": 35,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "pikachu",
+    "HP": 35,
+    "ATK": 55,
+    "DEF": 40,
+    "SPA": 50,
+    "SPD": 50,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "pineco",
+    "HP": 50,
+    "ATK": 65,
+    "DEF": 90,
+    "SPA": 35,
+    "SPD": 35,
+    "SPE": 15
+  },
+  {
+    "pokemon_id": "primeape",
+    "HP": 65,
+    "ATK": 105,
+    "DEF": 60,
+    "SPA": 60,
+    "SPD": 70,
+    "SPE": 95
+  },
+  {
+    "pokemon_id": "psyduck",
+    "HP": 50,
+    "ATK": 52,
+    "DEF": 48,
+    "SPA": 65,
+    "SPD": 50,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "pupitar",
+    "HP": 70,
+    "ATK": 84,
+    "DEF": 70,
+    "SPA": 65,
+    "SPD": 70,
+    "SPE": 51
+  },
+  {
+    "pokemon_id": "pyroar",
+    "HP": 86,
+    "ATK": 68,
+    "DEF": 72,
+    "SPA": 109,
+    "SPD": 66,
+    "SPE": 106
+  },
+  {
+    "pokemon_id": "quaquaval",
+    "HP": 85,
+    "ATK": 120,
+    "DEF": 80,
+    "SPA": 85,
+    "SPD": 75,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "quaxly",
+    "HP": 55,
+    "ATK": 65,
+    "DEF": 45,
+    "SPA": 50,
+    "SPD": 45,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "quaxwell",
+    "HP": 70,
+    "ATK": 85,
+    "DEF": 65,
+    "SPA": 65,
+    "SPD": 60,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "rabsca",
+    "HP": 75,
+    "ATK": 50,
+    "DEF": 85,
+    "SPA": 115,
+    "SPD": 100,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "ralts",
+    "HP": 28,
+    "ATK": 25,
+    "DEF": 25,
+    "SPA": 45,
+    "SPD": 35,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "rellor",
+    "HP": 41,
+    "ATK": 50,
+    "DEF": 60,
+    "SPA": 31,
+    "SPD": 58,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "revavroom",
+    "HP": 80,
+    "ATK": 119,
+    "DEF": 90,
+    "SPA": 54,
+    "SPD": 67,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "riolu",
+    "HP": 40,
+    "ATK": 70,
+    "DEF": 40,
+    "SPA": 35,
+    "SPD": 40,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "roaring_moon",
+    "HP": 105,
+    "ATK": 139,
+    "DEF": 71,
+    "SPA": 55,
+    "SPD": 101,
+    "SPE": 119
+  },
+  {
+    "pokemon_id": "rockruff",
+    "HP": 45,
+    "ATK": 65,
+    "DEF": 40,
+    "SPA": 30,
+    "SPD": 40,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "rolycoly",
+    "HP": 30,
+    "ATK": 40,
+    "DEF": 50,
+    "SPA": 40,
+    "SPD": 50,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "rookidee",
+    "HP": 38,
+    "ATK": 47,
+    "DEF": 35,
+    "SPA": 33,
+    "SPD": 35,
+    "SPE": 57
+  },
+  {
+    "pokemon_id": "rotom-fan",
+    "HP": 50,
+    "ATK": 65,
+    "DEF": 107,
+    "SPA": 105,
+    "SPD": 107,
+    "SPE": 86
+  },
+  {
+    "pokemon_id": "rotom-frost",
+    "HP": 50,
+    "ATK": 65,
+    "DEF": 107,
+    "SPA": 105,
+    "SPD": 107,
+    "SPE": 86
+  },
+  {
+    "pokemon_id": "rotom-heat",
+    "HP": 50,
+    "ATK": 65,
+    "DEF": 107,
+    "SPA": 105,
+    "SPD": 107,
+    "SPE": 86
+  },
+  {
+    "pokemon_id": "rotom-mow",
+    "HP": 50,
+    "ATK": 65,
+    "DEF": 107,
+    "SPA": 105,
+    "SPD": 107,
+    "SPE": 86
+  },
+  {
+    "pokemon_id": "rotom-wash",
+    "HP": 50,
+    "ATK": 65,
+    "DEF": 107,
+    "SPA": 105,
+    "SPD": 107,
+    "SPE": 86
+  },
+  {
+    "pokemon_id": "rufflet",
+    "HP": 70,
+    "ATK": 83,
+    "DEF": 50,
+    "SPA": 37,
+    "SPD": 50,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "sableye",
+    "HP": 50,
+    "ATK": 75,
+    "DEF": 75,
+    "SPA": 65,
+    "SPD": 65,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "salamence",
+    "HP": 95,
+    "ATK": 135,
+    "DEF": 80,
+    "SPA": 110,
+    "SPD": 80,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "salandit",
+    "HP": 48,
+    "ATK": 44,
+    "DEF": 40,
+    "SPA": 71,
+    "SPD": 40,
+    "SPE": 77
+  },
+  {
+    "pokemon_id": "sandile",
+    "HP": 50,
+    "ATK": 72,
+    "DEF": 35,
+    "SPA": 35,
+    "SPD": 35,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "sandy_shocks",
+    "HP": 85,
+    "ATK": 81,
+    "DEF": 97,
+    "SPA": 121,
+    "SPD": 85,
+    "SPE": 101
+  },
+  {
+    "pokemon_id": "sandygast",
+    "HP": 55,
+    "ATK": 55,
+    "DEF": 80,
+    "SPA": 70,
+    "SPD": 45,
+    "SPE": 15
+  },
+  {
+    "pokemon_id": "sawsbuck",
+    "HP": 80,
+    "ATK": 100,
+    "DEF": 70,
+    "SPA": 60,
+    "SPD": 70,
+    "SPE": 95
+  },
+  {
+    "pokemon_id": "scatterbug",
+    "HP": 38,
+    "ATK": 35,
+    "DEF": 40,
+    "SPA": 27,
+    "SPD": 25,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "scizor",
+    "HP": 70,
+    "ATK": 130,
+    "DEF": 100,
+    "SPA": 55,
+    "SPD": 80,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "scovillain",
+    "HP": 65,
+    "ATK": 108,
+    "DEF": 65,
+    "SPA": 108,
+    "SPD": 65,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "scream_tail",
+    "HP": 115,
+    "ATK": 65,
+    "DEF": 99,
+    "SPA": 65,
+    "SPD": 115,
+    "SPE": 111
+  },
+  {
+    "pokemon_id": "scyther",
+    "HP": 70,
+    "ATK": 110,
+    "DEF": 80,
+    "SPA": 55,
+    "SPD": 80,
+    "SPE": 105
+  },
+  {
+    "pokemon_id": "seviper",
+    "HP": 73,
+    "ATK": 100,
+    "DEF": 60,
+    "SPA": 100,
+    "SPD": 60,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "shelgon",
+    "HP": 65,
+    "ATK": 95,
+    "DEF": 100,
+    "SPA": 60,
+    "SPD": 50,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "shellder",
+    "HP": 30,
+    "ATK": 65,
+    "DEF": 100,
+    "SPA": 45,
+    "SPD": 25,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "shellos",
+    "HP": 76,
+    "ATK": 48,
+    "DEF": 48,
+    "SPA": 57,
+    "SPD": 62,
+    "SPE": 34
+  },
+  {
+    "pokemon_id": "shinx",
+    "HP": 45,
+    "ATK": 65,
+    "DEF": 34,
+    "SPA": 40,
+    "SPD": 34,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "shroodle",
+    "HP": 40,
+    "ATK": 65,
+    "DEF": 35,
+    "SPA": 40,
+    "SPD": 35,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "shroomish",
+    "HP": 60,
+    "ATK": 40,
+    "DEF": 60,
+    "SPA": 40,
+    "SPD": 60,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "shuppet",
+    "HP": 44,
+    "ATK": 75,
+    "DEF": 35,
+    "SPA": 63,
+    "SPD": 33,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "silicobra",
+    "HP": 52,
+    "ATK": 57,
+    "DEF": 75,
+    "SPA": 35,
+    "SPD": 50,
+    "SPE": 46
+  },
+  {
+    "pokemon_id": "sinistea",
+    "HP": 40,
+    "ATK": 45,
+    "DEF": 45,
+    "SPA": 74,
+    "SPD": 54,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "skeledirge",
+    "HP": 104,
+    "ATK": 75,
+    "DEF": 100,
+    "SPA": 110,
+    "SPD": 75,
+    "SPE": 66
+  },
+  {
+    "pokemon_id": "skiddo",
+    "HP": 66,
+    "ATK": 65,
+    "DEF": 48,
+    "SPA": 62,
+    "SPD": 57,
+    "SPE": 52
+  },
+  {
+    "pokemon_id": "skiploom",
+    "HP": 55,
+    "ATK": 45,
+    "DEF": 50,
+    "SPA": 45,
+    "SPD": 65,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "skrelp",
+    "HP": 50,
+    "ATK": 60,
+    "DEF": 60,
+    "SPA": 60,
+    "SPD": 60,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "skwovet",
+    "HP": 70,
+    "ATK": 55,
+    "DEF": 55,
+    "SPA": 35,
+    "SPD": 35,
+    "SPE": 25
+  },
+  {
+    "pokemon_id": "slaking",
+    "HP": 150,
+    "ATK": 160,
+    "DEF": 100,
+    "SPA": 95,
+    "SPD": 65,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "slakoth",
+    "HP": 60,
+    "ATK": 60,
+    "DEF": 60,
+    "SPA": 35,
+    "SPD": 35,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "sliggoo",
+    "HP": 68,
+    "ATK": 75,
+    "DEF": 53,
+    "SPA": 83,
+    "SPD": 113,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "slither_wing",
+    "HP": 85,
+    "ATK": 135,
+    "DEF": 79,
+    "SPA": 85,
+    "SPD": 105,
+    "SPE": 81
+  },
+  {
+    "pokemon_id": "slowbro",
+    "HP": 95,
+    "ATK": 75,
+    "DEF": 110,
+    "SPA": 100,
+    "SPD": 80,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "slowking",
+    "HP": 95,
+    "ATK": 75,
+    "DEF": 80,
+    "SPA": 100,
+    "SPD": 110,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "slowpoke",
+    "HP": 90,
+    "ATK": 65,
+    "DEF": 65,
+    "SPA": 40,
+    "SPD": 40,
+    "SPE": 15
+  },
+  {
+    "pokemon_id": "smoliv",
+    "HP": 41,
+    "ATK": 35,
+    "DEF": 45,
+    "SPA": 58,
+    "SPD": 51,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "sneasel",
+    "HP": 55,
+    "ATK": 95,
+    "DEF": 55,
+    "SPA": 35,
+    "SPD": 75,
+    "SPE": 115
+  },
+  {
+    "pokemon_id": "snom",
+    "HP": 30,
+    "ATK": 25,
+    "DEF": 35,
+    "SPA": 45,
+    "SPD": 30,
+    "SPE": 20
+  },
+  {
+    "pokemon_id": "snorunt",
+    "HP": 50,
+    "ATK": 50,
+    "DEF": 50,
+    "SPA": 50,
+    "SPD": 50,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "snover",
+    "HP": 60,
+    "ATK": 62,
+    "DEF": 50,
+    "SPA": 62,
+    "SPD": 60,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "spewpa",
+    "HP": 45,
+    "ATK": 22,
+    "DEF": 60,
+    "SPA": 27,
+    "SPD": 30,
+    "SPE": 29
+  },
+  {
+    "pokemon_id": "spidops",
+    "HP": 60,
+    "ATK": 79,
+    "DEF": 92,
+    "SPA": 52,
+    "SPD": 86,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "spiritomb",
+    "HP": 50,
+    "ATK": 92,
+    "DEF": 108,
+    "SPA": 92,
+    "SPD": 108,
+    "SPE": 35
+  },
+  {
+    "pokemon_id": "spoink",
+    "HP": 60,
+    "ATK": 25,
+    "DEF": 35,
+    "SPA": 70,
+    "SPD": 80,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "sprigatito",
+    "HP": 40,
+    "ATK": 61,
+    "DEF": 54,
+    "SPA": 45,
+    "SPD": 45,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "squawkabilly-blue",
+    "HP": 82,
+    "ATK": 96,
+    "DEF": 51,
+    "SPA": 45,
+    "SPD": 51,
+    "SPE": 92
+  },
+  {
+    "pokemon_id": "squawkabilly-green",
+    "HP": 82,
+    "ATK": 96,
+    "DEF": 51,
+    "SPA": 45,
+    "SPD": 51,
+    "SPE": 92
+  },
+  {
+    "pokemon_id": "squawkabilly-white",
+    "HP": 82,
+    "ATK": 96,
+    "DEF": 51,
+    "SPA": 45,
+    "SPD": 51,
+    "SPE": 92
+  },
+  {
+    "pokemon_id": "squawkabilly-yellow",
+    "HP": 82,
+    "ATK": 96,
+    "DEF": 51,
+    "SPA": 45,
+    "SPD": 51,
+    "SPE": 92
+  },
+  {
+    "pokemon_id": "stantler",
+    "HP": 73,
+    "ATK": 95,
+    "DEF": 62,
+    "SPA": 85,
+    "SPD": 65,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "staraptor",
+    "HP": 85,
+    "ATK": 120,
+    "DEF": 70,
+    "SPA": 50,
+    "SPD": 60,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "staravia",
+    "HP": 55,
+    "ATK": 75,
+    "DEF": 50,
+    "SPA": 40,
+    "SPD": 40,
+    "SPE": 80
+  },
+  {
+    "pokemon_id": "starly",
+    "HP": 40,
+    "ATK": 55,
+    "DEF": 30,
+    "SPA": 30,
+    "SPD": 30,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "steenee",
+    "HP": 52,
+    "ATK": 40,
+    "DEF": 48,
+    "SPA": 40,
+    "SPD": 48,
+    "SPE": 62
+  },
+  {
+    "pokemon_id": "stunky",
+    "HP": 63,
+    "ATK": 63,
+    "DEF": 47,
+    "SPA": 41,
+    "SPD": 41,
+    "SPE": 74
+  },
+  {
+    "pokemon_id": "sunflora",
+    "HP": 75,
+    "ATK": 75,
+    "DEF": 55,
+    "SPA": 105,
+    "SPD": 85,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "sunkern",
+    "HP": 30,
+    "ATK": 30,
+    "DEF": 30,
+    "SPA": 30,
+    "SPD": 30,
+    "SPE": 30
+  },
+  {
+    "pokemon_id": "surskit",
+    "HP": 40,
+    "ATK": 30,
+    "DEF": 32,
+    "SPA": 50,
+    "SPD": 52,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "swablu",
+    "HP": 45,
+    "ATK": 40,
+    "DEF": 60,
+    "SPA": 40,
+    "SPD": 75,
+    "SPE": 50
+  },
+  {
+    "pokemon_id": "swalot",
+    "HP": 100,
+    "ATK": 73,
+    "DEF": 83,
+    "SPA": 73,
+    "SPD": 83,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "tadbulb",
+    "HP": 61,
+    "ATK": 31,
+    "DEF": 41,
+    "SPA": 59,
+    "SPD": 35,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "talonflame",
+    "HP": 78,
+    "ATK": 81,
+    "DEF": 71,
+    "SPA": 74,
+    "SPD": 69,
+    "SPE": 126
+  },
+  {
+    "pokemon_id": "tandemaus",
+    "HP": 50,
+    "ATK": 50,
+    "DEF": 45,
+    "SPA": 40,
+    "SPD": 45,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "tarountula",
+    "HP": 35,
+    "ATK": 41,
+    "DEF": 45,
+    "SPA": 29,
+    "SPD": 40,
+    "SPE": 20
+  },
+  {
+    "pokemon_id": "tatsugiri",
+    "HP": 68,
+    "ATK": 50,
+    "DEF": 60,
+    "SPA": 120,
+    "SPD": 95,
+    "SPE": 82
+  },
+  {
+    "pokemon_id": "tauros_paldea_aqua",
+    "HP": 75,
+    "ATK": 110,
+    "DEF": 105,
+    "SPA": 30,
+    "SPD": 70,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "tauros_paldea_blaze",
+    "HP": 75,
+    "ATK": 110,
+    "DEF": 105,
+    "SPA": 30,
+    "SPD": 70,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "tauros_paldea_combat",
+    "HP": 75,
+    "ATK": 110,
+    "DEF": 105,
+    "SPA": 30,
+    "SPD": 70,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "teddiursa",
+    "HP": 60,
+    "ATK": 80,
+    "DEF": 50,
+    "SPA": 50,
+    "SPD": 50,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "ting-lu",
+    "HP": 155,
+    "ATK": 110,
+    "DEF": 125,
+    "SPA": 55,
+    "SPD": 80,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "tinkatink",
+    "HP": 50,
+    "ATK": 45,
+    "DEF": 45,
+    "SPA": 35,
+    "SPD": 64,
+    "SPE": 58
+  },
+  {
+    "pokemon_id": "tinkaton",
+    "HP": 85,
+    "ATK": 75,
+    "DEF": 77,
+    "SPA": 70,
+    "SPD": 105,
+    "SPE": 94
+  },
+  {
+    "pokemon_id": "tinkatuff",
+    "HP": 65,
+    "ATK": 55,
+    "DEF": 55,
+    "SPA": 45,
+    "SPD": 82,
+    "SPE": 78
+  },
+  {
+    "pokemon_id": "toedscool",
+    "HP": 40,
+    "ATK": 40,
+    "DEF": 35,
+    "SPA": 50,
+    "SPD": 100,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "toedscruel",
+    "HP": 80,
+    "ATK": 70,
+    "DEF": 65,
+    "SPA": 80,
+    "SPD": 120,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "toxel",
+    "HP": 40,
+    "ATK": 38,
+    "DEF": 35,
+    "SPA": 54,
+    "SPD": 35,
+    "SPE": 40
+  },
+  {
+    "pokemon_id": "toxicroak",
+    "HP": 83,
+    "ATK": 106,
+    "DEF": 65,
+    "SPA": 86,
+    "SPD": 65,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "toxtricity",
+    "HP": 75,
+    "ATK": 98,
+    "DEF": 70,
+    "SPA": 114,
+    "SPD": 70,
+    "SPE": 75
+  },
+  {
+    "pokemon_id": "tropius",
+    "HP": 99,
+    "ATK": 68,
+    "DEF": 83,
+    "SPA": 72,
+    "SPD": 87,
+    "SPE": 51
+  },
+  {
+    "pokemon_id": "tynamo",
+    "HP": 35,
+    "ATK": 55,
+    "DEF": 40,
+    "SPA": 45,
+    "SPD": 40,
+    "SPE": 60
+  },
+  {
+    "pokemon_id": "tyranitar",
+    "HP": 100,
+    "ATK": 134,
+    "DEF": 110,
+    "SPA": 95,
+    "SPD": 100,
+    "SPE": 61
+  },
+  {
+    "pokemon_id": "ursaring",
+    "HP": 90,
+    "ATK": 130,
+    "DEF": 75,
+    "SPA": 75,
+    "SPD": 75,
+    "SPE": 55
+  },
+  {
+    "pokemon_id": "varoom",
+    "HP": 45,
+    "ATK": 70,
+    "DEF": 63,
+    "SPA": 30,
+    "SPD": 45,
+    "SPE": 47
+  },
+  {
+    "pokemon_id": "veluza",
+    "HP": 90,
+    "ATK": 102,
+    "DEF": 73,
+    "SPA": 78,
+    "SPD": 65,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "venomoth",
+    "HP": 70,
+    "ATK": 65,
+    "DEF": 60,
+    "SPA": 90,
+    "SPD": 75,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "venonat",
+    "HP": 60,
+    "ATK": 55,
+    "DEF": 50,
+    "SPA": 40,
+    "SPD": 55,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "vigoroth",
+    "HP": 80,
+    "ATK": 80,
+    "DEF": 80,
+    "SPA": 55,
+    "SPD": 55,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "vivillon",
+    "HP": 80,
+    "ATK": 52,
+    "DEF": 50,
+    "SPA": 90,
+    "SPD": 50,
+    "SPE": 89
+  },
+  {
+    "pokemon_id": "volcarona",
+    "HP": 85,
+    "ATK": 60,
+    "DEF": 65,
+    "SPA": 135,
+    "SPD": 105,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "voltorb",
+    "HP": 40,
+    "ATK": 30,
+    "DEF": 50,
+    "SPA": 55,
+    "SPD": 55,
+    "SPE": 100
+  },
+  {
+    "pokemon_id": "wattrel",
+    "HP": 40,
+    "ATK": 40,
+    "DEF": 35,
+    "SPA": 55,
+    "SPD": 40,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "wigglytuff",
+    "HP": 140,
+    "ATK": 70,
+    "DEF": 45,
+    "SPA": 85,
+    "SPD": 50,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "wiglett",
+    "HP": 10,
+    "ATK": 55,
+    "DEF": 25,
+    "SPA": 35,
+    "SPD": 25,
+    "SPE": 95
+  },
+  {
+    "pokemon_id": "wingull",
+    "HP": 40,
+    "ATK": 30,
+    "DEF": 30,
+    "SPA": 55,
+    "SPD": 30,
+    "SPE": 85
+  },
+  {
+    "pokemon_id": "wo-chien",
+    "HP": 85,
+    "ATK": 85,
+    "DEF": 100,
+    "SPA": 95,
+    "SPD": 135,
+    "SPE": 70
+  },
+  {
+    "pokemon_id": "wooper-paldea",
+    "HP": 55,
+    "ATK": 45,
+    "DEF": 45,
+    "SPA": 25,
+    "SPD": 25,
+    "SPE": 15
+  },
+  {
+    "pokemon_id": "wugtrio",
+    "HP": 35,
+    "ATK": 100,
+    "DEF": 50,
+    "SPA": 50,
+    "SPD": 70,
+    "SPE": 120
+  },
+  {
+    "pokemon_id": "yungoos",
+    "HP": 48,
+    "ATK": 70,
+    "DEF": 30,
+    "SPA": 30,
+    "SPD": 30,
+    "SPE": 45
+  },
+  {
+    "pokemon_id": "zangoose",
+    "HP": 73,
+    "ATK": 115,
+    "DEF": 60,
+    "SPA": 60,
+    "SPD": 60,
+    "SPE": 90
+  },
+  {
+    "pokemon_id": "zoroark",
+    "HP": 60,
+    "ATK": 105,
+    "DEF": 60,
+    "SPA": 120,
+    "SPD": 60,
+    "SPE": 105
+  },
+  {
+    "pokemon_id": "zorua",
+    "HP": 40,
+    "ATK": 65,
+    "DEF": 40,
+    "SPA": 80,
+    "SPD": 40,
+    "SPE": 65
+  },
+  {
+    "pokemon_id": "zweilous",
+    "HP": 72,
+    "ATK": 85,
+    "DEF": 70,
+    "SPA": 65,
+    "SPD": 70,
+    "SPE": 58
+  }
+]

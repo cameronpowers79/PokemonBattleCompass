@@ -1,0 +1,37 @@
+GEN IX POKEMON — BATCH 04 (2026-12-08)
+
+Adds:
+  Squawkabilly Green, Blue, Yellow, White Plumage (4 form records)
+  Tadbulb, Bellibolt (2 species records)
+
+Four updated catalogs:
+  data/pokemon_base_stats_sv.json (32 -> 38 records)
+  data/abilities_registry_sv.json (32 -> 38 records)
+  data/learnsets_sv.json (32 -> 38 records)
+  data/journey_pokemon.json (222 -> 227 records; 209 Galar records preserved)
+
+Squawkabilly ability corrections: All four have normal abilities Intimidate and Hustle;
+Green/Blue hidden Guts; Yellow/White hidden Sheer Force.
+Squawkabilly forms have identical stats and learnsets. Texture references use
+squawkabilly-{color}-texture.png, matching the provided convention.
+
+Acquisition points: Squawkabilly all forms at South Province (Area Three),
+levels 14–17. Tadbulb at South Province (Area Three), levels 12–16, evolves
+with Thunder Stone. These map points and ranges are from RotomLabs SV records.
+Traversal remains unverified and has no stored danger rating.
+
+Level-up and base-game TM learnsets included. Egg moves deliberately excluded.
+TM172 onward (DLC-era) excluded, including later additions to current SV pages.
+
+Source references:
+https://rotomlabs.net/dex/scarlet-violet/squawkabilly/green-plumage
+https://rotomlabs.net/dex/scarlet-violet/squawkabilly/white-plumage
+https://rotomlabs.net/dex/scarlet-violet/tadbulb
+https://rotomlabs.net/dex/scarlet-violet/bellibolt
+https://www.serebii.net/pokedex-sv/squawkabilly/
+
+Tests: python -m unittest discover -s tests -p 'test_*.py' -v
+95 tests passed, including six new Batch 04 tests.
+No production Python or UI modifications.
+
+NOTE: As in prior batches, acquisition data are not yet wired to the Gen IX UI.

@@ -1,0 +1,46 @@
+POKÉMON BATTLE COMPASS — MILESTONE 0.3
+Terastallization core calculation support (no UI wiring)
+
+Merge the ZIP into the project root, preserving relative paths.
+
+MODIFIED:
+  engine/battle_context.py
+    - Optional immutable attacker_terastallized and defender_terastallized flags.
+    - Enforces SV-only Tera activation; reversed() handles incoming turns.
+  engine/mechanics.py
+    - Validates active Tera Type, replaces defensive typing when active.
+    - STAB preserves original types; supports new/same-type Tera and Adaptability.
+    - Resolves Tera Blast type when activated.
+  engine/calculations.py
+    - Both damage ranges and move scores honor active Tera on attack/defense.
+    - Tera Blast's higher attacking stat applies only while Terastallized.
+    - Models 60-BP floor for ordinary single-hit, non-priority fixed-power moves,
+      after existing power multipliers (e.g. Technician).
+    - Incoming threat scoring and damage reverse attacker/defender Tera state.
+
+NEW:
+  tests/test_gen9_terastallization.py (13 tests)
+
+Also includes unchanged tests/test_battle_context.py and
+ tests/test_gen8_regression_baseline.py for convenience.
+
+VALIDATION (project snapshot supplied by user):
+  python -m unittest discover -s tests -p 'test_*.py' -v
+  37 tests passed: 24 earlier tests + 13 new Tera tests.
+  No UI or underlying data files modified.
+
+INTENTIONALLY DEFERRED:
+  - Full Gen IX move/ability data audits and game-specific behavior (Snow, etc).
+  - Variable/ramping-power move exceptions to the Tera 60-BP floor, which
+    require individual move-method analysis; no speculative boosts are applied.
+  - Tera Orb once-per-battle usage, opponent activation policy, and UI wiring.
+  - Strategy helper/view-model Tera awareness outside the main scoring path.
+  - Double battles, Stellar type and DLC mechanics.
+
+USAGE EXAMPLE:
+  BattleContext('Violet', attacker_terastallized=True)
+  This expects the attacking Pokémon record to include TeraType='Fire' (etc).
+  The record's TeraType alone does not trigger transformation.
+
+LEGACY RULE: Omitted contexts or context=BattleContext('Sword'/'Shield')
+retain existing Gen VIII behavior; active Tera is prohibited in Gen VIII.

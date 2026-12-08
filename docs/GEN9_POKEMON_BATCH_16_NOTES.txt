@@ -1,0 +1,9 @@
+GEN IX POKEMON BATCH 16 — 2026-12-08
+
+15 returning Pokémon across eight acquisition plans: Petilil/Lilligant, Applin/Flapple/Appletun, Spoink/Grumpig, Misdreavus/Mismagius, Makuhita/Hariyama, Crabrawler/Crabominable, Salandit/Salazzle.
+
+Gen VIII shared stats reused for Flapple and Salazzle; only 13 new Gen IX stat records. Original 209 Galar Journey entries unchanged.
+
+Level-up and evolution moves verified on individual RotomLabs Scarlet/Violet pages: https://rotomlabs.net/dex/scarlet-violet/<pokemon>. Acquisition regions/levels verified on same pages and Bulbapedia for Petilil. All traversal statuses unverified. Misdreavus line is Violet-exclusive for normal wild acquisition.
+
+Learnset TM compatibility is not yet complete; egg-only moves and DLC-era TMs omitted. Base-game Applin evolutions only (no Dipplin/Hydrapple).

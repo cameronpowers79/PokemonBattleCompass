@@ -1,0 +1,401 @@
+paldea_dex,species,generation_group,status,stats_present,abilities_present,learnsets_present,journey_family_plan_present,learnset_move_count,tm_move_count,learnset_completeness,swsh_stats_match,stats_ids,ability_ids,learnset_ids,journey_plan_ids
+1,Sprigatito,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,40,32,NOT_CERTIFIED,NO,sprigatito,sprigatito,sprigatito,meowscarada
+2,Floragato,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,floragato,floragato,floragato,meowscarada
+3,Meowscarada,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,meowscarada,meowscarada,meowscarada,meowscarada
+4,Fuecoco,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,33,22,NOT_CERTIFIED,NO,fuecoco,fuecoco,fuecoco,skeledirge
+5,Crocalor,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,crocalor,crocalor,crocalor,skeledirge
+6,Skeledirge,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,skeledirge,skeledirge,skeledirge,skeledirge
+7,Quaxly,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,35,26,NOT_CERTIFIED,NO,quaxly,quaxly,quaxly,quaquaval
+8,Quaxwell,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,quaxwell,quaxwell,quaxwell,quaquaval
+9,Quaquaval,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,quaquaval,quaquaval,quaquaval,quaquaval
+10,Lechonk,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,35,26,NOT_CERTIFIED,NO,lechonk,lechonk,lechonk,oinkologne
+11,Oinkologne,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,84,64,NOT_CERTIFIED,NO,oinkologne-female;oinkologne-male,oinkologne-female;oinkologne-male,oinkologne-female;oinkologne-male,oinkologne
+12,Tarountula,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,39,26,NOT_CERTIFIED,NO,tarountula,tarountula,tarountula,spidops
+13,Spidops,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,50,36,NOT_CERTIFIED,NO,spidops,spidops,spidops,spidops
+14,Nymble,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,29,19,NOT_CERTIFIED,NO,nymble,nymble,nymble,lokix
+15,Lokix,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,45,30,NOT_CERTIFIED,NO,lokix,lokix,lokix,lokix
+16,Hoppip,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,18,0,NOT_CERTIFIED,NO,hoppip,hoppip,hoppip,jumpluff
+17,Skiploom,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,18,0,NOT_CERTIFIED,NO,skiploom,skiploom,skiploom,jumpluff
+18,Jumpluff,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,jumpluff,jumpluff,jumpluff,jumpluff
+19,Fletchling,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,fletchling,fletchling,fletchling,talonflame
+20,Fletchinder,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,fletchinder,fletchinder,fletchinder,talonflame
+21,Talonflame,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,talonflame,talonflame,talonflame,talonflame
+22,Pawmi,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,pawmi,pawmi,pawmi,pawmot
+23,Pawmo,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,pawmo,pawmo,pawmo,pawmot
+24,Pawmot,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,pawmot,pawmot,pawmot,pawmot
+25,Houndour,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,houndour,houndour,houndour,houndoom
+26,Houndoom,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,houndoom,houndoom,houndoom,houndoom
+27,Yungoos,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,yungoos,yungoos,yungoos,gumshoos
+28,Gumshoos,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,gumshoos,gumshoos,gumshoos,gumshoos
+29,Skwovet,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,skwovet,skwovet,skwovet,greedent_sv
+30,Greedent,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,YES,greedent,greedent,greedent,greedent_sv
+31,Sunkern,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,sunkern,sunkern,sunkern,sunflora
+32,Sunflora,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,sunflora,sunflora,sunflora,sunflora
+33,Kricketot,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,4,0,NOT_CERTIFIED,NO,kricketot,kricketot,kricketot,kricketune
+34,Kricketune,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,kricketune,kricketune,kricketune,kricketune
+35,Scatterbug,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,4,0,NOT_CERTIFIED,NO,scatterbug,scatterbug,scatterbug,vivillon
+36,Spewpa,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,2,0,NOT_CERTIFIED,NO,spewpa,spewpa,spewpa,vivillon
+37,Vivillon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,vivillon,vivillon,vivillon,vivillon
+38,Combee,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,4,0,NOT_CERTIFIED,NO,combee,combee,combee,vespiquen_sv
+39,Vespiquen,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,19,0,NOT_CERTIFIED,YES,vespiquen,vespiquen,vespiquen,vespiquen_sv
+40,Rookidee,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,NO,rookidee,rookidee,rookidee,corviknight_sv
+41,Corvisquire,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,NO,corvisquire,corvisquire,corvisquire,corviknight_sv
+42,Corviknight,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,YES,corviknight,corviknight,corviknight,corviknight_sv
+43,Happiny,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,happiny,happiny,happiny,blissey
+44,Chansey,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,20,0,NOT_CERTIFIED,NO,chansey,chansey,chansey,blissey
+45,Blissey,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,20,0,NOT_CERTIFIED,NO,blissey,blissey,blissey,blissey
+46,Azurill,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,NO,azurill,azurill,azurill,azumarill
+47,Marill,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,marill,marill,marill,azumarill
+48,Azumarill,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,azumarill,azumarill,azumarill,azumarill
+49,Surskit,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,10,0,NOT_CERTIFIED,NO,surskit,surskit,surskit,masquerain
+50,Masquerain,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,masquerain,masquerain,masquerain,masquerain
+51,Buizel,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,buizel,buizel,buizel,floatzel
+52,Floatzel,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,floatzel,floatzel,floatzel,floatzel
+53,Wooper,Paldean regional form,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,wooper-paldea,wooper-paldea,wooper-paldea,clodsire
+54,Clodsire,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,clodsire,clodsire,clodsire,clodsire
+55,Psyduck,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,psyduck,psyduck,psyduck,golduck
+56,Golduck,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,golduck,golduck,golduck,golduck
+57,Chewtle,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,9,0,NOT_CERTIFIED,NO,chewtle,chewtle,chewtle,drednaw_sv
+58,Drednaw,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,YES,drednaw,drednaw,drednaw,drednaw_sv
+59,Igglybuff,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,NO,igglybuff,igglybuff,igglybuff,wigglytuff
+60,Jigglypuff,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,20,0,NOT_CERTIFIED,NO,jigglypuff,jigglypuff,jigglypuff,wigglytuff
+61,Wigglytuff,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,21,0,NOT_CERTIFIED,NO,wigglytuff,wigglytuff,wigglytuff,wigglytuff
+62,Ralts,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,ralts,ralts,ralts,gallade_sv;gardevoir_sv
+63,Kirlia,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,kirlia,kirlia,kirlia,gallade_sv;gardevoir_sv
+64,Gardevoir,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,21,0,NOT_CERTIFIED,YES,gardevoir,gardevoir,gardevoir,gardevoir_sv
+65,Gallade,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,33,0,NOT_CERTIFIED,YES,gallade,gallade,gallade,gallade_sv
+66,Drowzee,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,drowzee,drowzee,drowzee,hypno
+67,Hypno,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,hypno,hypno,hypno,hypno
+68,Gastly,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,gastly,gastly,gastly,gengar_sv
+69,Haunter,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,haunter,haunter,haunter,gengar_sv
+70,Gengar,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,YES,gengar,gengar,gengar,gengar_sv
+71,Tandemaus,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,tandemaus,tandemaus,tandemaus,maushold
+72,Maushold,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,maushold,maushold,maushold,maushold
+73,Pichu,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,pichu,pichu,pichu,raichu_sv
+74,Pikachu,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,20,0,NOT_CERTIFIED,NO,pikachu,pikachu,pikachu,raichu_sv
+75,Raichu,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,21,0,NOT_CERTIFIED,YES,raichu,raichu,raichu,raichu_sv
+76,Fidough,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,40,29,NOT_CERTIFIED,NO,fidough,fidough,fidough,dachsbun
+77,Dachsbun,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,45,34,NOT_CERTIFIED,NO,dachsbun,dachsbun,dachsbun,dachsbun
+78,Slakoth,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,NO,slakoth,slakoth,slakoth,slaking
+79,Vigoroth,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,NO,vigoroth,vigoroth,vigoroth,slaking
+80,Slaking,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,slaking,slaking,slaking,slaking
+81,Bounsweet,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,9,0,NOT_CERTIFIED,NO,bounsweet,bounsweet,bounsweet,tsareena_sv
+82,Steenee,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,NO,steenee,steenee,steenee,tsareena_sv
+83,Tsareena,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,YES,tsareena,tsareena,tsareena,tsareena_sv
+84,Smoliv,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,31,22,NOT_CERTIFIED,NO,smoliv,smoliv,smoliv,arboliva
+85,Dolliv,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,31,22,NOT_CERTIFIED,NO,dolliv,dolliv,dolliv,arboliva
+86,Arboliva,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,45,32,NOT_CERTIFIED,NO,arboliva,arboliva,arboliva,arboliva
+87,Bonsly,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,bonsly,bonsly,bonsly,sudowoodo_sv
+88,Sudowoodo,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,18,0,NOT_CERTIFIED,YES,sudowoodo,sudowoodo,sudowoodo,sudowoodo_sv
+89,Rockruff,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,2,0,NOT_CERTIFIED,NO,rockruff,rockruff,rockruff,lycanroc
+90,Lycanroc,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,9,0,NOT_CERTIFIED,NO,lycanroc,lycanroc,lycanroc,lycanroc
+91,Rolycoly,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,10,0,NOT_CERTIFIED,NO,rolycoly,rolycoly,rolycoly,coalossal_sv
+92,Carkol,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,carkol,carkol,carkol,coalossal_sv
+93,Coalossal,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,YES,coalossal,coalossal,coalossal,coalossal_sv
+94,Shinx,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,shinx,shinx,shinx,luxray
+95,Luxio,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,luxio,luxio,luxio,luxray
+96,Luxray,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,luxray,luxray,luxray,luxray
+97,Starly,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,starly,starly,starly,staraptor
+98,Staravia,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,staravia,staravia,staravia,staraptor
+99,Staraptor,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,staraptor,staraptor,staraptor,staraptor
+100,Oricorio,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,4,0,NOT_CERTIFIED,NO,oricorio,oricorio,oricorio,oricorio
+101,Mareep,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,mareep,mareep,mareep,ampharos
+102,Flaaffy,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,flaaffy,flaaffy,flaaffy,ampharos
+103,Ampharos,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,20,0,NOT_CERTIFIED,NO,ampharos,ampharos,ampharos,ampharos
+104,Petilil,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,petilil,petilil,petilil,lilligant
+105,Lilligant,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,20,0,NOT_CERTIFIED,NO,lilligant,lilligant,lilligant,lilligant
+106,Shroomish,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,shroomish,shroomish,shroomish,breloom
+107,Breloom,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,19,0,NOT_CERTIFIED,NO,breloom,breloom,breloom,breloom
+108,Applin,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,2,0,NOT_CERTIFIED,NO,applin,applin,applin,appletun_sv;flapple_sv
+109,Flapple,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,YES,flapple,flapple,flapple,flapple_sv
+110,Appletun,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,appletun,appletun,appletun,appletun_sv
+111,Spoink,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,spoink,spoink,spoink,grumpig
+112,Grumpig,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,grumpig,grumpig,grumpig,grumpig
+113,Squawkabilly,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,156,116,NOT_CERTIFIED,NO,squawkabilly-blue;squawkabilly-green;squawkabilly-white;squawkabilly-yellow,squawkabilly-blue;squawkabilly-green;squawkabilly-white;squawkabilly-yellow,squawkabilly-blue;squawkabilly-green;squawkabilly-white;squawkabilly-yellow,squawkabilly-blue;squawkabilly-green;squawkabilly-white;squawkabilly-yellow
+114,Misdreavus,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,misdreavus,misdreavus,misdreavus,mismagius
+115,Mismagius,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,mismagius,mismagius,mismagius,mismagius
+116,Makuhita,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,makuhita,makuhita,makuhita,hariyama
+117,Hariyama,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,19,0,NOT_CERTIFIED,NO,hariyama,hariyama,hariyama,hariyama
+118,Crabrawler,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,crabrawler,crabrawler,crabrawler,crabominable
+119,Crabominable,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,crabominable,crabominable,crabominable,crabominable
+120,Salandit,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,salandit,salandit,salandit,salazzle_sv
+121,Salazzle,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,20,0,NOT_CERTIFIED,YES,salazzle,salazzle,salazzle,salazzle_sv
+122,Phanpy,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,phanpy,phanpy,phanpy,donphan
+123,Donphan,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,donphan,donphan,donphan,donphan
+124,Cufant,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,cufant,cufant,cufant,copperajah_sv
+125,Copperajah,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,YES,copperajah,copperajah,copperajah,copperajah_sv
+126,Gible,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,gible,gible,gible,garchomp
+127,Gabite,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,gabite,gabite,gabite,garchomp
+128,Garchomp,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,garchomp,garchomp,garchomp,garchomp
+129,Nacli,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,nacli,nacli,nacli,garganacl
+130,Naclstack,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,naclstack,naclstack,naclstack,garganacl
+131,Garganacl,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,garganacl,garganacl,garganacl,garganacl
+132,Wingull,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,NO,wingull,wingull,wingull,pelipper_sv
+133,Pelipper,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,18,0,NOT_CERTIFIED,YES,pelipper,pelipper,pelipper,pelipper_sv
+134,Magikarp,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,3,0,NOT_CERTIFIED,NO,magikarp,magikarp,magikarp,gyarados_sv
+135,Gyarados,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,19,0,NOT_CERTIFIED,YES,gyarados,gyarados,gyarados,gyarados_sv
+136,Arrokuda,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,10,0,NOT_CERTIFIED,NO,arrokuda,arrokuda,arrokuda,barraskewda_sv
+137,Barraskewda,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,YES,barraskewda,barraskewda,barraskewda,barraskewda_sv
+138,Basculin,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,basculin,basculin,basculin,basculin_sv
+139,Gulpin,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,gulpin,gulpin,gulpin,swalot
+140,Swalot,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,swalot,swalot,swalot,swalot
+141,Meowth,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,meowth,meowth,meowth,persian_sv
+142,Persian,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,YES,persian,persian,persian,persian_sv
+143,Drifloon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,drifloon,drifloon,drifloon,drifblim_sv
+144,Drifblim,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,YES,drifblim,drifblim,drifblim,drifblim_sv
+145,Flabébé,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,4,0,NOT_CERTIFIED,NO,flabebe,flabebe,flabebe,florges
+146,Floette,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,4,0,NOT_CERTIFIED,NO,floette,floette,floette,florges
+147,Florges,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,florges,florges,florges,florges
+148,Diglett,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,diglett,diglett,diglett,dugtrio_sv
+149,Dugtrio,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,YES,dugtrio,dugtrio,dugtrio,dugtrio_sv
+150,Torkoal,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,18,0,NOT_CERTIFIED,YES,torkoal,torkoal,torkoal,torkoal_sv
+151,Numel,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,2,0,NOT_CERTIFIED,NO,numel,numel,numel,camerupt
+152,Camerupt,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,2,0,NOT_CERTIFIED,NO,camerupt,camerupt,camerupt,camerupt
+153,Bronzor,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,bronzor,bronzor,bronzor,bronzong_sv
+154,Bronzong,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,YES,bronzong,bronzong,bronzong,bronzong_sv
+155,Axew,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,axew,axew,axew,haxorus_sv
+156,Fraxure,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,NO,fraxure,fraxure,fraxure,haxorus_sv
+157,Haxorus,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,YES,haxorus,haxorus,haxorus,haxorus_sv
+158,Mankey,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,NO,mankey,mankey,mankey,annihilape;annihilape_sv
+159,Primeape,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,NO,primeape,primeape,primeape,annihilape;annihilape_sv
+160,Annihilape,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,19,0,NOT_CERTIFIED,NO,annihilape,annihilape,annihilape,annihilape;annihilape_sv
+161,Meditite,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,meditite,meditite,meditite,medicham
+162,Medicham,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,medicham,medicham,medicham,medicham
+163,Riolu,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,2,0,NOT_CERTIFIED,NO,riolu,riolu,riolu,lucario_sv
+164,Lucario,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,YES,lucario,lucario,lucario,lucario_sv
+165,Charcadet,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,charcadet,charcadet,charcadet,armarouge;ceruledge
+166,Armarouge,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,armarouge,armarouge,armarouge,armarouge
+167,Ceruledge,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,ceruledge,ceruledge,ceruledge,ceruledge
+168,Barboach,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,NO,barboach,barboach,barboach,whiscash_sv
+169,Whiscash,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,YES,whiscash,whiscash,whiscash,whiscash_sv
+170,Tadbulb,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,36,26,NOT_CERTIFIED,NO,tadbulb,tadbulb,tadbulb,bellibolt
+171,Bellibolt,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,39,28,NOT_CERTIFIED,NO,bellibolt,bellibolt,bellibolt,bellibolt
+172,Goomy,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,9,0,NOT_CERTIFIED,NO,goomy,goomy,goomy,goodra_sv
+173,Sliggoo,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,NO,sliggoo,sliggoo,sliggoo,goodra_sv
+174,Goodra,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,goodra,goodra,goodra,goodra_sv
+175,Croagunk,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,9,0,NOT_CERTIFIED,NO,croagunk,croagunk,croagunk,toxicroak_sv
+176,Toxicroak,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,NO,toxicroak,toxicroak,toxicroak,toxicroak_sv
+177,Wattrel,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,38,28,NOT_CERTIFIED,NO,wattrel,wattrel,wattrel,kilowattrel
+178,Kilowattrel,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,41,31,NOT_CERTIFIED,NO,kilowattrel,kilowattrel,kilowattrel,kilowattrel
+179,Eevee,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,eevee,eevee,eevee,eevee_sv
+180,Vaporeon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,YES,vaporeon,vaporeon,vaporeon,eevee_sv
+181,Jolteon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,5,0,NOT_CERTIFIED,YES,jolteon,jolteon,jolteon,eevee_sv
+182,Flareon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,YES,flareon,flareon,flareon,eevee_sv
+183,Espeon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,5,0,NOT_CERTIFIED,YES,espeon,espeon,espeon,eevee_sv
+184,Umbreon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,5,0,NOT_CERTIFIED,YES,umbreon,umbreon,umbreon,eevee_sv
+185,Leafeon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,5,0,NOT_CERTIFIED,YES,leafeon,leafeon,leafeon,eevee_sv
+186,Glaceon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,YES,glaceon,glaceon,glaceon,eevee_sv
+187,Sylveon,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,5,0,NOT_CERTIFIED,YES,sylveon,sylveon,sylveon,eevee_sv
+188,Dunsparce,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,dunsparce,dunsparce,dunsparce,dudunsparce
+189,Dudunsparce,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,3,0,NOT_CERTIFIED,NO,dudunsparce,dudunsparce,dudunsparce,dudunsparce
+190,Deerling,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,NO,deerling,deerling,deerling,sawsbuck_sv
+191,Sawsbuck,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,sawsbuck,sawsbuck,sawsbuck,sawsbuck_sv
+192,Girafarig,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,girafarig,girafarig,girafarig,farigiraf
+193,Farigiraf,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,farigiraf,farigiraf,farigiraf,farigiraf
+194,Grimer,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,grimer,grimer,grimer,muk_sv
+195,Muk,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,8,0,NOT_CERTIFIED,NO,muk,muk,muk,muk_sv
+196,Maschiff,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,39,28,NOT_CERTIFIED,NO,maschiff,maschiff,maschiff,mabosstiff
+197,Mabosstiff,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,45,33,NOT_CERTIFIED,NO,mabosstiff,mabosstiff,mabosstiff,mabosstiff
+198,Toxel,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,4,0,NOT_CERTIFIED,NO,toxel,toxel,toxel,toxtricity_sv
+199,Toxtricity,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,toxtricity,toxtricity,toxtricity,toxtricity_sv
+200,Dedenne,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,5,0,NOT_CERTIFIED,NO,dedenne,dedenne,dedenne,dedenne_sv
+201,Pachirisu,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,5,0,NOT_CERTIFIED,NO,pachirisu,pachirisu,pachirisu,pachirisu_sv
+202,Shroodle,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,41,32,NOT_CERTIFIED,NO,shroodle,shroodle,shroodle,grafaiai
+203,Grafaiai,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,48,39,NOT_CERTIFIED,NO,grafaiai,grafaiai,grafaiai,grafaiai
+204,Stantler,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,5,0,NOT_CERTIFIED,NO,stantler,stantler,stantler,stantler_sv
+205,Foongus,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,foongus,foongus,foongus,amoonguss_sv
+206,Amoonguss,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,11,0,NOT_CERTIFIED,NO,amoonguss,amoonguss,amoonguss,amoonguss_sv
+207,Voltorb,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,voltorb,voltorb,voltorb,electrode_sv
+208,Electrode,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,electrode,electrode,electrode,electrode_sv
+209,Magnemite,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,magnemite,magnemite,magnemite,magnezone_sv
+210,Magneton,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,magneton,magneton,magneton,magnezone_sv
+211,Magnezone,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,magnezone,magnezone,magnezone,magnezone_sv
+212,Ditto,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,1,0,NOT_CERTIFIED,YES,ditto,ditto,ditto,ditto_sv
+213,Growlithe,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,growlithe,growlithe,growlithe,arcanine_sv
+214,Arcanine,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,YES,arcanine,arcanine,arcanine,arcanine_sv
+215,Teddiursa,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,5,0,NOT_CERTIFIED,NO,teddiursa,teddiursa,teddiursa,ursaring_sv
+216,Ursaring,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,ursaring,ursaring,ursaring,ursaring_sv
+217,Zangoose,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,zangoose,zangoose,zangoose,zangoose_sv
+218,Seviper,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,seviper,seviper,seviper,seviper_sv
+219,Swablu,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,swablu,swablu,swablu,altaria_sv
+220,Altaria,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,altaria,altaria,altaria,altaria_sv
+221,Skiddo,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,skiddo,skiddo,skiddo,gogoat_sv
+222,Gogoat,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,gogoat,gogoat,gogoat,gogoat_sv
+223,Tauros,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,42,0,NOT_CERTIFIED,NO,tauros_paldea_aqua;tauros_paldea_blaze;tauros_paldea_combat,tauros_paldea_aqua;tauros_paldea_blaze;tauros_paldea_combat,tauros_paldea_aqua;tauros_paldea_blaze;tauros_paldea_combat,tauros_paldea_aqua;tauros_paldea_blaze;tauros_paldea_combat
+224,Litleo,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,litleo,litleo,litleo,pyroar_sv
+225,Pyroar,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,NO,pyroar,pyroar,pyroar,pyroar_sv
+226,Stunky,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,6,0,NOT_CERTIFIED,NO,stunky,stunky,stunky,skuntank_sv
+227,Skuntank,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,7,0,NOT_CERTIFIED,YES,skuntank,skuntank,skuntank,skuntank_sv
+228,Zorua,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,zorua,zorua,zorua,zorua_sv
+229,Zoroark,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,zoroark,zoroark,zoroark,zorua_sv
+230,Sneasel,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,sneasel,sneasel,sneasel,sneasel_sv
+231,Weavile,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,YES,weavile,weavile,weavile,sneasel_sv
+232,Murkrow,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,murkrow,murkrow,murkrow,murkrow_sv
+233,Honchkrow,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,honchkrow,honchkrow,honchkrow,murkrow_sv
+234,Gothita,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,gothita,gothita,gothita,gothita_sv
+235,Gothorita,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,gothorita,gothorita,gothorita,gothita_sv
+236,Gothitelle,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,YES,gothitelle,gothitelle,gothitelle,gothita_sv
+237,Sinistea,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,sinistea,sinistea,sinistea,sinistea_sv
+238,Polteageist,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,YES,polteageist,polteageist,polteageist,sinistea_sv
+239,Mimikyu,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,mimikyu,mimikyu,mimikyu,mimikyu_sv
+240,Klefki,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,klefki,klefki,klefki,klefki_sv
+241,Indeedee,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+242,Bramblin,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,bramblin,bramblin,bramblin,brambleghast
+243,Brambleghast,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,brambleghast,brambleghast,brambleghast,brambleghast
+244,Toedscool,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,toedscool,toedscool,toedscool,toedscruel
+245,Toedscruel,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,22,6,NOT_CERTIFIED,NO,toedscruel,toedscruel,toedscruel,toedscruel
+246,Tropius,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,tropius,tropius,tropius,tropius_sv
+247,Fomantis,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,fomantis,fomantis,fomantis,fomantis_sv
+248,Lurantis,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,lurantis,lurantis,lurantis,fomantis_sv
+249,Klawf,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,2,NOT_CERTIFIED,NO,klawf,klawf,klawf,klawf
+250,Capsakid,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,capsakid,capsakid,capsakid,scovillain
+251,Scovillain,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,scovillain,scovillain,scovillain,scovillain
+252,Cacnea,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,cacnea,cacnea,cacnea,cacnea_sv
+253,Cacturne,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,cacturne,cacturne,cacturne,cacnea_sv
+254,Rellor,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,28,22,NOT_CERTIFIED,NO,rellor,rellor,rellor,rabsca
+255,Rabsca,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,31,17,NOT_CERTIFIED,NO,rabsca,rabsca,rabsca,rabsca
+256,Venonat,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,venonat,venonat,venonat,venonat_sv
+257,Venomoth,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,venomoth,venomoth,venomoth,venonat_sv
+258,Pineco,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,pineco,pineco,pineco,pineco_sv
+259,Forretress,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,forretress,forretress,forretress,pineco_sv
+260,Scyther,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,scyther,scyther,scyther,scyther_sv
+261,Scizor,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,scizor,scizor,scizor,scyther_sv
+262,Heracross,Returning,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,0,0,NOT_CERTIFIED,NO,heracross,heracross,heracross,heracross_sv
+263,Flittle,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,8,NOT_CERTIFIED,NO,flittle,flittle,flittle,espathra
+264,Espathra,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,22,8,NOT_CERTIFIED,NO,espathra,espathra,espathra,espathra
+265,Hippopotas,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+266,Hippowdon,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,hippowdon,,,
+267,Sandile,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+268,Krokorok,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+269,Krookodile,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+270,Silicobra,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+271,Sandaconda,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,sandaconda,,,
+272,Mudbray,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+273,Mudsdale,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,mudsdale,,,
+274,Larvesta,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+275,Volcarona,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+276,Bagon,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+277,Shelgon,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+278,Salamence,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+279,Tinkatink,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,31,17,NOT_CERTIFIED,NO,tinkatink,tinkatink,tinkatink,tinkaton
+280,Tinkatuff,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,25,11,NOT_CERTIFIED,NO,tinkatuff,tinkatuff,tinkatuff,tinkaton
+281,Tinkaton,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,31,16,NOT_CERTIFIED,NO,tinkaton,tinkaton,tinkaton,tinkaton
+282,Hatenna,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+283,Hattrem,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+284,Hatterene,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,hatterene,,,
+285,Impidimp,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+286,Morgrem,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+287,Grimmsnarl,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,grimmsnarl,,,
+288,Wiglett,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,7,NOT_CERTIFIED,NO,wiglett,wiglett,wiglett,wugtrio
+289,Wugtrio,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,26,16,NOT_CERTIFIED,NO,wugtrio,wugtrio,wugtrio,wugtrio
+290,Bombirdier,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,bombirdier,bombirdier,bombirdier,bombirdier
+291,Finizen,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,finizen,finizen,finizen,palafin
+292,Palafin,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,26,0,NOT_CERTIFIED,NO,palafin;palafin-hero,palafin;palafin-hero,palafin;palafin-hero,palafin
+293,Varoom,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,varoom,varoom,varoom,revavroom
+294,Revavroom,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,revavroom,revavroom,revavroom,revavroom
+295,Cyclizar,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,cyclizar,cyclizar,cyclizar,cyclizar
+296,Orthworm,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,orthworm,orthworm,orthworm,orthworm
+297,Sableye,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+298,Shuppet,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+299,Banette,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+300,Falinks,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,falinks,,,
+301,Hawlucha,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,hawlucha,,,
+302,Spiritomb,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+303,Noibat,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+304,Noivern,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,noivern,,,
+305,Dreepy,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+306,Drakloak,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+307,Dragapult,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,dragapult,,,
+308,Glimmet,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,glimmet,glimmet,glimmet,glimmora
+309,Glimmora,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,glimmora,glimmora,glimmora,glimmora
+310,Rotom,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,rotom,,,
+311,Greavard,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,greavard,greavard,greavard,houndstone
+312,Houndstone,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,houndstone,houndstone,houndstone,houndstone
+313,Oranguru,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+314,Passimian,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,passimian,,,
+315,Komala,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+316,Larvitar,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+317,Pupitar,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+318,Tyranitar,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+319,Stonjourner,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,stonjourner,,,
+320,Eiscue,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+321,Pincurchin,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,pincurchin,,,
+322,Sandygast,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+323,Palossand,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+324,Slowpoke,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+325,Slowbro,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+326,Slowking,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+327,Shellos,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+328,Gastrodon,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,gastrodon,,,
+329,Shellder,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+330,Cloyster,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,cloyster,,,
+331,Qwilfish,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,qwilfish,,,
+332,Luvdisc,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+333,Finneon,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+334,Lumineon,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+335,Bruxish,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+336,Alomomola,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+337,Skrelp,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+338,Dragalge,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+339,Clauncher,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+340,Clawitzer,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+341,Tynamo,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+342,Eelektrik,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+343,Eelektross,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+344,Mareanie,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+345,Toxapex,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,toxapex,,,
+346,Flamigo,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,flamigo,flamigo,flamigo,flamigo
+347,Dratini,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+348,Dragonair,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+349,Dragonite,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+350,Snom,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+351,Frosmoth,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,frosmoth,,,
+352,Snover,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+353,Abomasnow,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,abomasnow,,,
+354,Delibird,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,delibird,,,
+355,Cubchoo,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+356,Beartic,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,beartic,,,
+357,Snorunt,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+358,Glalie,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,glalie,,,
+359,Froslass,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,froslass,,,
+360,Cryogonal,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+361,Cetoddle,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,cetoddle,cetoddle,cetoddle,cetitan
+362,Cetitan,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,cetitan,cetitan,cetitan,cetitan
+363,Bergmite,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+364,Avalugg,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,avalugg,,,
+365,Rufflet,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+366,Braviary,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,braviary,,,
+367,Pawniard,Returning,MISSING_REFERENCE_DATA,False,False,False,True,0,0,MISSING,NO,,,,kingambit
+368,Bisharp,Returning,MISSING_REFERENCE_DATA,True,False,False,True,0,0,MISSING,YES,bisharp,,,kingambit
+369,Kingambit,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,kingambit,kingambit,kingambit,kingambit
+370,Deino,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+371,Zweilous,Returning,MISSING_REFERENCE_DATA,False,False,False,False,0,0,MISSING,NO,,,,
+372,Hydreigon,Returning,MISSING_REFERENCE_DATA,True,False,False,False,0,0,MISSING,YES,hydreigon,,,
+373,Veluza,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,veluza,veluza,veluza,veluza
+374,Dondozo,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,dondozo,dondozo,dondozo,dondozo
+375,Tatsugiri,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,tatsugiri,tatsugiri,tatsugiri,tatsugiri
+376,Great Tusk,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,great_tusk,great_tusk,great_tusk,great_tusk
+377,Scream Tail,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,scream_tail,scream_tail,scream_tail,scream_tail
+378,Brute Bonnet,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,15,0,NOT_CERTIFIED,NO,brute_bonnet,brute_bonnet,brute_bonnet,brute_bonnet
+379,Flutter Mane,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,flutter_mane,flutter_mane,flutter_mane,flutter_mane
+380,Slither Wing,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,slither_wing,slither_wing,slither_wing,slither_wing
+381,Sandy Shocks,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,sandy_shocks,sandy_shocks,sandy_shocks,sandy_shocks
+382,Iron Treads,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,iron_treads,iron_treads,iron_treads,iron_treads
+383,Iron Bundle,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,14,0,NOT_CERTIFIED,NO,iron_bundle,iron_bundle,iron_bundle,iron_bundle
+384,Iron Hands,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,iron_hands,iron_hands,iron_hands,iron_hands
+385,Iron Jugulis,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,iron_jugulis,iron_jugulis,iron_jugulis,iron_jugulis
+386,Iron Moth,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,iron_moth,iron_moth,iron_moth,iron_moth
+387,Iron Thorns,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,iron_thorns,iron_thorns,iron_thorns,iron_thorns
+388,Frigibax,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,13,0,NOT_CERTIFIED,NO,frigibax,frigibax,frigibax,baxcalibur
+389,Arctibax,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,arctibax,arctibax,arctibax,baxcalibur
+390,Baxcalibur,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,baxcalibur,baxcalibur,baxcalibur,baxcalibur
+391,Gimmighoul,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,2,0,NOT_CERTIFIED,NO,gimmighoul,gimmighoul,gimmighoul,gholdengo
+392,Gholdengo,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,12,0,NOT_CERTIFIED,NO,gholdengo,gholdengo,gholdengo,gholdengo
+393,Wo-Chien,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,18,0,NOT_CERTIFIED,NO,wo-chien,wo-chien,wo-chien,wo-chien
+394,Chien-Pao,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,19,0,NOT_CERTIFIED,NO,chien-pao,chien-pao,chien-pao,chien-pao
+395,Ting-Lu,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,18,0,NOT_CERTIFIED,NO,ting-lu,ting-lu,ting-lu,ting-lu
+396,Chi-Yu,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,18,0,NOT_CERTIFIED,NO,chi-yu,chi-yu,chi-yu,chi-yu
+397,Roaring Moon,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,17,0,NOT_CERTIFIED,NO,roaring_moon,roaring_moon,roaring_moon,roaring_moon
+398,Iron Valiant,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,18,0,NOT_CERTIFIED,NO,iron_valiant,iron_valiant,iron_valiant,iron_valiant
+399,Koraidon,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,koraidon,koraidon,koraidon,koraidon
+400,Miraidon,New Gen IX,PRESENT_COMPLETENESS_UNVERIFIED,True,True,True,True,16,0,NOT_CERTIFIED,NO,miraidon,miraidon,miraidon,miraidon

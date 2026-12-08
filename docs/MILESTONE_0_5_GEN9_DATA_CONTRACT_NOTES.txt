@@ -1,0 +1,65 @@
+POKEMON BATTLE COMPASS — MILESTONE 0.5
+GEN IX POKEMON / LEARNSET / ABILITY DATA CONTRACT
+
+Scope
+-----
+Establish a validated schema for base Scarlet/Violet species/forms, learnsets,
+and eligible abilities, without modifying or reinterpreting Gen VIII datasets.
+
+New files
+---------
+engine/gen9_data.py
+    validate_sv_catalogs(base_stats, learnsets, abilities, known_moves=None)
+    load_sv_catalogs(data_dir=None, known_moves=None)
+    Gen9DataError
+
+tests/test_gen9_data_contract.py
+    Seven focused schema tests.
+
+Prospective production datasets (NOT supplied or fabricated in this milestone)
+-----------------------------------------------------------------------------
+data/pokemon_base_stats_sv.json
+  List of {pokemon_id, HP, ATK, DEF, SPA, SPD, SPE} records.
+  Pokemon IDs are lowercase canonical form IDs; base stats are positive 1..255.
+
+data/learnsets_sv.json
+  {"schema_version":1,"game":"Scarlet/Violet","pokemon":{<ID>:{
+    "name":<display name>, "gender":<null or label>,
+    "moves":{<move name>:[{
+      "method":"level"|"tm"|"reminder"|"evolution"|"egg"|"other",
+      "level":<level when level method>, "item":<TM identifier when TM>,
+      "availability":"base_game"|..., 
+      "supported_for_validation":<bool>,"supported_for_strategy":<bool>
+    }]}
+  }}}
+  Egg-only methods are explicitly unsupported under the Compass strategy policy.
+  Data-collection will need a careful policy for reminder/evolution moves.
+
+data/abilities_registry_sv.json
+  {"schema_version":1,"game":"Scarlet/Violet","pokemon":{
+    <ID>:{"normal":[<ability>,...], "hidden":<ability or null>}
+  }}
+
+IDs must match exactly across the three registries, including form suffixes.
+Example test fixture (NOT a production registry): wooper-paldea.
+
+What this milestone DOES NOT do
+-------------------------------
+- It does not claim Paldea species/learnset/ability datasets are populated.
+- It does not enable Scarlet/Violet reference-data loading in Battle Compass.
+- It does not alter the existing SwSh learnset and species identity resolvers.
+- It does not model egg-move breeding, PP, residual chip, or doubles.
+- It does not decide final alternate-form naming beyond canonical ID parity.
+
+Validation
+----------
+python -m unittest discover -s tests -p "test_*.py" -v
+Result: 61/61 passing in working source snapshot (54 existing, 7 new).
+
+Next data milestone
+-------------------
+Research and populate base-game Paldea species/forms and ability eligibility,
+then build Scarlet/Violet learnset records and verify machine, level and
+reminder methods against authoritative SV-version data. Preserve Gen VIII
+files unchanged. Once catalogs are complete, wire the game-specific loader
+and canonical form resolver into recommendation and My Team pipelines.

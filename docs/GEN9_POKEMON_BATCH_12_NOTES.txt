@@ -1,0 +1,9 @@
+GEN IX POKEMON BATCH 12 — December 8, 2026
+
+Adds ten returning species: Combee, Vespiquen; Rookidee, Corvisquire, Corviknight; Happiny, Chansey, Blissey; Surskit, Masquerain. Four new family-level Paldea Journey plans.
+
+Source: https://rotomlabs.net/dex/scarlet-violet/{species} (individual Scarlet/Violet stat, ability, level-up, encounter and evolution tables). Surskit Lv8 South Province Area One; Combee Lv5-8 South Province Area One; Rookidee Lv7-17 South Province Area Three; Chansey fixed Lv16 South Province Area Four.
+
+Level-up and evolution moves populated. TM compatibility is NOT included and remains for dedicated Gen IX TM pass. Excluded egg-only and DLC-era moves. Combee evolves only if female at Lv21; Happiny needs Oval Stone during daytime; Chansey friendship evolution.
+
+No original Galar Journey record was changed. Traversal statuses are unverified, with no static danger rating.

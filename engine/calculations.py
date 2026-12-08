@@ -18,7 +18,9 @@ from engine.mechanics import (
     get_weather_defense_stat_multiplier,
     get_effective_pokemon_types,
     get_effective_move_type,
+    get_active_tera_type,
 )
+from engine.battle_context import BattleContext, resolve_battle_context
 from engine.notes import build_notes, build_battle_notes, build_why_explanation
 
 
@@ -91,6 +93,8 @@ def resolve_move_for_matchup(
     move,
     attacker_opponent_iv_override=None,
     defender_opponent_iv_override=None,
+    *,
+    context: BattleContext | None = None,
 ):
     """Return a matchup-specific move copy for deterministic custom rules."""
     resolved = dict(move)
@@ -98,10 +102,15 @@ def resolve_move_for_matchup(
     effective_move_type = get_effective_move_type(
         attacker,
         resolved,
+        context=context,
     )
     if effective_move_type:
         resolved["Type"] = effective_move_type
-    if damage_method == "HigherOffensiveStat":
+    tera_blast_active = (
+        str(move.get("Move") or "").casefold() == "tera blast"
+        and get_active_tera_type(attacker, context, attacker=True) is not None
+    )
+    if damage_method == "HigherOffensiveStat" or tera_blast_active:
         attack = get_stat(
             attacker,
             "ATK",
@@ -117,6 +126,9 @@ def resolve_move_for_matchup(
             if attack > special_attack
             else "Special"
         )
+    elif str(move.get("Move") or "").casefold() == "tera blast":
+        # Tera Blast is Special until its user Terastallizes.
+        resolved["Category"] = "Special"
     elif damage_method == "BestRawDamageCategory":
         attack = get_stat(
             attacker,
@@ -278,6 +290,33 @@ def get_effective_move_power(
         return 0
 
 
+def apply_tera_power_floor(attacker, move, effective_power, power_multiplier, context):
+    """Apply Gen IX's conditional 60-BP floor after power-boosting abilities.
+
+    Only ordinary fixed-base-power, single-hit, non-priority attacks qualify.
+    Returns (base_power, power_multiplier) to avoid doubling an ability boost.
+    """
+    tera_type = get_active_tera_type(attacker, context, attacker=True)
+    if not tera_type or move.get("Type") != tera_type:
+        return effective_power, power_multiplier
+    if move.get("Category") == "Status" or move.get("DamageMethod") not in (None, "Standard"):
+        return effective_power, power_multiplier
+    if float(move.get("Priority") or 0) > 0 or float(move.get("Hits") or 1) != 1:
+        return effective_power, power_multiplier
+    # Effects with altered power are excluded; only a fixed stored base power
+    # lower than 60 can receive the Tera minimum.
+    try:
+        stored_power = float(move.get("Power") or 0)
+    except (ValueError, TypeError):
+        return effective_power, power_multiplier
+    if not 0 < stored_power < 60:
+        return effective_power, power_multiplier
+    adjusted_power = effective_power * power_multiplier
+    if adjusted_power < 60:
+        return 60, 1
+    return effective_power, power_multiplier
+
+
 def get_deterministic_fixed_damage(attacker, move):
     """Return modeled fixed HP damage, or None when damage remains tactical-only."""
     if move.get("DamageMethod") != "Fixed":
@@ -392,11 +431,15 @@ def calculate_move_score(
     items=None,
     ability_rules=None,
     weather_override=None,
+    *,
+    context: BattleContext | None = None,
 ):
+    context = resolve_battle_context(context)
     move = resolve_move_for_matchup(
         attacker,
         defender,
         move,
+        context=context,
     )
     move = _weather_resolved_move(attacker, defender, move, weather_override)
     if move["Category"] == "Status":
@@ -435,7 +478,7 @@ def calculate_move_score(
         attacker.get("Type2"),
     ]
     defender_types = get_effective_pokemon_types(
-        defender
+        defender, context=context,
     )
     effectiveness = get_move_type_multiplier(
         move,
@@ -454,14 +497,7 @@ def calculate_move_score(
         attacker_types,
         attacker,
         ability_rules,
-    )
-    item_damage_multiplier = get_item_damage_multiplier(
-        attacker,
-        defender,
-        move,
-        items,
-        effectiveness,
-        effective_power=effective_power,
+        context=context,
     )
     item_attack_multiplier = get_item_attack_stat_multiplier(
         attacker,
@@ -472,6 +508,17 @@ def calculate_move_score(
         attacker,
         move,
         ability_rules,
+    )
+    effective_power, power_multiplier = apply_tera_power_floor(
+        attacker, move, effective_power, power_multiplier, context,
+    )
+    item_damage_multiplier = get_item_damage_multiplier(
+        attacker,
+        defender,
+        move,
+        items,
+        effectiveness,
+        effective_power=effective_power,
     )
     weather = weather_override if weather_override is not None else get_guaranteed_weather(attacker, defender)
     weather_damage_multiplier = get_weather_damage_multiplier(
@@ -543,18 +590,22 @@ def calculate_damage_range(
     attacker_opponent_iv_override=None,
     defender_opponent_iv_override=None,
     weather_override=None,
+    *,
+    context: BattleContext | None = None,
 ):
     """Estimate minimum and maximum damage using the in-game formula shape.
     The estimate uses the same modeled stats and multipliers as Move Score,
     then applies the Gen VIII random damage range. It intentionally assumes
     the defender's currently modeled, unboosted defensive stat.
     """
+    context = resolve_battle_context(context)
     move = resolve_move_for_matchup(
         attacker,
         defender,
         move,
         attacker_opponent_iv_override,
         defender_opponent_iv_override,
+        context=context,
     )
     move = _weather_resolved_move(attacker, defender, move, weather_override)
     if move["Category"] == "Status":
@@ -592,7 +643,7 @@ def calculate_damage_range(
         attacker.get("Type2"),
     ]
     defender_types = get_effective_pokemon_types(
-        defender
+        defender, context=context,
     )
     effectiveness = get_move_type_multiplier(
         move,
@@ -612,14 +663,7 @@ def calculate_damage_range(
         attacker_types,
         attacker,
         ability_rules,
-    )
-    item_damage_multiplier = get_item_damage_multiplier(
-        attacker,
-        defender,
-        move,
-        items,
-        effectiveness,
-        effective_power=effective_power,
+        context=context,
     )
     item_attack_multiplier = get_item_attack_stat_multiplier(
         attacker,
@@ -630,6 +674,17 @@ def calculate_damage_range(
         attacker,
         move,
         ability_rules,
+    )
+    effective_power, power_multiplier = apply_tera_power_floor(
+        attacker, move, effective_power, power_multiplier, context,
+    )
+    item_damage_multiplier = get_item_damage_multiplier(
+        attacker,
+        defender,
+        move,
+        items,
+        effectiveness,
+        effective_power=effective_power,
     )
     weather = weather_override if weather_override is not None else get_guaranteed_weather(attacker, defender)
     weather_damage_multiplier = get_weather_damage_multiplier(
@@ -825,7 +880,10 @@ def get_best_move(
     ability_rules=None,
     moves_data=None,
     weather_override=None,
+    *,
+    context: BattleContext | None = None,
 ):
+    context = resolve_battle_context(context)
     best_move = None
     best_score = 0
     for move in get_moves(
@@ -839,6 +897,7 @@ def get_best_move(
             items,
             ability_rules,
             weather_override=weather_override,
+            context=context,
         )
         if score > best_score:
             best_score = score
@@ -846,7 +905,8 @@ def get_best_move(
     return best_move, best_score
 
 
-def get_worst_incoming_move(opponent, defender, items, ability_rules=None, moves_data=None, weather_override=None):
+def get_worst_incoming_move(opponent, defender, items, ability_rules=None, moves_data=None, weather_override=None, *, context: BattleContext | None = None):
+    context = resolve_battle_context(context)
     worst_move = None
     worst_score = -1
     for move in get_moves(opponent, moves_data):
@@ -857,6 +917,7 @@ def get_worst_incoming_move(opponent, defender, items, ability_rules=None, moves
             items,
             ability_rules,
             weather_override=weather_override,
+            context=context.reversed(),
         )
         if score > worst_score:
             worst_score = score
@@ -871,7 +932,10 @@ def calculate_matchup_ratio(
     ability_rules=None,
     moves_data=None,
     weather_override=None,
+    *,
+    context: BattleContext | None = None,
 ):
+    context = resolve_battle_context(context)
     best_move, best_score = get_best_move(
         attacker,
         defender,
@@ -879,6 +943,7 @@ def calculate_matchup_ratio(
         ability_rules,
         moves_data,
         weather_override=weather_override,
+        context=context,
     )
     # An empty or status-only moveset has no offensive matchup
     # to evaluate. Return immediately before calculating incoming
@@ -892,6 +957,7 @@ def calculate_matchup_ratio(
         ability_rules,
         moves_data,
         weather_override=weather_override,
+        context=context,
     )
     if worst_score == 0:
         return (
@@ -1047,7 +1113,10 @@ def find_best_team_member(
     moves_data=None,
     weather_override=None,
     weather_by_member=None,
+    *,
+    context: BattleContext | None = None,
 ):
+    context = resolve_battle_context(context)
     all_results = []
     opponent_hp = get_stat(opponent, "HP")
     opponent_spe = get_stat(opponent, "SPE")
@@ -1073,6 +1142,7 @@ def find_best_team_member(
             ability_rules,
             moves_data,
             weather_override=member_weather,
+            context=context,
         )
         if best_move is None:
             continue
@@ -1083,6 +1153,7 @@ def find_best_team_member(
             items,
             ability_rules,
             weather_override=member_weather,
+            context=context,
         )
         effective_team_speed = (
             pokemon.get("SPE", 0)
@@ -1295,7 +1366,8 @@ def calculate_incoming_multiplier(
     )
 
 
-def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data=None, *, weather_override=None):
+def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data=None, *, weather_override=None, context: BattleContext | None = None):
+    context = resolve_battle_context(context)
     results = []
     team_status_effects = get_team_status_effects(team, moves_data)
     opponent_moves = get_moves(opponent, moves_data)
@@ -1316,6 +1388,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             ability_rules,
             moves_data,
             weather_override=weather_override,
+            context=context,
         )
         if best_move is None:
             continue
@@ -1328,11 +1401,13 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             pokemon,
             opponent,
             best_move,
+            context=context,
         )
         worst_move = resolve_move_for_matchup(
             opponent,
             pokemon,
             worst_move,
+            context=context.reversed(),
         )
         # The scoring path resolves Weather Ball under the projected weather.
         # Use that same effective type for the displayed recommendation and
@@ -1346,7 +1421,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
         type_effectiveness = get_move_type_multiplier(
             best_move,
             get_effective_pokemon_types(
-                opponent
+                opponent, context=context,
             ),
         )
         best_effective_power = get_effective_move_power(
@@ -1401,6 +1476,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             items,
             ability_rules,
             weather_override=weather_override,
+            context=context,
         )
         offensive_possible_target_hp = get_stat(
             opponent,
@@ -1418,6 +1494,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             ability_rules,
             defender_opponent_iv_override=AVERAGE_OPPONENT_IV,
             weather_override=weather_override,
+            context=context,
         )
         (
             incoming_min_damage,
@@ -1429,6 +1506,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             items,
             ability_rules,
             weather_override=weather_override,
+            context=context.reversed(),
         )
         team_member_hp = get_stat(pokemon, "HP")
         incoming_hp_ratio = (

@@ -1,0 +1,5 @@
+GEN IX POKÉMON BATCH 20 — December 8, 2026
+15 species: Eevee and eight evolutions; Dunsparce, Deerling, Sawsbuck, Girafarig, Grimer, Muk. Three new acquisition plans (Eevee family, Deerling family, Grimer family); Dunsparce and Girafarig are already covered by Dudunsparce and Farigiraf family plans.
+Sources: https://rotomlabs.net/dex/scarlet-violet/ species pages and Scarlet/Violet encounters, including South Province (Area Five) and East Province (Area Two).
+Level-up learnsets are incomplete for several evolved Eevee forms and Muk, and TM compatibility is deferred for all. Do NOT enable strategy recommendations from these records until completeness validation. Seasonal Deerling/Sawsbuck artwork exists, but one mechanical species record per line is intended because seasonal form differences are cosmetic.
+All three new Journey acquisition routes have traversal_verified=false; unverified route accessibility is not assumed. Shared Gen VIII base stats reused when exact stat profiles match; no Galar Journey records modified.

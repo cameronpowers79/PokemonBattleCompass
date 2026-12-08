@@ -1,0 +1,3319 @@
+{
+  "schema_version": 1,
+  "game": "Scarlet/Violet",
+  "policy": "Every category requires independent source verification; a nonempty move list is never proof of completeness. No Gen IX recommendations until ready_for_recommendations is verified and enforced by the Recommender.",
+  "pokemon": {
+    "abomasnow": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "alomomola": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "altaria": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "amoonguss": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "ampharos": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "annihilape": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "appletun": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "applin": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "arboliva": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "arcanine": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "arctibax": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "armarouge": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "arrokuda": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "avalugg": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "axew": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "azumarill": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "azurill": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "bagon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "banette": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "barboach": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "barraskewda": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "basculin": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "baxcalibur": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "beartic": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "bellibolt": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "bergmite": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "bisharp": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "blissey": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "bombirdier": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "bonsly": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "bounsweet": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "brambleghast": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "bramblin": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "braviary": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "breloom": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "bronzong": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "bronzor": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "brute_bonnet": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "bruxish": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "buizel": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "cacnea": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "cacturne": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "camerupt": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "capsakid": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "carkol": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "ceruledge": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "cetitan": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "cetoddle": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "chansey": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "charcadet": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "chewtle": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "chi-yu": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "chien-pao": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "clauncher": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "clawitzer": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "clodsire": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "cloyster": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "coalossal": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "combee": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "copperajah": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "corviknight": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "corvisquire": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "crabominable": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "crabrawler": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "croagunk": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "crocalor": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "cryogonal": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "cubchoo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "cufant": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "cyclizar": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "dachsbun": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "dedenne": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "deerling": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "deino": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "delibird": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "diglett": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "ditto": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "dolliv": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "dondozo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "donphan": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "dragalge": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "dragapult": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "dragonair": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "dragonite": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "drakloak": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "dratini": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "drednaw": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "dreepy": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "drifblim": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "drifloon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "drowzee": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "dudunsparce": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "dugtrio": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "dunsparce": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "eelektrik": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "eelektross": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "eevee": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "eiscue": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "electrode": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "espathra": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "espeon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "falinks": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "farigiraf": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "fidough": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "finizen": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "finneon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "flaaffy": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "flabebe": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "flamigo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "flapple": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "flareon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "fletchinder": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "fletchling": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "flittle": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "floatzel": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "floette": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "floragato": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "florges": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "flutter_mane": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "fomantis": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "foongus": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "forretress": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "fraxure": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "frigibax": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "froslass": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "frosmoth": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "fuecoco": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gabite": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gallade": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "garchomp": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gardevoir": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "garganacl": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "gastly": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gastrodon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "gengar": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gholdengo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gible": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gimmighoul": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "girafarig": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "glaceon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "glalie": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "glimmet": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "glimmora": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gogoat": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "golduck": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "goodra": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "goomy": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gothita": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "gothitelle": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "gothorita": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "grafaiai": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "great_tusk": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "greavard": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "greedent": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "grimer": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "grimmsnarl": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "growlithe": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "grumpig": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gulpin": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gumshoos": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "gyarados": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "happiny": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "hariyama": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "hatenna": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "hatterene": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "hattrem": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "haunter": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "hawlucha": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "haxorus": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "heracross": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "hippopotas": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "hippowdon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "honchkrow": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "hoppip": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "houndoom": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "houndour": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "houndstone": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "hydreigon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "hypno": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "igglybuff": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "impidimp": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "indeedee-female": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "indeedee-male": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "iron_bundle": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "iron_hands": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "iron_jugulis": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "iron_moth": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "iron_thorns": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "iron_treads": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "iron_valiant": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "jigglypuff": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "jolteon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "jumpluff": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "kilowattrel": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "kingambit": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "kirlia": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "klawf": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "klefki": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "komala": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "koraidon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "kricketot": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "kricketune": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "krokorok": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "krookodile": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "larvesta": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "larvitar": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "leafeon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "lechonk": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "lilligant": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "litleo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "lokix": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "lucario": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "lumineon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "lurantis": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "luvdisc": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "luxio": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "luxray": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "lycanroc": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "mabosstiff": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "magikarp": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "magnemite": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "magneton": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "magnezone": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "makuhita": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "mankey": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "mareanie": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "mareep": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "marill": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "maschiff": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "masquerain": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "maushold": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "medicham": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "meditite": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "meowscarada": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "meowth": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "mimikyu": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "miraidon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "misdreavus": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "mismagius": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "morgrem": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "mudbray": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "mudsdale": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "muk": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "murkrow": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "nacli": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "naclstack": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "noibat": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "noivern": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "numel": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "nymble": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "oinkologne-female": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "oinkologne-male": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "oranguru": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "oricorio": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "orthworm": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "pachirisu": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "palafin": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "palafin-hero": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "palossand": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "passimian": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "pawmi": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "pawmo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "pawmot": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "pawniard": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "pelipper": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "persian": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "petilil": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "phanpy": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "pichu": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "pikachu": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "pincurchin": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "pineco": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "polteageist": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "primeape": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "psyduck": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "pupitar": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "pyroar": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "quaquaval": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "quaxly": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "quaxwell": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "qwilfish": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "rabsca": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "raichu": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "ralts": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "rellor": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "revavroom": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "riolu": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "roaring_moon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "rockruff": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "rolycoly": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "rookidee": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "rotom": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "rotom-fan": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "rotom-frost": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "rotom-heat": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "rotom-mow": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "rotom-wash": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "rufflet": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "sableye": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "salamence": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "salandit": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "salazzle": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "sandaconda": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "sandile": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "sandy_shocks": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "sandygast": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "sawsbuck": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "scatterbug": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "scizor": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "scovillain": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "scream_tail": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "scyther": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "seviper": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "shelgon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "shellder": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "shellos": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "shinx": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "shroodle": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "shroomish": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "shuppet": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "silicobra": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "sinistea": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "skeledirge": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "skiddo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "skiploom": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "skrelp": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "skuntank": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "skwovet": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "slaking": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "slakoth": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "sliggoo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "slither_wing": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "slowbro": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "slowking": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "slowpoke": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "smoliv": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "sneasel": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "snom": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "snorunt": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "snover": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    },
+    "spewpa": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "spidops": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "spiritomb": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "spoink": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "sprigatito": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "squawkabilly-blue": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "squawkabilly-green": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "squawkabilly-white": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "squawkabilly-yellow": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "stantler": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "staraptor": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "staravia": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "starly": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "steenee": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "stonjourner": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "stunky": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "sudowoodo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "sunflora": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "sunkern": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "surskit": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "swablu": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "swalot": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "sylveon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tadbulb": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "talonflame": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tandemaus": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tarountula": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tatsugiri": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tauros_paldea_aqua": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tauros_paldea_blaze": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tauros_paldea_combat": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "teddiursa": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "ting-lu": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tinkatink": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tinkaton": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tinkatuff": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "toedscool": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "toedscruel": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "torkoal": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "toxapex": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "toxel": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "toxicroak": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "toxtricity": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "toxtricity-low-key": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tropius": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "tsareena": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "tynamo": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 25: move data not yet populated; requires full verification"
+    },
+    "tyranitar": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "umbreon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "ursaring": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "vaporeon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "varoom": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "veluza": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "venomoth": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "venonat": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "vespiquen": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "vigoroth": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "vivillon": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "volcarona": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "voltorb": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "wattrel": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "weavile": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "whiscash": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "wigglytuff": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "wiglett": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "wingull": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "wo-chien": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "wooper-paldea": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "wugtrio": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "yungoos": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "zangoose": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Existing moves are not certified exhaustive"
+    },
+    "zoroark": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "zorua": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Missing all move entries"
+    },
+    "zweilous": {
+      "level_up_verified": false,
+      "evolution_verified": false,
+      "tm_verified": false,
+      "other_methods_verified": false,
+      "ready_for_recommendations": false,
+      "notes": "Batch 26: complete Gen IX level-up, evolution, TM and other move-method verification required."
+    }
+  }
+}

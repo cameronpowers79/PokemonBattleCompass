@@ -1,0 +1,35 @@
+GEN IX SHARED BASE STAT CLEANUP — post Batch 14
+
+Removed 11 exactly identical records from data/pokemon_base_stats_sv.json:
+arcanine, corviknight, drednaw, dugtrio, gallade, gardevoir, gengar,
+greedent, persian, raichu, vespiquen.
+177 -> 166 Gen IX-only/override rows. Sword/Shield stats file remains unchanged.
+
+engine/gen9_data.py now validates the Gen IX records against the union of SV-specific
+stats and exact-ID shared stats from pokemon_base_stats_swsh.json. It returns
+an effective merged base_stats list to existing callers, without copying the
+shared rows into the SV JSON. Abilities/learnsets stay SV-specific.
+
+engine/base_stats_registry.py gains base_stats_for_id(pokemon_id, game=...), an
+exact-ID game-aware lookup that prefers SV-specific records then the shared
+Galar file. No fallback to a different form or species.
+
+Updated batch tests that had assumed all effective stats must be physically
+present in the SV file; updated the read-only Paldea coverage utility to count
+shared stats while still requiring SV abilities, learnsets and Journey plans.
+
+Tests: 161 tests passed (existing suite + three new checks).
+
+PINNED FOLLOW-UP BEFORE ENABLING GEN IX RECOMMENDATIONS:
+  - Propagate selected game into base_stat_profiles()/role_base_stats() and all
+    Recommender callers (team_complementarity, potential_coverage,
+    strategy_capabilities, onboarding and Battle Compass presentation).
+  - Use common game-aware lookup for stats in all these paths, including
+    opponent and special-form contexts. Verify exact species/form ID mapping.
+  - Add cross-generation integration tests for those consumers.
+  - Keep SV learnsets/ability eligibilities separate; stats fallback must NOT
+    trigger a Gen VIII learnset or ability fallback.
+  - Avoid further duplication by auditing any new SV stat row against the
+    exact same ID in the shared file before writing it.
+
+No UI integration of Gen IX Recommenders is claimed in this milestone.

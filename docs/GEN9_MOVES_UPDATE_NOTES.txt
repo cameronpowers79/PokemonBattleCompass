@@ -1,0 +1,46 @@
+Pokémon Battle Compass — Base Scarlet/Violet New-Move Data Pass
+2026-12-08
+
+FILES
+  data/moves.json                  Replace existing file
+  tests/test_gen9_moves_data.py   Add to tests/
+
+SCOPE
+- Original-release (November 2022) Scarlet/Violet move roster introduced in Gen IX.
+- 48 Gen IX moves in scope, including five Starmobile-only Torque moves.
+- 42 new moves appended; 6 preexisting Gen IX moves reconciled.
+- Original move count: 780. Updated count: 822.
+- No earlier-generation move entries altered.
+- No PP fields added or used.
+- No moves introduced by post-launch Walking Wake/Iron Leaves, DLC, or Legends: Z-A.
+
+PREEXISTING GEN IX ENTRIES RECONCILED
+  Tera Blast: description clarified; retains Variable handling already supported by Gen IX battle context.
+  Flower Trick: corrected 0 Power/0 Hits to 70 Power/1 Hit, DamageMethod Standard.
+  Mortal Spin: direct poison effect marked, hazard removal preserved.
+  Twin Beam: verified dual-hit stats.
+  Bitter Blade: retained HP-stealing tag and 90-power contact.
+  Gigaton Hammer: verified 160 power and consecutive-use caveat.
+
+ENGINE LIMITATIONS (NOT NEWLY IMPLEMENTED)
+The data schema describes special effects, but current calculations do not model every one of them:
+- Last Respects / Rage Fist escalating power: requires faint-count/hit-history state.
+- Population Bomb: variable 1–10-hit probability not fully modeled.
+- Raging Bull: Paldean Tauros form-specific attack type not yet resolved.
+- Collision Course / Electro Drift: extra boost on super-effective hits not yet modeled.
+- Ruination / Comeuppance: non-standard target-HP or prior-hit-based damage.
+- Double Shock: type loss after use; and Glaive Rush follow-up vulnerability.
+- Fillet Away / Tidy Up stat stages represented as user setup; no turn-by-turn simulation.
+- Starmobile-exclusive attacks included because Team Star bosses are in the planned opponent roster.
+- Residual effects, PP, and doubles effects intentionally not modeled.
+- New damaging move entries can be displayed and inspected before bespoke mechanics are completed, but variable/special-case move results require review before calling them fully supported.
+
+VALIDATION
+- New file uses precisely the existing 22-key move record schema.
+- Unique name check, record schema check, expected Gen IX roster check,
+  representative property checks, and original-release scope exclusions.
+- 54/54 tests pass in the working source snapshot (existing 48 plus six new tests).
+
+SOURCES
+https://www.serebii.net/scarletviolet/attacks.shtml
+https://bulbapedia.bulbagarden.net/wiki/List_of_moves_by_availability_in_Generation_IX

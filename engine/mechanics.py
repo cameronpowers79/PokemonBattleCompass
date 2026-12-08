@@ -82,7 +82,29 @@ def get_silvally_memory_type(pokemon):
     )
 
 
-def get_effective_pokemon_types(pokemon):
+def get_active_tera_type(pokemon, context=None, *, attacker=False):
+    """Get validated active Tera Type for the designated battle participant.
+
+    A Tera Type alone does not imply an activated Terastallization.
+    """
+    if context is None or context.mechanics_family != "sv":
+        return None
+    active = (context.attacker_terastallized if attacker
+              else context.defender_terastallized)
+    if not active:
+        return None
+    tera_type = str(pokemon.get("TeraType") or "").strip()
+    valid_types = {
+        "Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting",
+        "Poison", "Ground", "Flying", "Psychic", "Bug", "Rock", "Ghost",
+        "Dragon", "Dark", "Steel", "Fairy",
+    }
+    if tera_type not in valid_types:
+        raise ValueError(f"An active Terastallization requires a valid TeraType: {tera_type!r}")
+    return tera_type
+
+
+def get_effective_pokemon_types(pokemon, *, context=None, attacker=False):
     """Return the Pokémon's active defensive typing.
 
     Silvally is always Normal without a Memory. With a Memory, RKS System
@@ -92,6 +114,10 @@ def get_effective_pokemon_types(pokemon):
 
     if not isinstance(pokemon, dict):
         return [None, None]
+
+    tera_type = get_active_tera_type(pokemon, context, attacker=attacker)
+    if tera_type:
+        return [tera_type, ""]
 
     pokemon_name = str(
         pokemon.get("Pokemon") or ""
@@ -112,7 +138,7 @@ def get_effective_pokemon_types(pokemon):
     ]
 
 
-def get_effective_move_type(attacker, move):
+def get_effective_move_type(attacker, move, *, context=None):
     """Return a move's deterministic active type for this attacker."""
 
     if not isinstance(move, dict):
@@ -121,6 +147,9 @@ def get_effective_move_type(attacker, move):
     move_name = str(
         move.get("Move") or ""
     ).strip().casefold()
+
+    if move_name == "tera blast":
+        return get_active_tera_type(attacker, context, attacker=True) or "Normal"
 
     if move_name == "multi-attack":
         memory_type = get_silvally_memory_type(
@@ -319,7 +348,22 @@ def get_stab_multiplier(
     attacker_types,
     attacker=None,
     ability_rules=None,
+    *,
+    context=None,
 ):
+    tera_type = get_active_tera_type(attacker, context, attacker=True) if attacker is not None else None
+    if tera_type:
+        original_stab = move_type in attacker_types
+        if move_type != tera_type and not original_stab:
+            return 1
+        adaptability = str(attacker.get("Ability") or "").casefold() == "adaptability"
+        if move_type == tera_type:
+            if adaptability:
+                return 2.25 if original_stab else 2.0
+            return 2.0 if original_stab else 1.5
+        # Adaptability boosts only the active Tera Type after transforming.
+        return 1.5
+
     if move_type not in attacker_types:
         return 1
 

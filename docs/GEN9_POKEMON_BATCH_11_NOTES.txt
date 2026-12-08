@@ -1,0 +1,17 @@
+GEN IX POKEMON BATCH 11 — December 8, 2026
+
+15 returning species: Skwovet, Greedent, Sunkern, Sunflora, Kricketot, Kricketune, Scatterbug, Spewpa, Vivillon, Mareep, Flaaffy, Ampharos, Azurill, Marill, Azumarill.
+
+Six new family-level acquisition records. All 209 original Galar Journey records remain unchanged. Source: https://rotomlabs.net/dex/scarlet-violet/{species} for base stats, abilities, level-up moves and evolution methods; https://www.nintendolife.com/guides/pokemon-scarlet-and-violet-pokedex-complete-paldea-pokedex-all-pokemon-locations for early area presence cross-check.
+
+Level-up lists and evolution moves populated. TM entries are NOT complete; do not enable comprehensive strategy recommendations until the separate TM pass. No egg-only or DLC TM methods added.
+
+Kricketot (South Province Area Two) and Scatterbug (Poco Path) have source-supported locations but intentionally UNKNOWN encounter levels (null); do not treat as Lv.0. Traversal verification is false for every acquisition. Vivillon is represented as one battle-equivalent species rather than 20 cosmetic patterns; in-game native Fancy Pattern is the eventual default display target.
+
+Azurill is Normal/Fairy; Marill and Azumarill are Water/Fairy. Acquisition plan records each species type separately. Evolution Move methods for Greedent, Kricketune, Spewpa, Vivillon, Ampharos are included.
+
+IMPORTANT: Galar already uses Journey id `greedent`; the Violet/Scarlet acquisition record uses `greedent_sv` to avoid overwriting or colliding with that existing record.
+
+Unknown wild encounter levels are represented as null, and `required_badge: 0` is a schema placeholder for those two acquisitions, NOT a verified no-penalty assertion; subsequent acquisition calibration must fill these levels before badge-based guidance can be trusted.
+
+Coverage audit after Batch 11: 130/400 species structurally present, 270 missing. Coverage does NOT imply full TM-ready learnsets.

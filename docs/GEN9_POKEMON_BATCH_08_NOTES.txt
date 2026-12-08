@@ -1,0 +1,20 @@
+GEN IX POKEMON — BATCH 08 (BASE SCARLET/VIOLET)
+
+Added 15 species/form records: Annihilape, Farigiraf, Dudunsparce (representative two-segment), Kingambit, Great Tusk, Iron Treads, Frigibax, Arctibax, Baxcalibur, Gimmighoul (Chest), Gholdengo, Wo-Chien, Chien-Pao, Ting-Lu, Chi-Yu.
+
+Cumulative totals: 93 SV stats/ability/learnset records; 53 SV Journey acquisition plans, plus unchanged 209 Galar Journey plans (262 total).
+
+Verified base stats and abilities. Added complete, source-checked level-up lists where available and specific verified level-up/evolution moves for other species. Dudunsparce level-up table is PARTIAL, and Gimmighoul Chest has only its two listed level-up moves. Batch 08 TM tables remain UNPOPULATED. Not ready for full moveset/strategy recommendations until the launch-TM compatibility pass.
+
+Journey: 12 acquisition plans, with version exclusivity for Great Tusk (Scarlet) vs Iron Treads (Violet); special evolution methods for Annihilape, Kingambit, Farigiraf, Dudunsparce, and Gholdengo; Ruin shrine flags. Traversal verification explicitly remains FALSE for each location. Some locations are broad/approximate and have no encounter-level values rather than invented values; these will need more detailed acquisition verification before UI recommendations.
+
+Five documented acquisition mechanics are stored as data, not yet implemented as My Journey gating rules. No changes to production engine/UI modules. Existing 209 Galar Journey records preserved. Gen VIII regression suite remains passing.
+
+Sources reviewed December 8, 2026:
+- Bulbapedia base stats: https://bulbapedia.bulbagarden.net/wiki/List_of_Pokemon_by_base_stats
+- RotomLabs Scarlet/Violet species entries: https://rotomlabs.net/dex/scarlet-violet/annihilape ; /farigiraf ; /kingambit ; /frigibax ; /arctibax ; /baxcalibur ; /gholdengo ; /wo-chien ; /chien-pao ; /ting-lu ; /chi-yu ; /great-tusk ; /iron-treads
+- Serebii Paradox species: https://www.serebii.net/scarletviolet/paradoxpokemon.shtml
+- Bulbapedia Pokémon Scarlet/Violet Pokédex: https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_Scarlet_and_Violet
+
+Test command: python -m unittest discover -s tests -p "test_*.py" -q
+Result: 122 tests passed (8 new Batch 08 tests).

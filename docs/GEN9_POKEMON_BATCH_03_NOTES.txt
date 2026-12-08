@@ -1,0 +1,34 @@
+Pokémon Battle Compass — Gen IX Pokémon Batch 03 (2026-12-08)
+
+Added Pokémon species/form records:
+  fidough, dachsbun, smoliv, dolliv, arboliva
+
+New totals: 32 Gen IX species/form records; 13 Paldea Journey family plans (222 total Journey records including the untouched 209 Galar plans).
+
+Updated data files:
+  data/pokemon_base_stats_sv.json
+  data/abilities_registry_sv.json
+  data/learnsets_sv.json
+  data/journey_pokemon.json
+New regression test:
+  tests/test_gen9_catalog_batch_03.py
+
+All five learnsets include Scarlet/Violet level-up moves and verified compatible TMs numbered 001–171 (base game). No DLC-only TMs or egg-only methods have been added. Existing incomplete learnsets from Batch 01 remain incomplete and are not silently considered verified.
+
+New acquisition plans:
+  Fidough (South Province Area One, Lv. 5–8) → Dachsbun at Lv. 26
+  Smoliv (South Province Area Two, Lv. 7–11) → Dolliv at Lv. 25 → Arboliva at Lv. 35
+All acquisition traversal requirements are explicitly unverified. No region danger rating is stored in the acquisition records.
+
+Reference pages:
+  https://rotomlabs.net/dex/scarlet-violet/fidough
+  https://rotomlabs.net/dex/scarlet-violet/dachsbun
+  https://rotomlabs.net/dex/scarlet-violet/smoliv
+  https://rotomlabs.net/dex/scarlet-violet/dolliv
+  https://rotomlabs.net/dex/scarlet-violet/arboliva
+
+Test command:
+  python -m unittest discover -s tests -p "test_*.py" -v
+Results: 89 tests passed.
+
+No production Python code was changed. The previous Gen VIII regression tests remain passing. New datasets have not yet been wired into Gen IX UI and recommendation engine.

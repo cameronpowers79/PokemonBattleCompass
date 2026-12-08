@@ -1,0 +1,12 @@
+GEN IX BATCH 23 — 25 RETURNING POKEMON; LEARNSET VERIFICATION TRACKER
+
+Added species: Hippopotas/Hippowdon, Sandile/Krokorok/Krookodile, Silicobra/Sandaconda, Mudbray/Mudsdale, Larvesta/Volcarona, Bagon/Shelgon/Salamence, Hatenna/Hattrem/Hatterene, Impidimp/Morgrem/Grimmsnarl, Sableye, Shuppet/Banette, Falinks, Hawlucha.
+
+Stats/abilities checked against addumm/pokemon-data National Dex table; reuse exact Gen VIII base stats where available. 12 Journey acquisition plans added. Only Hippopotas (Asado Desert Lv20–26), Bagon (South Province Area Five Lv16–23; Violet only), and Hatenna (South Province Area Four Lv16–23) have source-checked specific encounter levels. Other route and level details are deliberately unverified. All traversal flags remain unverified.
+
+CRITICAL LEARNSET ACCURACY BACKLOG: New `data/gen9_learnset_verification.json` tracks level-up, evolution, TM, other-method, and readiness verification separately for EVERY Gen IX learnset entry, not just this batch. The existing 22 batches contain a mixture of empty, provisional and partly populated learnsets; none is certified exhaustive yet. `tools/audit_gen9_learnsets.py` generates a per-form CSV showing empty vs incomplete/unverified entries. No current Gen IX recommendation wiring enforces this registry: that must be implemented before enabling Gen IX My Team move verification or Recommenders. Never equate a passing schema test with a complete learnset. No unverified moves were invented for Batch 23.
+
+Sources: https://raw.githubusercontent.com/addumm/pokemon-data/main/pokemon_dataset.csv
+https://rotomlabs.net/dex/scarlet-violet/hippopotas
+https://rotomlabs.net/dex/scarlet-violet/bagon
+https://rotomlabs.net/locations/scarlet-violet/south-province/area-four

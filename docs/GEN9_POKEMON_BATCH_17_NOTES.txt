@@ -1,0 +1,9 @@
+GEN IX POKEMON BATCH 17 — 2026-12-08
+
+15 returning Pokémon across seven evolution-family acquisition plans: Phanpy/Donphan, Cufant/Copperajah, Gible/Gabite/Garchomp, Wingull/Pelipper, Magikarp/Gyarados, Arrokuda/Barraskewda, Gulpin/Swalot.
+
+Reused Gen VIII shared base-stat records for Copperajah, Pelipper, Gyarados, Barraskewda, adding only 11 new stat records. Kept full SV-specific ability and level-up learnsets. Original 209 Galar Journey entries unchanged.
+
+Sources: https://rotomlabs.net/dex/scarlet-violet/<pokemon> (individual Scarlet/Violet pages for base stats, abilities, level-up and evolution moves, acquisition locations and levels). Acquisition traversal statuses remain unverified. Gulpin/Swalot wild acquisition Violet only. TM compatibility not yet completed; no egg-only or DLC-era TMs added.
+
+Water encounters in Poco Path may require terrain access at specific sites; individual access not independently verified. No traversal gate asserted.

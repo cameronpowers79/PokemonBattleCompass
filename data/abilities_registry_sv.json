@@ -1,0 +1,2717 @@
+{
+  "schema_version": 1,
+  "game": "Scarlet/Violet",
+  "source": "Pokemon Database species pages (base Scarlet/Violet); see Docs milestone notes",
+  "pokemon": {
+    "abomasnow": {
+      "normal": [
+        "Snow Warning"
+      ],
+      "hidden": "Soundproof"
+    },
+    "alomomola": {
+      "normal": [
+        "Healer",
+        "Hydration"
+      ],
+      "hidden": "Regenerator"
+    },
+    "altaria": {
+      "normal": [
+        "Natural Cure"
+      ],
+      "hidden": "Cloud Nine"
+    },
+    "amoonguss": {
+      "normal": [
+        "Effect Spore"
+      ],
+      "hidden": "Regenerator"
+    },
+    "ampharos": {
+      "normal": [
+        "Static"
+      ],
+      "hidden": "Plus"
+    },
+    "annihilape": {
+      "normal": [
+        "Vital Spirit",
+        "Inner Focus"
+      ],
+      "hidden": "Defiant"
+    },
+    "appletun": {
+      "normal": [
+        "Ripen",
+        "Gluttony"
+      ],
+      "hidden": "Thick Fat"
+    },
+    "applin": {
+      "normal": [
+        "Ripen",
+        "Gluttony"
+      ],
+      "hidden": "Bulletproof"
+    },
+    "arboliva": {
+      "normal": [
+        "Seed Sower"
+      ],
+      "hidden": "Harvest"
+    },
+    "arcanine": {
+      "normal": [
+        "Intimidate",
+        "Flash Fire"
+      ],
+      "hidden": "Justified"
+    },
+    "arctibax": {
+      "normal": [
+        "Thermal Exchange"
+      ],
+      "hidden": "Ice Body"
+    },
+    "armarouge": {
+      "normal": [
+        "Flash Fire"
+      ],
+      "hidden": "Weak Armor"
+    },
+    "arrokuda": {
+      "normal": [
+        "Swift Swim"
+      ],
+      "hidden": "Propeller Tail"
+    },
+    "avalugg": {
+      "normal": [
+        "Own Tempo",
+        "Ice Body"
+      ],
+      "hidden": "Sturdy"
+    },
+    "axew": {
+      "normal": [
+        "Rivalry",
+        "Mold Breaker"
+      ],
+      "hidden": "Unnerve"
+    },
+    "azumarill": {
+      "normal": [
+        "Thick Fat",
+        "Huge Power"
+      ],
+      "hidden": "Sap Sipper"
+    },
+    "azurill": {
+      "normal": [
+        "Thick Fat",
+        "Huge Power"
+      ],
+      "hidden": "Sap Sipper"
+    },
+    "bagon": {
+      "normal": [
+        "Rock Head"
+      ],
+      "hidden": "Sheer Force"
+    },
+    "banette": {
+      "normal": [
+        "Insomnia",
+        "Frisk"
+      ],
+      "hidden": "Cursed Body"
+    },
+    "barboach": {
+      "normal": [
+        "Oblivious",
+        "Anticipation"
+      ],
+      "hidden": "Hydration"
+    },
+    "barraskewda": {
+      "normal": [
+        "Swift Swim"
+      ],
+      "hidden": "Propeller Tail"
+    },
+    "basculin": {
+      "normal": [
+        "Reckless",
+        "Adaptability"
+      ],
+      "hidden": "Mold Breaker"
+    },
+    "baxcalibur": {
+      "normal": [
+        "Thermal Exchange"
+      ],
+      "hidden": "Ice Body"
+    },
+    "beartic": {
+      "normal": [
+        "Snow Cloak",
+        "Slush Rush"
+      ],
+      "hidden": "Swift Swim"
+    },
+    "bellibolt": {
+      "normal": [
+        "Electromorphosis",
+        "Static"
+      ],
+      "hidden": "Damp"
+    },
+    "bergmite": {
+      "normal": [
+        "Own Tempo",
+        "Ice Body"
+      ],
+      "hidden": "Sturdy"
+    },
+    "bisharp": {
+      "normal": [
+        "Defiant",
+        "Inner Focus"
+      ],
+      "hidden": "Pressure"
+    },
+    "blissey": {
+      "normal": [
+        "Natural Cure",
+        "Serene Grace"
+      ],
+      "hidden": "Healer"
+    },
+    "bombirdier": {
+      "normal": [
+        "Big Pecks",
+        "Keen Eye"
+      ],
+      "hidden": "Rocky Payload"
+    },
+    "bonsly": {
+      "normal": [
+        "Sturdy",
+        "Rock Head"
+      ],
+      "hidden": "Rattled"
+    },
+    "bounsweet": {
+      "normal": [
+        "Leaf Guard",
+        "Oblivious"
+      ],
+      "hidden": "Sweet Veil"
+    },
+    "brambleghast": {
+      "normal": [
+        "Wind Rider"
+      ],
+      "hidden": "Infiltrator"
+    },
+    "bramblin": {
+      "normal": [
+        "Wind Rider"
+      ],
+      "hidden": "Infiltrator"
+    },
+    "braviary": {
+      "normal": [
+        "Keen Eye",
+        "Sheer Force"
+      ],
+      "hidden": "Defiant"
+    },
+    "breloom": {
+      "normal": [
+        "Effect Spore",
+        "Poison Heal"
+      ],
+      "hidden": "Technician"
+    },
+    "bronzong": {
+      "normal": [
+        "Levitate",
+        "Heatproof"
+      ],
+      "hidden": "Heavy Metal"
+    },
+    "bronzor": {
+      "normal": [
+        "Levitate",
+        "Heatproof"
+      ],
+      "hidden": "Heavy Metal"
+    },
+    "brute_bonnet": {
+      "normal": [
+        "Protosynthesis"
+      ],
+      "hidden": null
+    },
+    "bruxish": {
+      "normal": [
+        "Dazzling",
+        "Strong Jaw"
+      ],
+      "hidden": "Wonder Skin"
+    },
+    "buizel": {
+      "normal": [
+        "Swift Swim"
+      ],
+      "hidden": "Water Veil"
+    },
+    "cacnea": {
+      "normal": [
+        "Sand Veil"
+      ],
+      "hidden": "Water Absorb"
+    },
+    "cacturne": {
+      "normal": [
+        "Sand Veil"
+      ],
+      "hidden": "Water Absorb"
+    },
+    "camerupt": {
+      "normal": [
+        "Magma Armor",
+        "Solid Rock"
+      ],
+      "hidden": "Anger Point"
+    },
+    "capsakid": {
+      "normal": [
+        "Chlorophyll",
+        "Insomnia"
+      ],
+      "hidden": "Klutz"
+    },
+    "carkol": {
+      "normal": [
+        "Steam Engine",
+        "Flame Body"
+      ],
+      "hidden": "Flash Fire"
+    },
+    "ceruledge": {
+      "normal": [
+        "Flash Fire"
+      ],
+      "hidden": "Weak Armor"
+    },
+    "cetitan": {
+      "normal": [
+        "Thick Fat",
+        "Slush Rush"
+      ],
+      "hidden": "Sheer Force"
+    },
+    "cetoddle": {
+      "normal": [
+        "Thick Fat",
+        "Snow Cloak"
+      ],
+      "hidden": "Sheer Force"
+    },
+    "chansey": {
+      "normal": [
+        "Natural Cure",
+        "Serene Grace"
+      ],
+      "hidden": "Healer"
+    },
+    "charcadet": {
+      "normal": [
+        "Flash Fire"
+      ],
+      "hidden": "Flame Body"
+    },
+    "chewtle": {
+      "normal": [
+        "Strong Jaw",
+        "Shell Armor"
+      ],
+      "hidden": "Swift Swim"
+    },
+    "chi-yu": {
+      "normal": [
+        "Beads of Ruin"
+      ],
+      "hidden": null
+    },
+    "chien-pao": {
+      "normal": [
+        "Sword of Ruin"
+      ],
+      "hidden": null
+    },
+    "clauncher": {
+      "normal": [
+        "Mega Launcher"
+      ],
+      "hidden": null
+    },
+    "clawitzer": {
+      "normal": [
+        "Mega Launcher"
+      ],
+      "hidden": null
+    },
+    "clodsire": {
+      "normal": [
+        "Poison Point",
+        "Water Absorb"
+      ],
+      "hidden": "Unaware"
+    },
+    "cloyster": {
+      "normal": [
+        "Shell Armor",
+        "Skill Link"
+      ],
+      "hidden": "Overcoat"
+    },
+    "coalossal": {
+      "normal": [
+        "Steam Engine",
+        "Flame Body"
+      ],
+      "hidden": "Flash Fire"
+    },
+    "combee": {
+      "normal": [
+        "Honey Gather"
+      ],
+      "hidden": "Hustle"
+    },
+    "copperajah": {
+      "normal": [
+        "Sheer Force"
+      ],
+      "hidden": "Heavy Metal"
+    },
+    "corviknight": {
+      "normal": [
+        "Pressure",
+        "Unnerve"
+      ],
+      "hidden": "Mirror Armor"
+    },
+    "corvisquire": {
+      "normal": [
+        "Keen Eye",
+        "Unnerve"
+      ],
+      "hidden": "Big Pecks"
+    },
+    "crabominable": {
+      "normal": [
+        "Hyper Cutter",
+        "Iron Fist"
+      ],
+      "hidden": "Anger Point"
+    },
+    "crabrawler": {
+      "normal": [
+        "Hyper Cutter",
+        "Iron Fist"
+      ],
+      "hidden": "Anger Point"
+    },
+    "croagunk": {
+      "normal": [
+        "Anticipation",
+        "Dry Skin"
+      ],
+      "hidden": "Poison Touch"
+    },
+    "crocalor": {
+      "normal": [
+        "Blaze"
+      ],
+      "hidden": "Unaware"
+    },
+    "cryogonal": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "cubchoo": {
+      "normal": [
+        "Snow Cloak",
+        "Slush Rush"
+      ],
+      "hidden": "Rattled"
+    },
+    "cufant": {
+      "normal": [
+        "Sheer Force"
+      ],
+      "hidden": "Heavy Metal"
+    },
+    "cyclizar": {
+      "normal": [
+        "Shed Skin"
+      ],
+      "hidden": "Regenerator"
+    },
+    "dachsbun": {
+      "normal": [
+        "Well-Baked Body"
+      ],
+      "hidden": "Aroma Veil"
+    },
+    "dedenne": {
+      "normal": [
+        "Cheek Pouch",
+        "Pickup"
+      ],
+      "hidden": "Plus"
+    },
+    "deerling": {
+      "normal": [
+        "Chlorophyll",
+        "Sap Sipper"
+      ],
+      "hidden": "Serene Grace"
+    },
+    "deino": {
+      "normal": [
+        "Hustle"
+      ],
+      "hidden": null
+    },
+    "delibird": {
+      "normal": [
+        "Vital Spirit",
+        "Hustle"
+      ],
+      "hidden": "Insomnia"
+    },
+    "diglett": {
+      "normal": [
+        "Sand Veil",
+        "Arena Trap"
+      ],
+      "hidden": "Sand Force"
+    },
+    "ditto": {
+      "normal": [
+        "Limber"
+      ],
+      "hidden": "Imposter"
+    },
+    "dolliv": {
+      "normal": [
+        "Early Bird"
+      ],
+      "hidden": "Harvest"
+    },
+    "dondozo": {
+      "normal": [
+        "Unaware",
+        "Oblivious"
+      ],
+      "hidden": "Water Veil"
+    },
+    "donphan": {
+      "normal": [
+        "Sturdy"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "dragalge": {
+      "normal": [
+        "Poison Point",
+        "Poison Touch"
+      ],
+      "hidden": "Adaptability"
+    },
+    "dragapult": {
+      "normal": [
+        "Clear Body",
+        "Infiltrator"
+      ],
+      "hidden": "Cursed Body"
+    },
+    "dragonair": {
+      "normal": [
+        "Shed Skin"
+      ],
+      "hidden": "Marvel Scale"
+    },
+    "dragonite": {
+      "normal": [
+        "Inner Focus"
+      ],
+      "hidden": "Multiscale"
+    },
+    "drakloak": {
+      "normal": [
+        "Clear Body",
+        "Infiltrator"
+      ],
+      "hidden": "Cursed Body"
+    },
+    "dratini": {
+      "normal": [
+        "Shed Skin"
+      ],
+      "hidden": "Marvel Scale"
+    },
+    "drednaw": {
+      "normal": [
+        "Strong Jaw",
+        "Shell Armor"
+      ],
+      "hidden": "Swift Swim"
+    },
+    "dreepy": {
+      "normal": [
+        "Clear Body",
+        "Infiltrator"
+      ],
+      "hidden": "Cursed Body"
+    },
+    "drifblim": {
+      "normal": [
+        "Aftermath",
+        "Unburden"
+      ],
+      "hidden": "Flare Boost"
+    },
+    "drifloon": {
+      "normal": [
+        "Aftermath",
+        "Unburden"
+      ],
+      "hidden": "Flare Boost"
+    },
+    "drowzee": {
+      "normal": [
+        "Insomnia",
+        "Forewarn"
+      ],
+      "hidden": "Inner Focus"
+    },
+    "dudunsparce": {
+      "normal": [
+        "Serene Grace",
+        "Run Away"
+      ],
+      "hidden": "Rattled"
+    },
+    "dugtrio": {
+      "normal": [
+        "Sand Veil",
+        "Arena Trap"
+      ],
+      "hidden": "Sand Force"
+    },
+    "dunsparce": {
+      "normal": [
+        "Serene Grace",
+        "Run Away"
+      ],
+      "hidden": "Rattled"
+    },
+    "eelektrik": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "eelektross": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "eevee": {
+      "normal": [
+        "Run Away",
+        "Adaptability"
+      ],
+      "hidden": "Anticipation"
+    },
+    "eiscue": {
+      "normal": [
+        "Ice Face"
+      ],
+      "hidden": null
+    },
+    "electrode": {
+      "normal": [
+        "Soundproof",
+        "Static"
+      ],
+      "hidden": "Aftermath"
+    },
+    "espathra": {
+      "normal": [
+        "Opportunist",
+        "Frisk"
+      ],
+      "hidden": "Speed Boost"
+    },
+    "espeon": {
+      "normal": [
+        "Synchronize"
+      ],
+      "hidden": "Magic Bounce"
+    },
+    "falinks": {
+      "normal": [
+        "Battle Armor"
+      ],
+      "hidden": "Defiant"
+    },
+    "farigiraf": {
+      "normal": [
+        "Cud Chew",
+        "Armor Tail"
+      ],
+      "hidden": "Sap Sipper"
+    },
+    "fidough": {
+      "normal": [
+        "Own Tempo"
+      ],
+      "hidden": "Klutz"
+    },
+    "finizen": {
+      "normal": [
+        "Water Veil"
+      ],
+      "hidden": null
+    },
+    "finneon": {
+      "normal": [
+        "Swift Swim",
+        "Storm Drain"
+      ],
+      "hidden": "Water Veil"
+    },
+    "flaaffy": {
+      "normal": [
+        "Static"
+      ],
+      "hidden": "Plus"
+    },
+    "flabebe": {
+      "normal": [
+        "Flower Veil"
+      ],
+      "hidden": "Symbiosis"
+    },
+    "flamigo": {
+      "normal": [
+        "Scrappy",
+        "Tangled Feet"
+      ],
+      "hidden": "Costar"
+    },
+    "flapple": {
+      "normal": [
+        "Ripen",
+        "Gluttony"
+      ],
+      "hidden": "Hustle"
+    },
+    "flareon": {
+      "normal": [
+        "Flash Fire"
+      ],
+      "hidden": "Guts"
+    },
+    "fletchinder": {
+      "normal": [
+        "Flame Body"
+      ],
+      "hidden": "Gale Wings"
+    },
+    "fletchling": {
+      "normal": [
+        "Big Pecks"
+      ],
+      "hidden": "Gale Wings"
+    },
+    "flittle": {
+      "normal": [
+        "Anticipation",
+        "Frisk"
+      ],
+      "hidden": "Speed Boost"
+    },
+    "floatzel": {
+      "normal": [
+        "Swift Swim"
+      ],
+      "hidden": "Water Veil"
+    },
+    "floette": {
+      "normal": [
+        "Flower Veil"
+      ],
+      "hidden": "Symbiosis"
+    },
+    "floragato": {
+      "normal": [
+        "Overgrow"
+      ],
+      "hidden": "Protean"
+    },
+    "florges": {
+      "normal": [
+        "Flower Veil"
+      ],
+      "hidden": "Symbiosis"
+    },
+    "flutter_mane": {
+      "normal": [
+        "Protosynthesis"
+      ],
+      "hidden": null
+    },
+    "fomantis": {
+      "normal": [
+        "Leaf Guard"
+      ],
+      "hidden": "Contrary"
+    },
+    "foongus": {
+      "normal": [
+        "Effect Spore"
+      ],
+      "hidden": "Regenerator"
+    },
+    "forretress": {
+      "normal": [
+        "Sturdy"
+      ],
+      "hidden": "Overcoat"
+    },
+    "fraxure": {
+      "normal": [
+        "Rivalry",
+        "Mold Breaker"
+      ],
+      "hidden": "Unnerve"
+    },
+    "frigibax": {
+      "normal": [
+        "Thermal Exchange"
+      ],
+      "hidden": "Ice Body"
+    },
+    "froslass": {
+      "normal": [
+        "Snow Cloak"
+      ],
+      "hidden": "Cursed Body"
+    },
+    "frosmoth": {
+      "normal": [
+        "Shield Dust"
+      ],
+      "hidden": "Ice Scales"
+    },
+    "fuecoco": {
+      "normal": [
+        "Blaze"
+      ],
+      "hidden": "Unaware"
+    },
+    "gabite": {
+      "normal": [
+        "Sand Veil"
+      ],
+      "hidden": "Rough Skin"
+    },
+    "gallade": {
+      "normal": [
+        "Steadfast",
+        "Sharpness"
+      ],
+      "hidden": "Justified"
+    },
+    "garchomp": {
+      "normal": [
+        "Sand Veil"
+      ],
+      "hidden": "Rough Skin"
+    },
+    "gardevoir": {
+      "normal": [
+        "Synchronize",
+        "Trace"
+      ],
+      "hidden": "Telepathy"
+    },
+    "garganacl": {
+      "normal": [
+        "Purifying Salt",
+        "Sturdy"
+      ],
+      "hidden": "Clear Body"
+    },
+    "gastly": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "gastrodon": {
+      "normal": [
+        "Sticky Hold",
+        "Storm Drain"
+      ],
+      "hidden": "Sand Force"
+    },
+    "gengar": {
+      "normal": [
+        "Cursed Body"
+      ],
+      "hidden": null
+    },
+    "gholdengo": {
+      "normal": [
+        "Good as Gold"
+      ],
+      "hidden": null
+    },
+    "gible": {
+      "normal": [
+        "Sand Veil"
+      ],
+      "hidden": "Rough Skin"
+    },
+    "gimmighoul": {
+      "normal": [
+        "Rattled"
+      ],
+      "hidden": null
+    },
+    "girafarig": {
+      "normal": [
+        "Inner Focus",
+        "Early Bird"
+      ],
+      "hidden": "Sap Sipper"
+    },
+    "glaceon": {
+      "normal": [
+        "Snow Cloak"
+      ],
+      "hidden": "Ice Body"
+    },
+    "glalie": {
+      "normal": [
+        "Inner Focus",
+        "Ice Body"
+      ],
+      "hidden": "Moody"
+    },
+    "glimmet": {
+      "normal": [
+        "Toxic Debris"
+      ],
+      "hidden": "Corrosion"
+    },
+    "glimmora": {
+      "normal": [
+        "Toxic Debris"
+      ],
+      "hidden": "Corrosion"
+    },
+    "gogoat": {
+      "normal": [
+        "Sap Sipper"
+      ],
+      "hidden": "Grass Pelt"
+    },
+    "golduck": {
+      "normal": [
+        "Damp",
+        "Cloud Nine"
+      ],
+      "hidden": "Swift Swim"
+    },
+    "goodra": {
+      "normal": [
+        "Sap Sipper",
+        "Hydration"
+      ],
+      "hidden": "Gooey"
+    },
+    "goomy": {
+      "normal": [
+        "Sap Sipper",
+        "Hydration"
+      ],
+      "hidden": "Gooey"
+    },
+    "gothita": {
+      "normal": [
+        "Frisk",
+        "Competitive"
+      ],
+      "hidden": "Shadow Tag"
+    },
+    "gothitelle": {
+      "normal": [
+        "Frisk",
+        "Competitive"
+      ],
+      "hidden": "Shadow Tag"
+    },
+    "gothorita": {
+      "normal": [
+        "Frisk",
+        "Competitive"
+      ],
+      "hidden": "Shadow Tag"
+    },
+    "grafaiai": {
+      "normal": [
+        "Unburden",
+        "Poison Touch"
+      ],
+      "hidden": "Prankster"
+    },
+    "great_tusk": {
+      "normal": [
+        "Protosynthesis"
+      ],
+      "hidden": null
+    },
+    "greavard": {
+      "normal": [
+        "Pickup"
+      ],
+      "hidden": "Fluffy"
+    },
+    "greedent": {
+      "normal": [
+        "Cheek Pouch"
+      ],
+      "hidden": "Gluttony"
+    },
+    "grimer": {
+      "normal": [
+        "Stench",
+        "Sticky Hold"
+      ],
+      "hidden": "Poison Touch"
+    },
+    "grimmsnarl": {
+      "normal": [
+        "Prankster",
+        "Frisk"
+      ],
+      "hidden": "Pickpocket"
+    },
+    "growlithe": {
+      "normal": [
+        "Intimidate",
+        "Flash Fire"
+      ],
+      "hidden": "Justified"
+    },
+    "grumpig": {
+      "normal": [
+        "Thick Fat",
+        "Own Tempo"
+      ],
+      "hidden": "Gluttony"
+    },
+    "gulpin": {
+      "normal": [
+        "Liquid Ooze",
+        "Sticky Hold"
+      ],
+      "hidden": "Gluttony"
+    },
+    "gumshoos": {
+      "normal": [
+        "Stakeout",
+        "Strong Jaw"
+      ],
+      "hidden": "Adaptability"
+    },
+    "gyarados": {
+      "normal": [
+        "Intimidate"
+      ],
+      "hidden": "Moxie"
+    },
+    "happiny": {
+      "normal": [
+        "Natural Cure",
+        "Serene Grace"
+      ],
+      "hidden": "Friend Guard"
+    },
+    "hariyama": {
+      "normal": [
+        "Thick Fat",
+        "Guts"
+      ],
+      "hidden": "Sheer Force"
+    },
+    "hatenna": {
+      "normal": [
+        "Healer",
+        "Anticipation"
+      ],
+      "hidden": "Magic Bounce"
+    },
+    "hatterene": {
+      "normal": [
+        "Healer",
+        "Anticipation"
+      ],
+      "hidden": "Magic Bounce"
+    },
+    "hattrem": {
+      "normal": [
+        "Healer",
+        "Anticipation"
+      ],
+      "hidden": "Magic Bounce"
+    },
+    "haunter": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "hawlucha": {
+      "normal": [
+        "Limber",
+        "Unburden"
+      ],
+      "hidden": "Mold Breaker"
+    },
+    "haxorus": {
+      "normal": [
+        "Rivalry",
+        "Mold Breaker"
+      ],
+      "hidden": "Unnerve"
+    },
+    "heracross": {
+      "normal": [
+        "Swarm",
+        "Guts"
+      ],
+      "hidden": "Moxie"
+    },
+    "hippopotas": {
+      "normal": [
+        "Sand Stream"
+      ],
+      "hidden": "Sand Force"
+    },
+    "hippowdon": {
+      "normal": [
+        "Sand Stream"
+      ],
+      "hidden": "Sand Force"
+    },
+    "honchkrow": {
+      "normal": [
+        "Insomnia",
+        "Super Luck"
+      ],
+      "hidden": "Moxie"
+    },
+    "hoppip": {
+      "normal": [
+        "Chlorophyll",
+        "Leaf Guard"
+      ],
+      "hidden": "Infiltrator"
+    },
+    "houndoom": {
+      "normal": [
+        "Early Bird",
+        "Flash Fire"
+      ],
+      "hidden": "Unnerve"
+    },
+    "houndour": {
+      "normal": [
+        "Early Bird",
+        "Flash Fire"
+      ],
+      "hidden": "Unnerve"
+    },
+    "houndstone": {
+      "normal": [
+        "Sand Rush"
+      ],
+      "hidden": "Fluffy"
+    },
+    "hydreigon": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "hypno": {
+      "normal": [
+        "Insomnia",
+        "Forewarn"
+      ],
+      "hidden": "Inner Focus"
+    },
+    "igglybuff": {
+      "normal": [
+        "Cute Charm",
+        "Competitive"
+      ],
+      "hidden": "Friend Guard"
+    },
+    "impidimp": {
+      "normal": [
+        "Prankster",
+        "Frisk"
+      ],
+      "hidden": "Pickpocket"
+    },
+    "indeedee-female": {
+      "normal": [
+        "Own Tempo",
+        "Synchronize"
+      ],
+      "hidden": "Psychic Surge"
+    },
+    "indeedee-male": {
+      "normal": [
+        "Inner Focus",
+        "Synchronize"
+      ],
+      "hidden": "Psychic Surge"
+    },
+    "iron_bundle": {
+      "normal": [
+        "Quark Drive"
+      ],
+      "hidden": null
+    },
+    "iron_hands": {
+      "normal": [
+        "Quark Drive"
+      ],
+      "hidden": null
+    },
+    "iron_jugulis": {
+      "normal": [
+        "Quark Drive"
+      ],
+      "hidden": null
+    },
+    "iron_moth": {
+      "normal": [
+        "Quark Drive"
+      ],
+      "hidden": null
+    },
+    "iron_thorns": {
+      "normal": [
+        "Quark Drive"
+      ],
+      "hidden": null
+    },
+    "iron_treads": {
+      "normal": [
+        "Quark Drive"
+      ],
+      "hidden": null
+    },
+    "iron_valiant": {
+      "normal": [
+        "Quark Drive"
+      ],
+      "hidden": null
+    },
+    "jigglypuff": {
+      "normal": [
+        "Cute Charm",
+        "Competitive"
+      ],
+      "hidden": "Friend Guard"
+    },
+    "jolteon": {
+      "normal": [
+        "Volt Absorb"
+      ],
+      "hidden": "Quick Feet"
+    },
+    "jumpluff": {
+      "normal": [
+        "Chlorophyll",
+        "Leaf Guard"
+      ],
+      "hidden": "Infiltrator"
+    },
+    "kilowattrel": {
+      "normal": [
+        "Wind Power",
+        "Volt Absorb"
+      ],
+      "hidden": "Competitive"
+    },
+    "kingambit": {
+      "normal": [
+        "Defiant",
+        "Supreme Overlord"
+      ],
+      "hidden": "Pressure"
+    },
+    "kirlia": {
+      "normal": [
+        "Synchronize",
+        "Trace"
+      ],
+      "hidden": "Telepathy"
+    },
+    "klawf": {
+      "normal": [
+        "Anger Shell",
+        "Shell Armor"
+      ],
+      "hidden": "Regenerator"
+    },
+    "klefki": {
+      "normal": [
+        "Prankster"
+      ],
+      "hidden": "Magician"
+    },
+    "komala": {
+      "normal": [
+        "Comatose"
+      ],
+      "hidden": null
+    },
+    "koraidon": {
+      "normal": [
+        "Orichalcum Pulse"
+      ],
+      "hidden": null
+    },
+    "kricketot": {
+      "normal": [
+        "Shed Skin"
+      ],
+      "hidden": "Run Away"
+    },
+    "kricketune": {
+      "normal": [
+        "Swarm"
+      ],
+      "hidden": "Technician"
+    },
+    "krokorok": {
+      "normal": [
+        "Intimidate",
+        "Moxie"
+      ],
+      "hidden": "Anger Point"
+    },
+    "krookodile": {
+      "normal": [
+        "Intimidate",
+        "Moxie"
+      ],
+      "hidden": "Anger Point"
+    },
+    "larvesta": {
+      "normal": [
+        "Flame Body"
+      ],
+      "hidden": "Swarm"
+    },
+    "larvitar": {
+      "normal": [
+        "Guts"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "leafeon": {
+      "normal": [
+        "Leaf Guard"
+      ],
+      "hidden": "Chlorophyll"
+    },
+    "lechonk": {
+      "normal": [
+        "Aroma Veil",
+        "Gluttony"
+      ],
+      "hidden": "Thick Fat"
+    },
+    "lilligant": {
+      "normal": [
+        "Chlorophyll",
+        "Own Tempo"
+      ],
+      "hidden": "Leaf Guard"
+    },
+    "litleo": {
+      "normal": [
+        "Rivalry",
+        "Unnerve"
+      ],
+      "hidden": "Moxie"
+    },
+    "lokix": {
+      "normal": [
+        "Swarm"
+      ],
+      "hidden": "Tinted Lens"
+    },
+    "lucario": {
+      "normal": [
+        "Steadfast",
+        "Inner Focus"
+      ],
+      "hidden": "Justified"
+    },
+    "lumineon": {
+      "normal": [
+        "Swift Swim",
+        "Storm Drain"
+      ],
+      "hidden": "Water Veil"
+    },
+    "lurantis": {
+      "normal": [
+        "Leaf Guard"
+      ],
+      "hidden": "Contrary"
+    },
+    "luvdisc": {
+      "normal": [
+        "Swift Swim"
+      ],
+      "hidden": "Hydration"
+    },
+    "luxio": {
+      "normal": [
+        "Rivalry",
+        "Intimidate"
+      ],
+      "hidden": "Guts"
+    },
+    "luxray": {
+      "normal": [
+        "Rivalry",
+        "Intimidate"
+      ],
+      "hidden": "Guts"
+    },
+    "lycanroc": {
+      "normal": [
+        "Keen Eye",
+        "Sand Rush"
+      ],
+      "hidden": "Steadfast"
+    },
+    "mabosstiff": {
+      "normal": [
+        "Intimidate",
+        "Guard Dog"
+      ],
+      "hidden": "Stakeout"
+    },
+    "magikarp": {
+      "normal": [
+        "Swift Swim"
+      ],
+      "hidden": "Rattled"
+    },
+    "magnemite": {
+      "normal": [
+        "Magnet Pull",
+        "Sturdy"
+      ],
+      "hidden": "Analytic"
+    },
+    "magneton": {
+      "normal": [
+        "Magnet Pull",
+        "Sturdy"
+      ],
+      "hidden": "Analytic"
+    },
+    "magnezone": {
+      "normal": [
+        "Magnet Pull",
+        "Sturdy"
+      ],
+      "hidden": "Analytic"
+    },
+    "makuhita": {
+      "normal": [
+        "Thick Fat",
+        "Guts"
+      ],
+      "hidden": "Sheer Force"
+    },
+    "mankey": {
+      "normal": [
+        "Vital Spirit",
+        "Anger Point"
+      ],
+      "hidden": "Defiant"
+    },
+    "mareanie": {
+      "normal": [
+        "Merciless",
+        "Limber"
+      ],
+      "hidden": "Regenerator"
+    },
+    "mareep": {
+      "normal": [
+        "Static"
+      ],
+      "hidden": "Plus"
+    },
+    "marill": {
+      "normal": [
+        "Thick Fat",
+        "Huge Power"
+      ],
+      "hidden": "Sap Sipper"
+    },
+    "maschiff": {
+      "normal": [
+        "Intimidate",
+        "Run Away"
+      ],
+      "hidden": "Stakeout"
+    },
+    "masquerain": {
+      "normal": [
+        "Intimidate"
+      ],
+      "hidden": "Unnerve"
+    },
+    "maushold": {
+      "normal": [
+        "Friend Guard",
+        "Cheek Pouch"
+      ],
+      "hidden": "Technician"
+    },
+    "medicham": {
+      "normal": [
+        "Pure Power"
+      ],
+      "hidden": "Telepathy"
+    },
+    "meditite": {
+      "normal": [
+        "Pure Power"
+      ],
+      "hidden": "Telepathy"
+    },
+    "meowscarada": {
+      "normal": [
+        "Overgrow"
+      ],
+      "hidden": "Protean"
+    },
+    "meowth": {
+      "normal": [
+        "Pickup",
+        "Technician"
+      ],
+      "hidden": "Unnerve"
+    },
+    "mimikyu": {
+      "normal": [
+        "Disguise"
+      ],
+      "hidden": null
+    },
+    "miraidon": {
+      "normal": [
+        "Hadron Engine"
+      ],
+      "hidden": null
+    },
+    "misdreavus": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "mismagius": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "morgrem": {
+      "normal": [
+        "Prankster",
+        "Frisk"
+      ],
+      "hidden": "Pickpocket"
+    },
+    "mudbray": {
+      "normal": [
+        "Own Tempo",
+        "Stamina"
+      ],
+      "hidden": "Inner Focus"
+    },
+    "mudsdale": {
+      "normal": [
+        "Own Tempo",
+        "Stamina"
+      ],
+      "hidden": "Inner Focus"
+    },
+    "muk": {
+      "normal": [
+        "Stench",
+        "Sticky Hold"
+      ],
+      "hidden": "Poison Touch"
+    },
+    "murkrow": {
+      "normal": [
+        "Insomnia",
+        "Super Luck"
+      ],
+      "hidden": "Prankster"
+    },
+    "nacli": {
+      "normal": [
+        "Purifying Salt",
+        "Sturdy"
+      ],
+      "hidden": "Clear Body"
+    },
+    "naclstack": {
+      "normal": [
+        "Purifying Salt",
+        "Sturdy"
+      ],
+      "hidden": "Clear Body"
+    },
+    "noibat": {
+      "normal": [
+        "Frisk",
+        "Infiltrator"
+      ],
+      "hidden": "Telepathy"
+    },
+    "noivern": {
+      "normal": [
+        "Frisk",
+        "Infiltrator"
+      ],
+      "hidden": "Telepathy"
+    },
+    "numel": {
+      "normal": [
+        "Oblivious",
+        "Simple"
+      ],
+      "hidden": "Own Tempo"
+    },
+    "nymble": {
+      "normal": [
+        "Swarm"
+      ],
+      "hidden": "Tinted Lens"
+    },
+    "oinkologne-female": {
+      "normal": [
+        "Aroma Veil",
+        "Gluttony"
+      ],
+      "hidden": "Thick Fat"
+    },
+    "oinkologne-male": {
+      "normal": [
+        "Lingering Aroma",
+        "Gluttony"
+      ],
+      "hidden": "Thick Fat"
+    },
+    "oranguru": {
+      "normal": [
+        "Inner Focus",
+        "Telepathy"
+      ],
+      "hidden": "Symbiosis"
+    },
+    "oricorio": {
+      "normal": [
+        "Dancer"
+      ],
+      "hidden": null
+    },
+    "orthworm": {
+      "normal": [
+        "Earth Eater"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "pachirisu": {
+      "normal": [
+        "Run Away",
+        "Pickup"
+      ],
+      "hidden": "Volt Absorb"
+    },
+    "palafin": {
+      "normal": [
+        "Zero to Hero"
+      ],
+      "hidden": null
+    },
+    "palafin-hero": {
+      "normal": [
+        "Zero to Hero"
+      ],
+      "hidden": null
+    },
+    "palossand": {
+      "normal": [
+        "Water Compaction"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "passimian": {
+      "normal": [
+        "Receiver"
+      ],
+      "hidden": "Defiant"
+    },
+    "pawmi": {
+      "normal": [
+        "Static",
+        "Natural Cure"
+      ],
+      "hidden": "Iron Fist"
+    },
+    "pawmo": {
+      "normal": [
+        "Volt Absorb",
+        "Natural Cure"
+      ],
+      "hidden": "Iron Fist"
+    },
+    "pawmot": {
+      "normal": [
+        "Volt Absorb",
+        "Natural Cure"
+      ],
+      "hidden": "Iron Fist"
+    },
+    "pawniard": {
+      "normal": [
+        "Defiant",
+        "Inner Focus"
+      ],
+      "hidden": "Pressure"
+    },
+    "pelipper": {
+      "normal": [
+        "Keen Eye",
+        "Drizzle"
+      ],
+      "hidden": "Rain Dish"
+    },
+    "persian": {
+      "normal": [
+        "Limber",
+        "Technician"
+      ],
+      "hidden": "Unnerve"
+    },
+    "petilil": {
+      "normal": [
+        "Chlorophyll",
+        "Own Tempo"
+      ],
+      "hidden": "Leaf Guard"
+    },
+    "phanpy": {
+      "normal": [
+        "Pickup"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "pichu": {
+      "normal": [
+        "Static"
+      ],
+      "hidden": "Lightning Rod"
+    },
+    "pikachu": {
+      "normal": [
+        "Static"
+      ],
+      "hidden": "Lightning Rod"
+    },
+    "pincurchin": {
+      "normal": [
+        "Lightning Rod"
+      ],
+      "hidden": "Electric Surge"
+    },
+    "pineco": {
+      "normal": [
+        "Sturdy"
+      ],
+      "hidden": "Overcoat"
+    },
+    "polteageist": {
+      "normal": [
+        "Weak Armor"
+      ],
+      "hidden": "Cursed Body"
+    },
+    "primeape": {
+      "normal": [
+        "Vital Spirit",
+        "Anger Point"
+      ],
+      "hidden": "Defiant"
+    },
+    "psyduck": {
+      "normal": [
+        "Damp",
+        "Cloud Nine"
+      ],
+      "hidden": "Swift Swim"
+    },
+    "pupitar": {
+      "normal": [
+        "Shed Skin"
+      ],
+      "hidden": null
+    },
+    "pyroar": {
+      "normal": [
+        "Rivalry",
+        "Unnerve"
+      ],
+      "hidden": "Moxie"
+    },
+    "quaquaval": {
+      "normal": [
+        "Torrent"
+      ],
+      "hidden": "Moxie"
+    },
+    "quaxly": {
+      "normal": [
+        "Torrent"
+      ],
+      "hidden": "Moxie"
+    },
+    "quaxwell": {
+      "normal": [
+        "Torrent"
+      ],
+      "hidden": "Moxie"
+    },
+    "qwilfish": {
+      "normal": [
+        "Poison Point",
+        "Swift Swim"
+      ],
+      "hidden": "Intimidate"
+    },
+    "rabsca": {
+      "normal": [
+        "Synchronize"
+      ],
+      "hidden": "Telepathy"
+    },
+    "raichu": {
+      "normal": [
+        "Static"
+      ],
+      "hidden": "Lightning Rod"
+    },
+    "ralts": {
+      "normal": [
+        "Synchronize",
+        "Trace"
+      ],
+      "hidden": "Telepathy"
+    },
+    "rellor": {
+      "normal": [
+        "Compound Eyes"
+      ],
+      "hidden": "Shed Skin"
+    },
+    "revavroom": {
+      "normal": [
+        "Overcoat"
+      ],
+      "hidden": "Filter"
+    },
+    "riolu": {
+      "normal": [
+        "Steadfast",
+        "Inner Focus"
+      ],
+      "hidden": "Prankster"
+    },
+    "roaring_moon": {
+      "normal": [
+        "Protosynthesis"
+      ],
+      "hidden": null
+    },
+    "rockruff": {
+      "normal": [
+        "Keen Eye",
+        "Vital Spirit"
+      ],
+      "hidden": "Steadfast"
+    },
+    "rolycoly": {
+      "normal": [
+        "Steam Engine",
+        "Heatproof"
+      ],
+      "hidden": "Flash Fire"
+    },
+    "rookidee": {
+      "normal": [
+        "Keen Eye",
+        "Unnerve"
+      ],
+      "hidden": "Big Pecks"
+    },
+    "rotom": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "rotom-fan": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "rotom-frost": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "rotom-heat": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "rotom-mow": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "rotom-wash": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "rufflet": {
+      "normal": [
+        "Keen Eye",
+        "Sheer Force"
+      ],
+      "hidden": "Hustle"
+    },
+    "sableye": {
+      "normal": [
+        "Keen Eye",
+        "Stall"
+      ],
+      "hidden": "Prankster"
+    },
+    "salamence": {
+      "normal": [
+        "Intimidate"
+      ],
+      "hidden": "Moxie"
+    },
+    "salandit": {
+      "normal": [
+        "Corrosion"
+      ],
+      "hidden": "Oblivious"
+    },
+    "salazzle": {
+      "normal": [
+        "Corrosion"
+      ],
+      "hidden": "Oblivious"
+    },
+    "sandaconda": {
+      "normal": [
+        "Sand Spit",
+        "Shed Skin"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "sandile": {
+      "normal": [
+        "Intimidate",
+        "Moxie"
+      ],
+      "hidden": "Anger Point"
+    },
+    "sandy_shocks": {
+      "normal": [
+        "Protosynthesis"
+      ],
+      "hidden": null
+    },
+    "sandygast": {
+      "normal": [
+        "Water Compaction"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "sawsbuck": {
+      "normal": [
+        "Chlorophyll",
+        "Sap Sipper"
+      ],
+      "hidden": "Serene Grace"
+    },
+    "scatterbug": {
+      "normal": [
+        "Shield Dust",
+        "Compound Eyes"
+      ],
+      "hidden": "Friend Guard"
+    },
+    "scizor": {
+      "normal": [
+        "Swarm",
+        "Technician"
+      ],
+      "hidden": "Light Metal"
+    },
+    "scovillain": {
+      "normal": [
+        "Chlorophyll",
+        "Insomnia"
+      ],
+      "hidden": "Moody"
+    },
+    "scream_tail": {
+      "normal": [
+        "Protosynthesis"
+      ],
+      "hidden": null
+    },
+    "scyther": {
+      "normal": [
+        "Swarm",
+        "Technician"
+      ],
+      "hidden": "Steadfast"
+    },
+    "seviper": {
+      "normal": [
+        "Shed Skin"
+      ],
+      "hidden": "Infiltrator"
+    },
+    "shelgon": {
+      "normal": [
+        "Rock Head"
+      ],
+      "hidden": "Overcoat"
+    },
+    "shellder": {
+      "normal": [
+        "Shell Armor",
+        "Skill Link"
+      ],
+      "hidden": "Overcoat"
+    },
+    "shellos": {
+      "normal": [
+        "Sticky Hold",
+        "Storm Drain"
+      ],
+      "hidden": "Sand Force"
+    },
+    "shinx": {
+      "normal": [
+        "Rivalry",
+        "Intimidate"
+      ],
+      "hidden": "Guts"
+    },
+    "shroodle": {
+      "normal": [
+        "Unburden",
+        "Pickpocket"
+      ],
+      "hidden": "Prankster"
+    },
+    "shroomish": {
+      "normal": [
+        "Effect Spore",
+        "Poison Heal"
+      ],
+      "hidden": "Quick Feet"
+    },
+    "shuppet": {
+      "normal": [
+        "Insomnia",
+        "Frisk"
+      ],
+      "hidden": "Cursed Body"
+    },
+    "silicobra": {
+      "normal": [
+        "Sand Spit",
+        "Shed Skin"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "sinistea": {
+      "normal": [
+        "Weak Armor"
+      ],
+      "hidden": "Cursed Body"
+    },
+    "skeledirge": {
+      "normal": [
+        "Blaze"
+      ],
+      "hidden": "Unaware"
+    },
+    "skiddo": {
+      "normal": [
+        "Sap Sipper"
+      ],
+      "hidden": "Grass Pelt"
+    },
+    "skiploom": {
+      "normal": [
+        "Chlorophyll",
+        "Leaf Guard"
+      ],
+      "hidden": "Infiltrator"
+    },
+    "skrelp": {
+      "normal": [
+        "Poison Point",
+        "Poison Touch"
+      ],
+      "hidden": "Adaptability"
+    },
+    "skuntank": {
+      "normal": [
+        "Stench",
+        "Aftermath"
+      ],
+      "hidden": "Keen Eye"
+    },
+    "skwovet": {
+      "normal": [
+        "Cheek Pouch"
+      ],
+      "hidden": "Gluttony"
+    },
+    "slaking": {
+      "normal": [
+        "Truant"
+      ],
+      "hidden": null
+    },
+    "slakoth": {
+      "normal": [
+        "Truant"
+      ],
+      "hidden": null
+    },
+    "sliggoo": {
+      "normal": [
+        "Sap Sipper",
+        "Hydration"
+      ],
+      "hidden": "Gooey"
+    },
+    "slither_wing": {
+      "normal": [
+        "Protosynthesis"
+      ],
+      "hidden": null
+    },
+    "slowbro": {
+      "normal": [
+        "Oblivious",
+        "Own Tempo"
+      ],
+      "hidden": "Regenerator"
+    },
+    "slowking": {
+      "normal": [
+        "Oblivious",
+        "Own Tempo"
+      ],
+      "hidden": "Regenerator"
+    },
+    "slowpoke": {
+      "normal": [
+        "Oblivious",
+        "Own Tempo"
+      ],
+      "hidden": "Regenerator"
+    },
+    "smoliv": {
+      "normal": [
+        "Early Bird"
+      ],
+      "hidden": "Harvest"
+    },
+    "sneasel": {
+      "normal": [
+        "Inner Focus",
+        "Keen Eye"
+      ],
+      "hidden": "Pickpocket"
+    },
+    "snom": {
+      "normal": [
+        "Shield Dust"
+      ],
+      "hidden": "Ice Scales"
+    },
+    "snorunt": {
+      "normal": [
+        "Inner Focus",
+        "Ice Body"
+      ],
+      "hidden": "Moody"
+    },
+    "snover": {
+      "normal": [
+        "Snow Warning"
+      ],
+      "hidden": "Soundproof"
+    },
+    "spewpa": {
+      "normal": [
+        "Shed Skin"
+      ],
+      "hidden": "Friend Guard"
+    },
+    "spidops": {
+      "normal": [
+        "Insomnia"
+      ],
+      "hidden": "Stakeout"
+    },
+    "spiritomb": {
+      "normal": [
+        "Pressure"
+      ],
+      "hidden": "Infiltrator"
+    },
+    "spoink": {
+      "normal": [
+        "Thick Fat",
+        "Own Tempo"
+      ],
+      "hidden": "Gluttony"
+    },
+    "sprigatito": {
+      "normal": [
+        "Overgrow"
+      ],
+      "hidden": "Protean"
+    },
+    "squawkabilly-blue": {
+      "normal": [
+        "Intimidate",
+        "Hustle"
+      ],
+      "hidden": "Guts"
+    },
+    "squawkabilly-green": {
+      "normal": [
+        "Intimidate",
+        "Hustle"
+      ],
+      "hidden": "Guts"
+    },
+    "squawkabilly-white": {
+      "normal": [
+        "Intimidate",
+        "Hustle"
+      ],
+      "hidden": "Sheer Force"
+    },
+    "squawkabilly-yellow": {
+      "normal": [
+        "Intimidate",
+        "Hustle"
+      ],
+      "hidden": "Sheer Force"
+    },
+    "stantler": {
+      "normal": [
+        "Intimidate",
+        "Frisk"
+      ],
+      "hidden": "Sap Sipper"
+    },
+    "staraptor": {
+      "normal": [
+        "Intimidate"
+      ],
+      "hidden": "Reckless"
+    },
+    "staravia": {
+      "normal": [
+        "Intimidate"
+      ],
+      "hidden": "Reckless"
+    },
+    "starly": {
+      "normal": [
+        "Keen Eye"
+      ],
+      "hidden": "Reckless"
+    },
+    "steenee": {
+      "normal": [
+        "Leaf Guard",
+        "Oblivious"
+      ],
+      "hidden": "Sweet Veil"
+    },
+    "stonjourner": {
+      "normal": [
+        "Power Spot"
+      ],
+      "hidden": null
+    },
+    "stunky": {
+      "normal": [
+        "Stench",
+        "Aftermath"
+      ],
+      "hidden": "Keen Eye"
+    },
+    "sudowoodo": {
+      "normal": [
+        "Sturdy",
+        "Rock Head"
+      ],
+      "hidden": "Rattled"
+    },
+    "sunflora": {
+      "normal": [
+        "Chlorophyll",
+        "Solar Power"
+      ],
+      "hidden": "Early Bird"
+    },
+    "sunkern": {
+      "normal": [
+        "Chlorophyll",
+        "Solar Power"
+      ],
+      "hidden": "Early Bird"
+    },
+    "surskit": {
+      "normal": [
+        "Swift Swim"
+      ],
+      "hidden": "Rain Dish"
+    },
+    "swablu": {
+      "normal": [
+        "Natural Cure"
+      ],
+      "hidden": "Cloud Nine"
+    },
+    "swalot": {
+      "normal": [
+        "Liquid Ooze",
+        "Sticky Hold"
+      ],
+      "hidden": "Gluttony"
+    },
+    "sylveon": {
+      "normal": [
+        "Cute Charm"
+      ],
+      "hidden": "Pixilate"
+    },
+    "tadbulb": {
+      "normal": [
+        "Own Tempo",
+        "Static"
+      ],
+      "hidden": "Damp"
+    },
+    "talonflame": {
+      "normal": [
+        "Flame Body"
+      ],
+      "hidden": "Gale Wings"
+    },
+    "tandemaus": {
+      "normal": [
+        "Run Away",
+        "Pickup"
+      ],
+      "hidden": "Own Tempo"
+    },
+    "tarountula": {
+      "normal": [
+        "Insomnia"
+      ],
+      "hidden": "Stakeout"
+    },
+    "tatsugiri": {
+      "normal": [
+        "Commander"
+      ],
+      "hidden": "Storm Drain"
+    },
+    "tauros_paldea_aqua": {
+      "normal": [
+        "Intimidate",
+        "Anger Point"
+      ],
+      "hidden": "Cud Chew"
+    },
+    "tauros_paldea_blaze": {
+      "normal": [
+        "Intimidate",
+        "Anger Point"
+      ],
+      "hidden": "Cud Chew"
+    },
+    "tauros_paldea_combat": {
+      "normal": [
+        "Intimidate",
+        "Anger Point"
+      ],
+      "hidden": "Cud Chew"
+    },
+    "teddiursa": {
+      "normal": [
+        "Pickup",
+        "Quick Feet"
+      ],
+      "hidden": "Honey Gather"
+    },
+    "ting-lu": {
+      "normal": [
+        "Vessel of Ruin"
+      ],
+      "hidden": null
+    },
+    "tinkatink": {
+      "normal": [
+        "Mold Breaker",
+        "Own Tempo"
+      ],
+      "hidden": "Pickpocket"
+    },
+    "tinkaton": {
+      "normal": [
+        "Mold Breaker",
+        "Own Tempo"
+      ],
+      "hidden": "Pickpocket"
+    },
+    "tinkatuff": {
+      "normal": [
+        "Mold Breaker",
+        "Own Tempo"
+      ],
+      "hidden": "Pickpocket"
+    },
+    "toedscool": {
+      "normal": [
+        "Mycelium Might"
+      ],
+      "hidden": null
+    },
+    "toedscruel": {
+      "normal": [
+        "Mycelium Might"
+      ],
+      "hidden": null
+    },
+    "torkoal": {
+      "normal": [
+        "White Smoke",
+        "Drought"
+      ],
+      "hidden": "Shell Armor"
+    },
+    "toxapex": {
+      "normal": [
+        "Merciless",
+        "Limber"
+      ],
+      "hidden": "Regenerator"
+    },
+    "toxel": {
+      "normal": [
+        "Rattled",
+        "Static"
+      ],
+      "hidden": "Klutz"
+    },
+    "toxicroak": {
+      "normal": [
+        "Anticipation",
+        "Dry Skin"
+      ],
+      "hidden": "Poison Touch"
+    },
+    "toxtricity": {
+      "normal": [
+        "Punk Rock",
+        "Plus"
+      ],
+      "hidden": "Technician"
+    },
+    "toxtricity-low-key": {
+      "normal": [
+        "Punk Rock",
+        "Minus"
+      ],
+      "hidden": "Technician"
+    },
+    "tropius": {
+      "normal": [
+        "Chlorophyll",
+        "Solar Power"
+      ],
+      "hidden": "Harvest"
+    },
+    "tsareena": {
+      "normal": [
+        "Leaf Guard",
+        "Queenly Majesty"
+      ],
+      "hidden": "Sweet Veil"
+    },
+    "tynamo": {
+      "normal": [
+        "Levitate"
+      ],
+      "hidden": null
+    },
+    "tyranitar": {
+      "normal": [
+        "Sand Stream"
+      ],
+      "hidden": "Unnerve"
+    },
+    "umbreon": {
+      "normal": [
+        "Synchronize"
+      ],
+      "hidden": "Inner Focus"
+    },
+    "ursaring": {
+      "normal": [
+        "Guts",
+        "Quick Feet"
+      ],
+      "hidden": "Unnerve"
+    },
+    "vaporeon": {
+      "normal": [
+        "Water Absorb"
+      ],
+      "hidden": "Hydration"
+    },
+    "varoom": {
+      "normal": [
+        "Overcoat"
+      ],
+      "hidden": "Slow Start"
+    },
+    "veluza": {
+      "normal": [
+        "Mold Breaker"
+      ],
+      "hidden": "Sharpness"
+    },
+    "venomoth": {
+      "normal": [
+        "Shield Dust",
+        "Tinted Lens"
+      ],
+      "hidden": "Wonder Skin"
+    },
+    "venonat": {
+      "normal": [
+        "Compound Eyes",
+        "Tinted Lens"
+      ],
+      "hidden": "Run Away"
+    },
+    "vespiquen": {
+      "normal": [
+        "Pressure"
+      ],
+      "hidden": "Unnerve"
+    },
+    "vigoroth": {
+      "normal": [
+        "Vital Spirit"
+      ],
+      "hidden": null
+    },
+    "vivillon": {
+      "normal": [
+        "Shield Dust",
+        "Compound Eyes"
+      ],
+      "hidden": "Friend Guard"
+    },
+    "volcarona": {
+      "normal": [
+        "Flame Body"
+      ],
+      "hidden": "Swarm"
+    },
+    "voltorb": {
+      "normal": [
+        "Soundproof",
+        "Static"
+      ],
+      "hidden": "Aftermath"
+    },
+    "wattrel": {
+      "normal": [
+        "Wind Power",
+        "Volt Absorb"
+      ],
+      "hidden": "Competitive"
+    },
+    "weavile": {
+      "normal": [
+        "Pressure"
+      ],
+      "hidden": "Pickpocket"
+    },
+    "whiscash": {
+      "normal": [
+        "Oblivious",
+        "Anticipation"
+      ],
+      "hidden": "Hydration"
+    },
+    "wigglytuff": {
+      "normal": [
+        "Cute Charm",
+        "Competitive"
+      ],
+      "hidden": "Frisk"
+    },
+    "wiglett": {
+      "normal": [
+        "Gooey",
+        "Rattled"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "wingull": {
+      "normal": [
+        "Keen Eye",
+        "Hydration"
+      ],
+      "hidden": "Rain Dish"
+    },
+    "wo-chien": {
+      "normal": [
+        "Tablets of Ruin"
+      ],
+      "hidden": null
+    },
+    "wooper-paldea": {
+      "normal": [
+        "Poison Point",
+        "Water Absorb"
+      ],
+      "hidden": "Unaware"
+    },
+    "wugtrio": {
+      "normal": [
+        "Gooey",
+        "Rattled"
+      ],
+      "hidden": "Sand Veil"
+    },
+    "yungoos": {
+      "normal": [
+        "Stakeout",
+        "Strong Jaw"
+      ],
+      "hidden": "Adaptability"
+    },
+    "zangoose": {
+      "normal": [
+        "Immunity"
+      ],
+      "hidden": "Toxic Boost"
+    },
+    "zoroark": {
+      "normal": [
+        "Illusion"
+      ],
+      "hidden": null
+    },
+    "zorua": {
+      "normal": [
+        "Illusion"
+      ],
+      "hidden": null
+    },
+    "zweilous": {
+      "normal": [
+        "Hustle"
+      ],
+      "hidden": null
+    }
+  }
+}

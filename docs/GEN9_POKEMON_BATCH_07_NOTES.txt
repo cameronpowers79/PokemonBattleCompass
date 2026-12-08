@@ -1,0 +1,8 @@
+GEN IX BATCH 07 — ORIGINAL SCARLET/VIOLET
+
+Adds 17 National Pokédex species (#0962–#0978) plus Palafin Hero Form, totaling 18 form/stat records; 12 Journey acquisition-family plans.
+All 18 stats/ability entries and their complete source-verified LEVEL-UP move lists (plus Houndstone evolution move Last Respects) are included. TM learnsets are intentionally EMPTY for these new records, not verified yet; do not enable full moveset recommendations until the TM audit.
+No egg-only moves or DLC TMs. All existing 209 Galar Journey entries are preserved.
+Several Journey acquisition sources include verified encounter location only, omitting unverified encounter level ranges. Location traversal remains unverified as agreed. The selected Orthworm overworld acquisition is STORY-gated by the Lurking Steel Titan defeat; required_story_flags is metadata pending Gen IX My Journey wiring.
+Palafin Zero/Hero are mechanically distinct stat forms. Tatsugiri Curly is the selected default; other colors are not separately modeled, consistent with doubles being out of scope.
+Source: RotomLabs Scarlet/Violet Pokédex species pages (https://rotomlabs.net/dex/scarlet-violet/<species>), checked 2026-12-08.

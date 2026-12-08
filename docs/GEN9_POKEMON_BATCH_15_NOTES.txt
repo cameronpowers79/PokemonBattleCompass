@@ -1,0 +1,9 @@
+GEN IX POKEMON BATCH 15 — 2026-12-08
+
+Six returning families / 16 species: Bounsweet–Tsareena; Bonsly–Sudowoodo; Rolycoly–Coalossal; Shinx–Luxray; Starly–Staraptor; Shroomish–Breloom.
+
+Reuses three exact base-stat entries from pokemon_base_stats_swsh.json: Tsareena, Sudowoodo, Coalossal. Only 13 genuinely missing stat rows added to pokemon_base_stats_sv.json. Ability and level-up entries for all 16 are Gen IX-specific.
+
+Level-up moves and evolution moves verified using Scarlet/Violet-specific RotomLabs species pages at https://rotomlabs.net/dex/scarlet-violet/<pokemon>. Breloom Spore is listed as a reminder move. Six initial encounter locations and level ranges verified at same sources. All traversal statuses remain explicitly unverified.
+
+IMPORTANT: TM learnsets still await dedicated Gen IX compatibility pass; no egg moves or DLC TMs included. No production engine or UI changes. Existing Galar Journey records preserved.

@@ -1,0 +1,13 @@
+GEN IX POKEMON BATCH 09 — 2026-12-08
+
+Adds 14 species records: 12 version-specific Paradox Pokémon and Koraidon/Miraidon.
+Cumulative catalogs: 107 stats/ability/learnset records and 67 Paldea Journey plans (276 total including 209 untouched Galar records).
+
+All 14 Scarlet/Violet level-up move lists have been transcribed from the base Scarlet/Violet sections at RotomLabs. No TM compatibility is claimed or populated here; the dedicated TM audit remains pending. Egg moves and DLC TMs excluded.
+Sources: https://www.serebii.net/scarletviolet/paradoxpokemon.shtml and https://rotomlabs.net/dex/scarlet-violet/<species-slug> .
+
+Version exclusivity: Scarlet past Paradox and Koraidon; Violet future Paradox and Miraidon. Area Zero access is captured as a story flag. Roaring Moon and Iron Valiant are marked postgame; the secondary catchable cover legendary is postgame. These flags require later integration and verification against playtesting. Ride partner access is distinct from the second catchable specimen.
+
+All traversal requirements are explicitly UNVERIFIED. Danger is never stored in the acquisition records.
+
+No existing production engine/UI files were changed. Catalog dataset records previously present are preserved, including the original 209 Galar journey records.

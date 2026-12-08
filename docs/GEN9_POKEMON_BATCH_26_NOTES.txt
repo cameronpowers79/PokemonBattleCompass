@@ -1,0 +1,13 @@
+GEN IX POKÉMON BATCH 26 — FINAL BASE PALDEA STRUCTURAL COVERAGE
+
+20 newly added species records: Snom/Frosmoth, Snover/Abomasnow, Delibird, Cubchoo/Beartic, Snorunt/Glalie/Froslass, Cryogonal, Bergmite/Avalugg, Rufflet/Braviary, Pawniard/Bisharp, Deino/Zweilous/Hydreigon.
+
+10 acquisition family plans (Deino exclusive to Scarlet), all deliberately marked location/encounter levels/traversal unverified. The existing Kingambit plan remains in the previous catalog.
+
+An apparent 21st missing species, Indeedee, was a false-positive in the coverage audit: male/female data and an SV acquisition plan already existed in Batch 25. Corrected tools/audit_paldea_coverage.py to fold Indeedee gender IDs under the same species; no duplicate Indeedee stats were added.
+
+Retains Gen VIII base-stat lookups for exact matches (no duplicates). All 20 new SV learnsets explicitly empty, and their verification tracker records NOT recommendation-ready. Finishing the 400-species structural roster is NOT the same as completing move verification.
+
+Sources for base stats/ability metadata: https://pokemondb.net/pokedex/snom and respective Pokémon Database species pages. Game availability: https://pokemondb.net/pokedex/game/scarlet-violet and https://www.serebii.net/scarletviolet/paldeapokedex.shtml .
+
+No production engine or UI changes. Original 209 Galar Journey plans preserved.

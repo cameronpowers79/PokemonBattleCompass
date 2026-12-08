@@ -1,0 +1,29 @@
+POKEMON BATTLE COMPASS — MILESTONE 0.2
+Generation-aware calculation context (plumbing only)
+
+Merge the package's files into your project root preserving paths.
+Only engine/calculations.py replaces an original source file.
+New: engine/battle_context.py and tests/test_battle_context.py.
+Included: tests/test_gen8_regression_baseline.py from Milestone 0.1 so
+this test package is self-contained even if you haven't merged it yet.
+
+What it does:
+- Adds immutable BattleContext(game='Sword') with mechanics_family from
+  the existing game_support registry. Accepts Sword/Shield/Scarlet/Violet.
+- Adds optional keyword-only context to calculate_move_score,
+  calculate_damage_range, get_best_move, get_worst_incoming_move,
+  calculate_matchup_ratio, find_best_team_member, evaluate_team_matchups.
+- Threads context through the main scoring, incoming and outgoing matchup
+  calls. Omitting context continues to use the existing Gen VIII behavior.
+- Invalid game names and non-context objects are rejected early.
+
+What it deliberately DOES NOT do yet:
+- Selecting a Violet context does not change mechanics or enable Tera/Snow.
+- Does not wire the UI/view-model's many strategy-specific helpers or
+  introduce Gen IX reference data. Those are separate next steps.
+- Does not modify Pokemon records, journey schemas, assets or Gen VIII logic.
+
+Run from the project root:
+python -m unittest discover -s tests -p 'test_*.py' -v
+
+Validated in provided project snapshot: 24 tests passed (14 baseline + 10 new).
