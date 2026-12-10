@@ -17,6 +17,10 @@ from importlib.metadata import PackageNotFoundError, version
 
 from ui.viewmodels.app_state import AppState
 from ui.pokemon_display import pokemon_display_name
+from ui.components.party_box_actions import PartyBoxActions
+from ui.components.item_recommendation_dialogs import ItemRecommendationDialogs
+from ui.components.evolution_dialogs import EvolutionDialogs
+from ui.components.box_tiles import box_tiles, saved_member_location
 from ui.diagnostics import log_event
 from ui.storage.journey_storage import (
     journey_export_filename,
@@ -58,6 +62,7 @@ from ui.rendering import (
 from ui.components.reference_dialogs import (
     show_ability_dialog,
     show_item_dialog,
+    show_move_dialog,
     show_type_matchup_dialog,
 )
 from ui.theme import (
@@ -95,26 +100,12 @@ def _debug_log(message: str) -> None:
 AUTOCOMPLETE_DEBOUNCE_SECONDS = 0.45
 AUTOCOMPLETE_SUGGESTION_LIMIT = 30
 
-# My Team action-button colors.
-ADD_BUTTON_ACTIVE = "#4DA56A"
-ADD_BUTTON_DISABLED = "#315F42"
-
-MANAGE_BUTTON_ACTIVE = "#73508A"
-MANAGE_BUTTON_DISABLED = "#4B355A"
-
-SAVE_BUTTON_ACTIVE = PRIMARY_BLUE
-SAVE_BUTTON_DISABLED = "#355E99"
-
-DISCARD_BUTTON_ACTIVE = "#8B5A5A"
-DISCARD_BUTTON_DISABLED = "#553A3A"
-
+# Journey management button colors.
 EXPORT_BUTTON_ACTIVE = "#3C93B6"
 EXPORT_BUTTON_DISABLED = "#295E73"
 
 LOAD_BUTTON_ACTIVE = "#9A7A39"
 LOAD_BUTTON_DISABLED = "#655126"
-
-BUTTON_DISABLED_TEXT = "#B8C1CF"
 
 EDITABLE_COLUMNS = [
     "Pokemon",
@@ -350,7 +341,7 @@ def _app_version() -> str:
         return "0.3.0"
 
 
-class MyTeamView:
+class MyTeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs):
     """Bulk team editor with a selected-Pokémon detail panel."""
 
     def __init__(
@@ -498,7 +489,7 @@ class MyTeamView:
         }
         self.move_options = sorted(self.move_lookup)
         self.learnsets = self._load_learnsets()
-        self._confirmed_unverified_move_keys: set[tuple[int, str, str]] = set()
+        self._confirmed_unverified_move_keys: set[tuple] = set()
         self._pending_unverified_moves: list[tuple[int, str, str]] = []
         self.show_nicknames = bool(app_state.my_journey_data.get("show_nicknames", False))
         self.working_team = deepcopy(self.team_data)
@@ -785,105 +776,13 @@ class MyTeamView:
             border_radius=12,
         )
 
-        self.add_pokemon_button = ft.Button(
-            content="Add Pokémon",
-            icon=ft.Icons.ADD_ROUNDED,
-            disabled=len(self.working_team) >= 6,
-            on_click=self._add_pokemon,
-            style=ft.ButtonStyle(
-                bgcolor={
-                    ft.ControlState.DEFAULT: ADD_BUTTON_ACTIVE,
-                    ft.ControlState.DISABLED: ADD_BUTTON_DISABLED,
-                },
-                color={
-                    ft.ControlState.DEFAULT: TEXT_PRIMARY,
-                    ft.ControlState.DISABLED: BUTTON_DISABLED_TEXT,
-                },
-                icon_color={
-                    ft.ControlState.DEFAULT: TEXT_PRIMARY,
-                    ft.ControlState.DISABLED: BUTTON_DISABLED_TEXT,
-                },
-                elevation={
-                    ft.ControlState.DEFAULT: 1,
-                    ft.ControlState.DISABLED: 0,
-                },
-            ),
-        )
-
-        self.manage_party_button = ft.Button(
-            content="Box / Release Pokémon",
-            icon=ft.Icons.ARCHIVE_OUTLINED,
-            disabled=not self.working_team,
-            on_click=self._show_party_management_dialog,
-            style=ft.ButtonStyle(
-                bgcolor={
-                    ft.ControlState.DEFAULT: MANAGE_BUTTON_ACTIVE,
-                    ft.ControlState.DISABLED: MANAGE_BUTTON_DISABLED,
-                },
-                color={
-                    ft.ControlState.DEFAULT: TEXT_PRIMARY,
-                    ft.ControlState.DISABLED: BUTTON_DISABLED_TEXT,
-                },
-                icon_color={
-                    ft.ControlState.DEFAULT: TEXT_PRIMARY,
-                    ft.ControlState.DISABLED: BUTTON_DISABLED_TEXT,
-                },
-                elevation={
-                    ft.ControlState.DEFAULT: 1,
-                    ft.ControlState.DISABLED: 0,
-                },
-            ),
-        )
-
-        self.save_button = ft.Button(
-            content="Save Team",
-            icon=ft.Icons.SAVE_OUTLINED,
-            disabled=True,
-            on_click=self._save_team,
-            style=ft.ButtonStyle(
-                bgcolor={
-                    ft.ControlState.DEFAULT: SAVE_BUTTON_ACTIVE,
-                    ft.ControlState.DISABLED: SAVE_BUTTON_DISABLED,
-                },
-                color={
-                    ft.ControlState.DEFAULT: TEXT_PRIMARY,
-                    ft.ControlState.DISABLED: BUTTON_DISABLED_TEXT,
-                },
-                icon_color={
-                    ft.ControlState.DEFAULT: TEXT_PRIMARY,
-                    ft.ControlState.DISABLED: BUTTON_DISABLED_TEXT,
-                },
-                elevation={
-                    ft.ControlState.DEFAULT: 1,
-                    ft.ControlState.DISABLED: 0,
-                },
-            ),
-        )
-
-        self.discard_button = ft.Button(
-            content="Discard Changes",
-            icon=ft.Icons.UNDO_ROUNDED,
-            disabled=True,
-            on_click=self._discard_changes,
-            style=ft.ButtonStyle(
-                bgcolor={
-                    ft.ControlState.DEFAULT: DISCARD_BUTTON_ACTIVE,
-                    ft.ControlState.DISABLED: DISCARD_BUTTON_DISABLED,
-                },
-                color={
-                    ft.ControlState.DEFAULT: TEXT_PRIMARY,
-                    ft.ControlState.DISABLED: BUTTON_DISABLED_TEXT,
-                },
-                icon_color={
-                    ft.ControlState.DEFAULT: TEXT_PRIMARY,
-                    ft.ControlState.DISABLED: BUTTON_DISABLED_TEXT,
-                },
-                elevation={
-                    ft.ControlState.DEFAULT: 1,
-                    ft.ControlState.DISABLED: 0,
-                },
-            ),
-        )
+        self.add_pokemon_button = self._team_action_button(
+            'add', self._add_pokemon, disabled=len(self.working_team) >= 6)
+        self.reorder_party_button = self._reorder_party_button()
+        self.manage_party_button = self._team_action_button(
+            'manage', self._show_party_management_dialog, disabled=not self.working_team)
+        self.save_button = self._team_action_button('save', self._save_team, disabled=True)
+        self.discard_button = self._team_action_button('discard', self._discard_changes, disabled=True)
 
         self.nickname_toggle_button = ft.TextButton(
             content="Hide Nicknames" if self.show_nicknames else "Want to give your Pokémon nicknames? Click here",
@@ -912,6 +811,7 @@ class MyTeamView:
     def discard_unsaved_changes(self) -> None:
         """Restore the editor to the most recently saved team and Box."""
 
+        self._confirmed_unverified_move_keys.clear()
         self.working_team = deepcopy(
             self.saved_team_snapshot
         )
@@ -1187,442 +1087,7 @@ class MyTeamView:
         self.manage_party_button.disabled = (
             not self.working_team
         )
-
-    def _show_party_management_dialog(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Open the active-party management dialog."""
-
-        del event
-
-        self.party_management_selected_index = None
-
-        self.box_pokemon_button = ft.Button(
-            content="Box Pokémon",
-            icon=ft.Icons.ARCHIVE_OUTLINED,
-            disabled=True,
-            on_click=self._request_box_selected_pokemon,
-        )
-
-        self.release_pokemon_button = ft.Button(
-            content="Release Pokémon",
-            icon=ft.Icons.DELETE_OUTLINE_ROUNDED,
-            disabled=True,
-            color="#FCA5A5",
-            icon_color="#FCA5A5",
-            on_click=self._request_release_selected_pokemon,
-        )
-
-        self.party_management_host.content = (
-            self._build_party_management_content()
-        )
-
-        self.page.show_dialog(
-            ft.AlertDialog(
-                modal=True,
-                title=ft.Text(
-                    "Box / Release Pokémon",
-                    weight=ft.FontWeight.BOLD,
-                    color=TEXT_PRIMARY,
-                ),
-                content=ft.Container(
-                    content=self.party_management_host,
-                    width=560,
-                    height=690,
-                ),
-                actions=cast(
-                    list[ft.Control],
-                    [
-                        ft.Button(
-                            content="Cancel",
-                            on_click=self._close_party_management_dialog,
-                        ),
-                        self.box_pokemon_button,
-                        self.release_pokemon_button,
-                    ],
-                ),
-                actions_alignment=ft.MainAxisAlignment.END,
-            )
-        )
-
-    def _build_party_management_content(
-        self,
-    ) -> ft.Control:
-        """Build the selectable active-party list."""
-
-        controls = cast(
-            list[ft.Control],
-            [
-                ft.Text(
-                    (
-                        "Choose a Pokémon from your active party. "
-                        "Boxing or releasing it removes it from the "
-                        "current team after confirmation."
-                    ),
-                    size=14,
-                    color=TEXT_SECONDARY,
-                ),
-            ],
-        )
-
-        controls.extend(
-            self._build_party_member_row(
-                index,
-                pokemon,
-            )
-            for index, pokemon in enumerate(
-                self.working_team
-            )
-        )
-
-        if len(self.working_team) <= 1:
-            controls.append(
-                ft.Container(
-                    content=ft.Text(
-                        (
-                            "Your Journey must always contain at "
-                            "least one Pokémon."
-                        ),
-                        size=14,
-                        color="#FFE5A3",
-                        text_align=ft.TextAlign.CENTER,
-                    ),
-                    padding=12,
-                    bgcolor="#3B3017",
-                    border_radius=10,
-                    alignment=ft.Alignment.CENTER,
-                )
-            )
-
-        return ft.Column(
-            controls=controls,
-            spacing=10,
-            tight=True,
-            scroll=ft.ScrollMode.AUTO,
-        )
-
-    def _build_party_member_row(
-        self,
-        index: int,
-        pokemon: dict,
-    ) -> ft.Control:
-        """Build one selectable Pokémon row."""
-
-        pokemon_name = str(
-            pokemon.get("Pokemon")
-            or f"Team Slot {index + 1}"
-        )
-
-        sprite_path = get_sprite_path(
-            pokemon_name,
-            gender=pokemon.get("Gender"),
-            use_texture=False,
-            held_item=pokemon.get("Held Item"),
-            nature=pokemon.get("Nature"),
-        )
-
-        if sprite_path is None:
-            sprite: ft.Control = ft.Container(
-                content=ft.Icon(
-                    ft.Icons.HELP_OUTLINE_ROUNDED,
-                    size=24,
-                    color=TEXT_MUTED,
-                ),
-                width=46,
-                height=46,
-                alignment=ft.Alignment.CENTER,
-            )
-        else:
-            sprite = ft.Image(
-                src=self._asset_src(sprite_path),
-                width=46,
-                height=46,
-                fit=ft.BoxFit.CONTAIN,
-                semantics_label=pokemon_name,
-            )
-
-        is_selected = (
-            index
-            == self.party_management_selected_index
-        )
-
-        return ft.Container(
-            content=ft.Row(
-                controls=cast(
-                    list[ft.Control],
-                    [
-                        sprite,
-                        ft.Column(
-                            controls=cast(
-                                list[ft.Control],
-                                [
-                                    ft.Text(
-                                        pokemon_name,
-                                        size=17,
-                                        weight=ft.FontWeight.BOLD,
-                                        color=TEXT_PRIMARY,
-                                    ),
-                                    ft.Text(
-                                        (
-                                            f"Lv. "
-                                            f"{pokemon.get('Level', '—')}"
-                                        ),
-                                        size=13,
-                                        color=TEXT_MUTED,
-                                    ),
-                                ],
-                            ),
-                            spacing=2,
-                            expand=True,
-                        ),
-                        ft.Icon(
-                            (
-                                ft.Icons.CHECK_CIRCLE_ROUNDED
-                                if is_selected
-                                else ft.Icons.CIRCLE_OUTLINED
-                            ),
-                            size=22,
-                            color=(
-                                PRIMARY_BLUE
-                                if is_selected
-                                else TEXT_MUTED
-                            ),
-                        ),
-                    ],
-                ),
-                spacing=12,
-                vertical_alignment=ft.CrossAxisAlignment.CENTER,
-            ),
-            padding=12,
-            bgcolor=(
-                PRIMARY_BLUE_SOFT
-                if is_selected
-                else SURFACE_RAISED
-            ),
-            border=ft.Border.all(
-                1,
-                (
-                    PRIMARY_BLUE
-                    if is_selected
-                    else BORDER_DEFAULT
-                ),
-            ),
-            border_radius=12,
-            on_click=(
-                lambda event, selected_index=index:
-                self._select_party_member(
-                    event,
-                    selected_index,
-                )
-            ),
-        )
-
-    def _select_party_member(
-        self,
-        event: ft.Event[ft.Container],
-        selected_index: int,
-    ) -> None:
-        """Select one Pokémon for boxing or release."""
-
-        del event
-
-        self.party_management_selected_index = (
-            selected_index
-        )
-
-        self.party_management_host.content = (
-            self._build_party_management_content()
-        )
-
-        actions_enabled = (
-            len(self.working_team) > 1
-        )
-
-        if self.box_pokemon_button is not None:
-            self.box_pokemon_button.disabled = (
-                not actions_enabled
-            )
-
-        if self.release_pokemon_button is not None:
-            self.release_pokemon_button.disabled = (
-                not actions_enabled
-            )
-
-        self.page.update()
-
-    def _request_box_selected_pokemon(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Ask for confirmation before boxing the selected Pokémon."""
-
-        del event
-        self._show_remove_confirmation(
-            action="box",
-        )
-
-    def _request_release_selected_pokemon(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Ask for confirmation before releasing the selected Pokémon."""
-
-        del event
-        self._show_remove_confirmation(
-            action="release",
-        )
-
-    def _show_remove_confirmation(
-        self,
-        *,
-        action: str,
-    ) -> None:
-        """Show a confirmation dialog for a party-removal action."""
-
-        selected_index = (
-            self.party_management_selected_index
-        )
-
-        if (
-            selected_index is None
-            or selected_index < 0
-            or selected_index >= len(self.working_team)
-            or len(self.working_team) <= 1
-        ):
-            return
-
-        pokemon_name = str(
-            self.working_team[
-                selected_index
-            ].get("Pokemon")
-            or f"Team Slot {selected_index + 1}"
-        )
-
-        self.page.pop_dialog()
-
-        self.pending_party_action = action
-
-        if action == "box":
-            title = f"Box {pokemon_name}?"
-            message = (
-                f"{pokemon_name} will move from your active party "
-                "to My Box when you save the team."
-            )
-            confirm_label = "Box Pokémon"
-            confirm_icon = ft.Icons.ARCHIVE_OUTLINED
-            confirm_color = PRIMARY_BLUE
-        else:
-            title = f"Release {pokemon_name}?"
-            message = (
-                f"This removes {pokemon_name} from your Journey. "
-                "This action cannot currently be undone after "
-                "the team is saved."
-            )
-            confirm_label = "Release Pokémon"
-            confirm_icon = ft.Icons.DELETE_OUTLINE_ROUNDED
-            confirm_color = "#B94A55"
-
-        self.page.show_dialog(
-            ft.AlertDialog(
-                modal=True,
-                title=ft.Text(
-                    title,
-                    weight=ft.FontWeight.BOLD,
-                    color=TEXT_PRIMARY,
-                ),
-                content=ft.Text(
-                    message,
-                    size=15,
-                    color=TEXT_SECONDARY,
-                ),
-                actions=cast(
-                    list[ft.Control],
-                    [
-                        ft.Button(
-                            content="Cancel",
-                            on_click=self._cancel_remove_confirmation,
-                        ),
-                        ft.Button(
-                            content=confirm_label,
-                            icon=confirm_icon,
-                            bgcolor=confirm_color,
-                            color=TEXT_PRIMARY,
-                            icon_color=TEXT_PRIMARY,
-                            on_click=self._confirm_remove_pokemon,
-                        ),
-                    ],
-                ),
-                actions_alignment=ft.MainAxisAlignment.END,
-            )
-        )
-
-    def _confirm_remove_pokemon(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Remove the selected Pokémon from the working party."""
-
-        del event
-
-        selected_index = (
-            self.party_management_selected_index
-        )
-
-        if (
-            selected_index is None
-            or selected_index < 0
-            or selected_index >= len(self.working_team)
-            or len(self.working_team) <= 1
-        ):
-            self.page.pop_dialog()
-            self.page.update()
-            return
-
-        pokemon = self.working_team.pop(selected_index)
-        if self.pending_party_action == "box":
-            self.working_box.append(pokemon)
-
-        self.pending_party_action = None
-        self.party_management_selected_index = None
-        self.editor_controls.clear()
-        self._autocomplete_edit_versions.clear()
-
-        self.table_host.content = (
-            self._build_editor_table()
-        )
-
-        self._update_dirty_state()
-        self._sync_team_management_buttons()
-
-        self.page.pop_dialog()
-        self.page.update()
-
-    def _cancel_remove_confirmation(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Cancel a pending box or release action."""
-
-        del event
-
-        self.party_management_selected_index = None
-        self.pending_party_action = None
-        self.page.pop_dialog()
-        self.page.update()
-
-    def _close_party_management_dialog(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Close the party-management dialog."""
-
-        del event
-
-        self.party_management_selected_index = None
-        self.pending_party_action = None
-        self.page.pop_dialog()
-        self.page.update()
+        self.reorder_party_button.disabled = len(self.working_team) < 2
 
     def refresh_team_strategy(
         self,
@@ -1755,6 +1220,7 @@ class MyTeamView:
                                 [
                                     self.add_pokemon_button,
                                     self.manage_party_button,
+                                    self.reorder_party_button,
                                     self.save_button,
                                     self.discard_button,
                                     self.save_status,
@@ -1941,79 +1407,65 @@ class MyTeamView:
             border_radius=CARD_RADIUS,
         )
 
-    def _build_box_table(self) -> ft.Control:
-        if not self.working_box:
-            return ft.Container(
-                content=ft.Text(
-                    "No Pokémon are currently boxed.",
-                    color=TEXT_MUTED,
-                    italic=True,
-                ),
-                padding=16,
-                bgcolor=SURFACE_RAISED,
-                border_radius=12,
-            )
-
-        rows: list[ft.DataRow] = []
-        for pokemon in self.working_box:
-            pokemon_name = str(pokemon.get("Pokemon") or "Unknown")
-            sprite_path = get_sprite_path(
-                pokemon_name,
-                gender=pokemon.get("Gender"),
-                use_texture=False,
-                held_item=pokemon.get("Held Item"),
-                nature=pokemon.get("Nature"),
-            )
-            if sprite_path is None:
-                sprite: ft.Control = ft.Icon(
-                    ft.Icons.HELP_OUTLINE_ROUNDED,
-                    size=34,
-                    color=TEXT_MUTED,
-                )
-            else:
-                sprite = ft.Image(
-                    src=self._asset_src(sprite_path),
-                    width=48,
-                    height=48,
-                    fit=ft.BoxFit.CONTAIN,
-                    semantics_label=pokemon_name,
-                )
-            rows.append(
-                ft.DataRow(
-                    cells=[
-                        ft.DataCell(sprite),
-                        ft.DataCell(
-                            ft.Text(
-                                pokemon_display_name(pokemon),
-                                color=TEXT_PRIMARY,
-                                weight=ft.FontWeight.W_600,
-                            )
-                        ),
-                        ft.DataCell(
-                            ft.Text(
-                                str(pokemon.get("Level", "—")),
-                                color=TEXT_SECONDARY,
-                            )
-                        ),
-                    ]
-                )
-            )
-
-        table = ft.DataTable(
-            columns=[
-                ft.DataColumn(label=ft.Text("", weight=ft.FontWeight.BOLD)),
-                ft.DataColumn(label=ft.Text("Pokémon", weight=ft.FontWeight.BOLD)),
-                ft.DataColumn(label=ft.Text("Level", weight=ft.FontWeight.BOLD)),
-            ],
-            rows=rows,
-            border=ft.Border.all(1, BORDER_DEFAULT),
-            border_radius=12,
-            heading_row_color=SURFACE_RAISED,
-            column_spacing=24,
-            data_row_min_height=58,
-            data_row_max_height=58,
+    def _party_management_artwork(self, pokemon: dict) -> ft.Control:
+        pokemon_name = str(pokemon.get("Pokemon") or "Unknown")
+        sprite_path = get_sprite_path(
+            pokemon_name,
+            gender=pokemon.get("Gender"),
+            use_texture=False,
+            held_item=pokemon.get("Held Item"),
+            nature=pokemon.get("Nature"),
         )
-        return ft.Row(controls=cast(list[ft.Control], [table]))
+
+        if sprite_path is None:
+            sprite: ft.Control = ft.Container(
+                content=ft.Icon(
+                    ft.Icons.HELP_OUTLINE_ROUNDED,
+                    size=24,
+                    color=TEXT_MUTED,
+                ),
+                width=46,
+                height=46,
+                alignment=ft.Alignment.CENTER,
+            )
+        else:
+            sprite = ft.Image(
+                src=self._asset_src(sprite_path),
+                width=46,
+                height=46,
+                fit=ft.BoxFit.CONTAIN,
+                semantics_label=pokemon_name,
+            )
+
+        return sprite
+
+    def _box_texture(self, pokemon: dict, size: int) -> ft.Control:
+        name = str(pokemon.get("Pokemon") or "Unknown")
+        path = get_sprite_path(name, gender=pokemon.get("Gender"),
+            use_texture=True, held_item=pokemon.get("Held Item"), nature=pokemon.get("Nature"))
+        if path is None:
+            return ft.Container(width=size, height=size, alignment=ft.Alignment.CENTER,
+                content=ft.Icon(ft.Icons.HELP_OUTLINE_ROUNDED, color=TEXT_MUTED))
+        return ft.Image(src=self._asset_src(path), width=size, height=size,
+            fit=ft.BoxFit.CONTAIN, semantics_label=name)
+
+    def _inspect_box_tile(self, pokemon: dict) -> None:
+        location = saved_member_location(pokemon, self.saved_team_snapshot, self.saved_box_snapshot)
+        if location is None:
+            return  # Newly added draft members have no saved details yet.
+        self.selected_source, self.selected_index = location
+        self._refresh_selector()
+        self._refresh_detail()
+        self.box_table_host.content = self._build_box_table()
+        self.page.update()
+
+    def _build_box_table(self) -> ft.Control:
+        def selected(pokemon):
+            location = saved_member_location(pokemon, self.saved_team_snapshot, self.saved_box_snapshot)
+            return location is not None and location == (self.selected_source, self.selected_index)
+        return box_tiles(self.working_box, image=self._box_texture,
+            label=lambda p: pokemon_display_name(p) or "Unknown", selected=selected,
+            inspect=self._inspect_box_tile)
 
     def _sync_box_buttons(self) -> None:
         """Enable Box controls whenever at least one Pokémon is boxed."""
@@ -2026,443 +1478,8 @@ class MyTeamView:
         if self.release_boxed_button is not None:
             self.release_boxed_button.disabled = not has_boxed_pokemon
 
-    def _request_move_boxed_to_party(self) -> None:
-        """Ask which boxed Pokémon should move to the active party."""
-
-        if not self.working_box:
-            return
-
-        self.pending_box_index = None
-        self.pending_swap_party_index = None
-
-        controls: list[ft.Control] = [
-            ft.Text(
-                "Choose the boxed Pokémon you want to move to the active party.",
-                color=TEXT_SECONDARY,
-            )
-        ]
-
-        for index, pokemon in enumerate(self.working_box):
-            pokemon_name = str(
-                pokemon.get("Pokemon")
-                or f"Box Slot {index + 1}"
-            )
-            controls.append(
-                ft.Button(
-                    content=(
-                        f"{pokemon_name} · "
-                        f"Lv. {pokemon.get('Level', '—')}"
-                    ),
-                    on_click=(
-                        lambda event, box_index=index:
-                        self._select_boxed_for_party(
-                            event,
-                            box_index,
-                        )
-                    ),
-                )
-            )
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            "Move to Party",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Column(
-            controls=controls,
-            spacing=10,
-            tight=True,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Cancel",
-                on_click=self._cancel_box_action,
-            )
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
-
-    def _select_boxed_for_party(
-        self,
-        event: ft.Event[ft.Button],
-        box_index: int,
-    ) -> None:
-        """Continue the move flow after a boxed Pokémon is chosen."""
-
-        del event
-
-        if box_index < 0 or box_index >= len(self.working_box):
-            return
-
-        self.pending_box_index = box_index
-        self.page.pop_dialog()
-
-        if len(self.working_team) < 6:
-            self._show_open_slot_move_confirmation()
-            return
-
-        self._show_party_swap_selection()
-
-    def _show_open_slot_move_confirmation(self) -> None:
-        """Confirm moving a boxed Pokémon into an open party slot."""
-
-        if self.pending_box_index is None:
-            return
-
-        pokemon_name = str(
-            self.working_box[self.pending_box_index].get("Pokemon")
-            or "this Pokémon"
-        )
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            f"Move {pokemon_name} to the party?",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Text(
-            (
-                f"{pokemon_name} will move from My Box to the active party "
-                "when you save the team."
-            ),
-            color=TEXT_SECONDARY,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Cancel",
-                on_click=self._cancel_box_action,
-            ),
-            ft.Button(
-                content="Move to Party",
-                icon=ft.Icons.SWAP_HORIZ_ROUNDED,
-                bgcolor=PRIMARY_BLUE,
-                color=TEXT_PRIMARY,
-                icon_color=TEXT_PRIMARY,
-                on_click=self._confirm_move_to_open_slot,
-            ),
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
-
-    def _confirm_move_to_open_slot(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Move the chosen boxed Pokémon into the working party."""
-
-        del event
-
-        if self.pending_box_index is None:
-            self.page.pop_dialog()
-            return
-
-        if (
-            self.pending_box_index < 0
-            or self.pending_box_index >= len(self.working_box)
-            or len(self.working_team) >= 6
-        ):
-            self._cancel_box_action()
-            return
-
-        pokemon = self.working_box.pop(self.pending_box_index)
-        self.working_team.append(pokemon)
-
-        self.pending_box_index = None
-        self.pending_swap_party_index = None
-        self.page.pop_dialog()
-        self._refresh_after_box_action()
-
-    def _show_party_swap_selection(self) -> None:
-        """Ask which party Pokémon should be boxed during a full-party swap."""
-
-        if self.pending_box_index is None:
-            return
-
-        incoming_name = str(
-            self.working_box[self.pending_box_index].get("Pokemon")
-            or "this Pokémon"
-        )
-
-        controls: list[ft.Control] = [
-            ft.Text(
-                (
-                    f"Your party is full. Choose the party Pokémon that should "
-                    f"move to My Box so {incoming_name} can join."
-                ),
-                color=TEXT_SECONDARY,
-            )
-        ]
-
-        for index, pokemon in enumerate(self.working_team):
-            pokemon_name = str(
-                pokemon.get("Pokemon")
-                or f"Team Slot {index + 1}"
-            )
-            controls.append(
-                ft.Button(
-                    content=(
-                        f"{pokemon_name} · "
-                        f"Lv. {pokemon.get('Level', '—')}"
-                    ),
-                    on_click=(
-                        lambda event, party_index=index:
-                        self._select_party_swap_target(
-                            event,
-                            party_index,
-                        )
-                    ),
-                )
-            )
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            "Choose a party Pokémon",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Column(
-            controls=controls,
-            spacing=10,
-            tight=True,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Cancel",
-                on_click=self._cancel_box_action,
-            )
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
-
-    def _select_party_swap_target(
-        self,
-        event: ft.Event[ft.Button],
-        party_index: int,
-    ) -> None:
-        """Show a final confirmation for a Box/party swap."""
-
-        del event
-
-        if (
-            self.pending_box_index is None
-            or party_index < 0
-            or party_index >= len(self.working_team)
-        ):
-            return
-
-        self.pending_swap_party_index = party_index
-        self.page.pop_dialog()
-
-        incoming_name = str(
-            self.working_box[self.pending_box_index].get("Pokemon")
-            or "the boxed Pokémon"
-        )
-        outgoing_name = str(
-            self.working_team[party_index].get("Pokemon")
-            or "the party Pokémon"
-        )
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            f"Swap {incoming_name} and {outgoing_name}?",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Text(
-            (
-                f"{incoming_name} will join the active party and "
-                f"{outgoing_name} will move to My Box when you save the team."
-            ),
-            color=TEXT_SECONDARY,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Cancel",
-                on_click=self._cancel_box_action,
-            ),
-            ft.Button(
-                content="Confirm Swap",
-                icon=ft.Icons.SWAP_HORIZ_ROUNDED,
-                bgcolor=PRIMARY_BLUE,
-                color=TEXT_PRIMARY,
-                icon_color=TEXT_PRIMARY,
-                on_click=self._confirm_box_party_swap,
-            ),
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
-
-    def _confirm_box_party_swap(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Apply the confirmed Box/party swap to the working state."""
-
-        del event
-
-        if (
-            self.pending_box_index is None
-            or self.pending_swap_party_index is None
-            or self.pending_box_index < 0
-            or self.pending_box_index >= len(self.working_box)
-            or self.pending_swap_party_index < 0
-            or self.pending_swap_party_index >= len(self.working_team)
-        ):
-            self._cancel_box_action()
-            return
-
-        incoming = self.working_box[self.pending_box_index]
-        outgoing = self.working_team[self.pending_swap_party_index]
-
-        self.working_team[self.pending_swap_party_index] = incoming
-        self.working_box[self.pending_box_index] = outgoing
-
-        self.pending_box_index = None
-        self.pending_swap_party_index = None
-        self.page.pop_dialog()
-        self._refresh_after_box_action()
-
-    def _request_release_boxed(self) -> None:
-        """Ask which boxed Pokémon should be released."""
-
-        if not self.working_box:
-            return
-
-        self.pending_box_index = None
-        self.pending_swap_party_index = None
-
-        controls: list[ft.Control] = [
-            ft.Text(
-                "Choose the boxed Pokémon you want to release.",
-                color=TEXT_SECONDARY,
-            )
-        ]
-
-        for index, pokemon in enumerate(self.working_box):
-            pokemon_name = str(
-                pokemon.get("Pokemon")
-                or f"Box Slot {index + 1}"
-            )
-            controls.append(
-                ft.Button(
-                    content=(
-                        f"{pokemon_name} · "
-                        f"Lv. {pokemon.get('Level', '—')}"
-                    ),
-                    on_click=(
-                        lambda event, box_index=index:
-                        self._select_boxed_for_release(
-                            event,
-                            box_index,
-                        )
-                    ),
-                )
-            )
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            "Release a Boxed Pokémon",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Column(
-            controls=controls,
-            spacing=10,
-            tight=True,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Cancel",
-                on_click=self._cancel_box_action,
-            )
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
-
-    def _select_boxed_for_release(
-        self,
-        event: ft.Event[ft.Button],
-        box_index: int,
-    ) -> None:
-        """Confirm release after a boxed Pokémon is chosen."""
-
-        del event
-
-        if box_index < 0 or box_index >= len(self.working_box):
-            return
-
-        self.pending_box_index = box_index
-        self.page.pop_dialog()
-
-        pokemon_name = str(
-            self.working_box[box_index].get("Pokemon")
-            or "this Pokémon"
-        )
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            f"Release {pokemon_name}?",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Text(
-            (
-                f"This removes {pokemon_name} from the current Journey when "
-                "you save the team. This cannot be undone after saving."
-            ),
-            color=TEXT_SECONDARY,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Cancel",
-                on_click=self._cancel_box_action,
-            ),
-            ft.Button(
-                content="Release",
-                icon=ft.Icons.DELETE_OUTLINE_ROUNDED,
-                bgcolor="#B94A55",
-                color=TEXT_PRIMARY,
-                icon_color=TEXT_PRIMARY,
-                on_click=self._confirm_release_boxed,
-            ),
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
-
-    def _confirm_release_boxed(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Remove the confirmed Pokémon from the working Box."""
-
-        del event
-
-        if (
-            self.pending_box_index is None
-            or self.pending_box_index < 0
-            or self.pending_box_index >= len(self.working_box)
-        ):
-            self._cancel_box_action()
-            return
-
-        self.working_box.pop(self.pending_box_index)
-        self.pending_box_index = None
-        self.pending_swap_party_index = None
-        self.page.pop_dialog()
-        self._refresh_after_box_action()
-
-    def _cancel_box_action(
-        self,
-        event: ft.Event[ft.Button] | None = None,
-    ) -> None:
-        """Cancel any pending Box move, swap, or release action."""
-
-        del event
-        self.pending_box_index = None
-        self.pending_swap_party_index = None
-        self.page.pop_dialog()
-        self.page.update()
+    def _after_box_retrieval(self):
+        self.page.run_task(self._scroll_to_team_editor)
 
     def _refresh_after_box_action(self) -> None:
         """Refresh the working party and Box after a confirmed action."""
@@ -3508,11 +2525,9 @@ class MyTeamView:
         unverified: list[tuple[int, str, str]] = []
 
         for row_index, pokemon in enumerate(self.working_team):
-            saved = (
-                self.saved_team_snapshot[row_index]
-                if row_index < len(self.saved_team_snapshot)
-                else {}
-            )
+            location = saved_member_location(pokemon, self.saved_team_snapshot, self.saved_box_snapshot)
+            saved = ((self.saved_team_snapshot if location[0] == 'party' else self.saved_box_snapshot)[location[1]]
+                     if location is not None else {})
             pokemon_name = str(
                 pokemon.get("Pokemon") or f"Team Slot {row_index + 1}"
             ).strip()
@@ -3535,7 +2550,8 @@ class MyTeamView:
                 if move_name == saved_move and same_identity:
                     continue
 
-                key = (row_index, field, move_name)
+                key = (pokemon.get("MemberID"), field, move_name,
+                       pokemon.get("Pokemon"), pokemon.get("Gender"), pokemon.get("Nature"))
                 if key in self._confirmed_unverified_move_keys:
                     continue
 
@@ -3555,61 +2571,9 @@ class MyTeamView:
     ) -> None:
         """Ask the player to confirm moves Battle Compass cannot verify."""
 
-        details = [
-            ft.Text(
-                f"• {pokemon_name}: {move_name}",
-                color=TEXT_PRIMARY,
-            )
-            for _, pokemon_name, move_name in unverified
-        ]
-
-        dialog = ft.AlertDialog(
-            modal=True,
-            title=ft.Text(
-                "Move Could Not Be Verified",
-                weight=ft.FontWeight.BOLD,
-            ),
-            content=ft.Column(
-                controls=[
-                    ft.Text(
-                        (
-                            "Battle Compass was not able to verify that the "
-                            "following Pokémon can learn these moves using its "
-                            "supported learnset data:"
-                        ),
-                        color=TEXT_SECONDARY,
-                    ),
-                    *details,
-                    ft.Text(
-                        (
-                            "If your Pokémon definitely knows the move — for "
-                            "example, through breeding or another supported "
-                            "game mechanic — you can keep it."
-                        ),
-                        color=TEXT_SECONDARY,
-                    ),
-                ],
-                spacing=8,
-                tight=True,
-            ),
-            actions=[
-                ft.Button(
-                    content="Go Back",
-                    on_click=lambda: self.page.pop_dialog(),
-                ),
-                ft.Button(
-                    content="Keep Move",
-                    icon=ft.Icons.CHECK_ROUNDED,
-                    bgcolor=PRIMARY_BLUE,
-                    color=TEXT_PRIMARY,
-                    icon_color=TEXT_PRIMARY,
-                    on_click=self._confirm_unverified_moves_and_save,
-                ),
-            ],
-            actions_alignment=ft.MainAxisAlignment.END,
-        )
         self._pending_unverified_moves = list(unverified)
-        self.page.show_dialog(dialog)
+        from ui.components.move_override_dialog import show_unverified_move_dialog
+        show_unverified_move_dialog(self.page, unverified, self._confirm_unverified_moves_and_save)
 
     async def _confirm_unverified_moves_and_save(
         self,
@@ -3630,7 +2594,9 @@ class MyTeamView:
                     ).strip() == move_name
                 ):
                     self._confirmed_unverified_move_keys.add(
-                        (row_index, field, move_name)
+                        (self.working_team[row_index].get("MemberID"), field, move_name,
+                         self.working_team[row_index].get("Pokemon"), self.working_team[row_index].get("Gender"),
+                         self.working_team[row_index].get("Nature"))
                     )
 
         self._pending_unverified_moves = []
@@ -3748,6 +2714,7 @@ class MyTeamView:
         self.selected_source = source
         self.selected_index = selected_index
         self._refresh_detail()
+        self.box_table_host.content = self._build_box_table()
         self._sync_box_buttons()
         self.page.update()
 
@@ -4004,29 +2971,7 @@ class MyTeamView:
             " ".join(str(pokemon_name or "").strip().casefold().split())
         )
 
-    @staticmethod
-    def _evolution_pronouns(pokemon: dict) -> tuple[str, str, str]:
-        """Return subject, object, and possessive pronouns for one Pokémon."""
 
-        gender = str(pokemon.get("Gender") or "").strip().casefold()
-        if gender == "male":
-            return ("he", "him", "his")
-        if gender == "female":
-            return ("she", "her", "her")
-        if gender == "genderless":
-            return ("it", "it", "its")
-        return ("they", "them", "their")
-
-    @staticmethod
-    def _safe_level(value: object) -> int:
-        """Return a non-negative integer level for evolution checks."""
-
-        if isinstance(value, bool):
-            return 0
-        try:
-            return max(0, int(str(value).strip()))
-        except (TypeError, ValueError):
-            return 0
 
     def _evolution_steps_for(self, pokemon_name: object) -> list[dict]:
         """Return Journey evolution-step metadata for one species."""
@@ -4237,7 +3182,12 @@ class MyTeamView:
         ):
             return
 
-        pokemon = self.saved_team_snapshot[self.selected_index]
+        saved = self.saved_team_snapshot[self.selected_index]
+        location = saved_member_location(saved, self.working_team, self.working_box)
+        if location is None or location[0] != 'party':
+            return
+        working_index = location[1]
+        pokemon = self.working_team[working_index]
         options = self._evolution_options_for(
             pokemon.get("Pokemon")
         )
@@ -4246,258 +3196,22 @@ class MyTeamView:
 
         if len(options) == 1:
             self._request_evolution_option(
-                self.selected_index,
+                working_index,
                 pokemon,
                 options[0],
             )
             return
 
         self._show_evolution_choice_dialog(
-            self.selected_index,
+            working_index,
             pokemon,
             options,
             skip_standard_confirmation=False,
         )
 
-    def _show_evolution_choice_dialog(
-        self,
-        row_index: int,
-        pokemon: dict,
-        options: list[dict],
-        *,
-        skip_standard_confirmation: bool,
-    ) -> None:
-        """Ask which branch was taken when several evolutions are possible."""
 
-        pokemon_name = str(pokemon.get("Pokemon") or "this Pokémon")
-        controls: list[ft.Control] = [
-            ft.Text(
-                f"What did {pokemon_name} evolve into?",
-                color=TEXT_SECONDARY,
-            )
-        ]
 
-        for option in options:
-            evolved_name = str(option.get("into") or "").strip()
-            if not evolved_name:
-                continue
-            requirement = str(
-                option.get("display_text") or ""
-            ).strip()
-            label = (
-                f"{evolved_name} · {requirement}"
-                if requirement
-                else evolved_name
-            )
-            controls.append(
-                ft.Button(
-                    content=label,
-                    on_click=(
-                        lambda event, chosen=option:
-                        self._choose_evolution_option(
-                            event,
-                            row_index,
-                            pokemon,
-                            chosen,
-                            skip_standard_confirmation=skip_standard_confirmation,
-                        )
-                    ),
-                )
-            )
 
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            "Choose Evolution",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Column(
-            controls=controls,
-            spacing=10,
-            tight=True,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Cancel",
-                on_click=lambda: self.page.pop_dialog(),
-            )
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
-
-    def _choose_evolution_option(
-        self,
-        event: ft.Event[ft.Button],
-        row_index: int,
-        pokemon: dict,
-        option: dict,
-        *,
-        skip_standard_confirmation: bool,
-    ) -> None:
-        """Continue from a branching-evolution choice."""
-
-        del event
-        self.page.pop_dialog()
-        self._request_evolution_option(
-            row_index,
-            pokemon,
-            option,
-            skip_standard_confirmation=skip_standard_confirmation,
-        )
-
-    def _request_evolution_option(
-        self,
-        row_index: int,
-        pokemon: dict,
-        option: dict,
-        *,
-        skip_standard_confirmation: bool = False,
-    ) -> None:
-        """Confirm an evolution, applying deterministic item/level warnings."""
-
-        pokemon_name = str(pokemon.get("Pokemon") or "this Pokémon").strip()
-        evolved_name = str(option.get("into") or "").strip()
-        if not evolved_name:
-            return
-
-        held_item = self._normalize_item_name(
-            str(pokemon.get("Held Item") or "")
-        )
-        subject, object_pronoun, possessive_pronoun = (
-            self._evolution_pronouns(pokemon)
-        )
-
-        if held_item == "everstone":
-            self._show_everstone_evolution_reminder(
-                pokemon,
-                evolved_name,
-                continue_queue=False,
-            )
-            return
-
-        step = self._evolution_step_for(
-            pokemon_name,
-            evolved_name,
-        )
-        current_level = self._safe_level(pokemon.get("Level"))
-        required_level = 0
-        is_pure_level = False
-        if isinstance(step, dict):
-            is_pure_level = (
-                str(step.get("method") or "").strip().casefold()
-                == "level"
-            )
-            if is_pure_level:
-                required_level = self._safe_level(step.get("level"))
-
-        warning_lines: list[str] = []
-        if (
-            is_pure_level
-            and required_level > 0
-            and current_level < required_level
-        ):
-            warning_lines.append(
-                (
-                    f"{pokemon_name} normally evolves into {evolved_name} "
-                    f"at Lv. {required_level}, but {subject} is currently "
-                    f"Lv. {current_level}. Evolve anyway?"
-                )
-            )
-
-        if (
-            held_item == "eviolite"
-            and self._is_final_evolution_stage(evolved_name)
-        ):
-            warning_lines.append(
-                (
-                    f"{pokemon_name} is holding Eviolite. If {subject} evolves "
-                    f"into {evolved_name}, Eviolite will no longer boost "
-                    f"{possessive_pronoun} defenses because {evolved_name} is the "
-                    "final evolutionary stage."
-                )
-            )
-
-        if skip_standard_confirmation and not warning_lines:
-            self._apply_evolution_to_editor(
-                row_index,
-                pokemon_name,
-                evolved_name,
-                pokemon,
-            )
-            return
-
-        if not warning_lines:
-            requirement = str(option.get("display_text") or "").strip()
-            warning_lines.append(
-                f"Evolve {pokemon_name} into {evolved_name}?"
-            )
-            if requirement:
-                warning_lines.append(
-                    f"Evolution requirement: {requirement}."
-                )
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            "Ready to evolve?",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Column(
-            controls=[
-                ft.Text(line, color=TEXT_SECONDARY)
-                for line in warning_lines
-            ],
-            spacing=8,
-            tight=True,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Not Yet",
-                on_click=(
-                    self._dismiss_save_evolution_prompt
-                    if skip_standard_confirmation
-                    else lambda: self.page.pop_dialog()
-                ),
-            ),
-            ft.Button(
-                content="Evolve!",
-                icon=ft.Icons.AUTO_AWESOME_ROUNDED,
-                bgcolor=PRIMARY_BLUE,
-                color=TEXT_PRIMARY,
-                icon_color=TEXT_PRIMARY,
-                on_click=(
-                    lambda event:
-                    self._confirm_evolution(
-                        event,
-                        row_index,
-                        pokemon_name,
-                        evolved_name,
-                        pokemon,
-                    )
-                ),
-            ),
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
-
-    def _confirm_evolution(
-        self,
-        event: ft.Event[ft.Button],
-        row_index: int,
-        old_name: str,
-        evolved_name: str,
-        pokemon: dict,
-    ) -> None:
-        """Close confirmation and apply the evolved species to the editor."""
-
-        del event
-        self.page.pop_dialog()
-        self._apply_evolution_to_editor(
-            row_index,
-            old_name,
-            evolved_name,
-            pokemon,
-        )
 
     def _apply_evolution_to_editor(
         self,
@@ -4587,247 +3301,8 @@ class MyTeamView:
             semantics_label=pokemon_name,
         )
 
-    def _show_evolution_celebration(
-        self,
-        row_index: int,
-        old_name: str,
-        evolved_name: str,
-        pokemon: dict,
-    ) -> None:
-        """Show a small Pokémon-style evolution celebration."""
 
-        _debug_log(
-            f"EVO celebration build: row={row_index} {old_name} -> {evolved_name}"
-        )
-        gender = pokemon.get("Gender")
-        held_item = pokemon.get("Held Item")
-        nature = pokemon.get("Nature")
-        old_artwork = self._evolution_artwork(
-            old_name,
-            gender,
-            held_item=held_item,
-            nature=nature,
-        )
-        new_artwork = self._evolution_artwork(
-            evolved_name,
-            gender,
-            held_item=held_item,
-            nature=nature,
-        )
 
-        self._evolution_celebration_target = ft.Container(
-            content=new_artwork,
-            width=122,
-            height=122,
-            alignment=ft.Alignment.CENTER,
-            opacity=0.28,
-            scale=0.74,
-            animate_opacity=ft.Animation(
-                240,
-                ft.AnimationCurve.EASE_OUT,
-            ),
-            animate_scale=ft.Animation(
-                360,
-                ft.AnimationCurve.EASE_OUT_BACK,
-            ),
-        )
-
-        sparkle_specs = [
-            (ft.Icons.AUTO_AWESOME_ROUNDED, 18),
-            (ft.Icons.STAR_ROUNDED, 15),
-            (ft.Icons.AUTO_AWESOME_ROUNDED, 14),
-        ]
-        self._evolution_celebration_sparkles = [
-            ft.Container(
-                content=ft.Icon(
-                    icon,
-                    size=size,
-                    color=ft.Colors.AMBER_200,
-                ),
-                opacity=0.0,
-                scale=0.6,
-                animate_opacity=ft.Animation(
-                    180,
-                    ft.AnimationCurve.EASE_IN_OUT,
-                ),
-                animate_scale=ft.Animation(
-                    240,
-                    ft.AnimationCurve.EASE_OUT_BACK,
-                ),
-            )
-            for icon, size in sparkle_specs
-        ]
-        self._evolution_celebration_row_index = row_index
-
-        evolved_stack = ft.Stack(
-            controls=[
-                self._evolution_celebration_target,
-                ft.Container(
-                    content=self._evolution_celebration_sparkles[0],
-                    left=4,
-                    top=12,
-                ),
-                ft.Container(
-                    content=self._evolution_celebration_sparkles[1],
-                    right=8,
-                    top=6,
-                ),
-                ft.Container(
-                    content=self._evolution_celebration_sparkles[2],
-                    right=2,
-                    bottom=14,
-                ),
-            ],
-            width=132,
-            height=132,
-            clip_behavior=ft.ClipBehavior.NONE,
-        )
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            "What?",
-            weight=ft.FontWeight.BOLD,
-            text_align=ft.TextAlign.CENTER,
-        )
-        dialog.content = ft.Column(
-            controls=[
-                ft.Row(
-                    controls=[
-                        old_artwork,
-                        ft.Icon(
-                            ft.Icons.ARROW_FORWARD_ROUNDED,
-                            size=30,
-                            color=PRIMARY_BLUE,
-                        ),
-                        evolved_stack,
-                    ],
-                    spacing=10,
-                    alignment=ft.MainAxisAlignment.CENTER,
-                    vertical_alignment=ft.CrossAxisAlignment.CENTER,
-                ),
-                ft.Text(
-                    (
-                        f"Your {old_name} has evolved into {evolved_name}! "
-                        "Congratulations!"
-                    ),
-                    size=19,
-                    weight=ft.FontWeight.BOLD,
-                    color=TEXT_PRIMARY,
-                    text_align=ft.TextAlign.CENTER,
-                ),
-                ft.Text(
-                    (
-                        "Battle Compass will now return you to the Team Editor "
-                        f"so you can update {evolved_name}'s stats."
-                    ),
-                    size=14,
-                    color=TEXT_SECONDARY,
-                    text_align=ft.TextAlign.CENTER,
-                ),
-            ],
-            spacing=12,
-            tight=True,
-            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Awesome!",
-                icon=ft.Icons.CELEBRATION_ROUNDED,
-                bgcolor=PRIMARY_BLUE,
-                color=TEXT_PRIMARY,
-                icon_color=TEXT_PRIMARY,
-                on_click=(
-                    lambda event:
-                    self.page.run_task(
-                        self._dismiss_evolution_celebration,
-                        event,
-                    )
-                ),
-            )
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.CENTER
-        self.page.show_dialog(dialog)
-        _debug_log("EVO celebration dialog shown")
-        self.page.run_task(self._animate_evolution_celebration)
-        _debug_log("EVO animation task scheduled")
-
-    async def _animate_evolution_celebration(self) -> None:
-        """Pop in the evolved texture with a short sparkle burst."""
-
-        _debug_log("EVO animation task start")
-        try:
-            await asyncio.sleep(0.08)
-            target = self._evolution_celebration_target
-            if target is None:
-                _debug_log("EVO animation exited: target already cleared")
-                return
-
-            target.opacity = 1.0
-            target.scale = 1.0
-            for sparkle in self._evolution_celebration_sparkles:
-                sparkle.opacity = 1.0
-                sparkle.scale = 1.0
-            self.page.update()
-            _debug_log("EVO animation pop update complete")
-
-            await asyncio.sleep(0.42)
-            for sparkle in self._evolution_celebration_sparkles:
-                sparkle.opacity = 0.0
-                sparkle.scale = 0.72
-            self.page.update()
-            _debug_log("EVO animation sparkle fade complete")
-        except Exception as error:
-            _debug_log(
-                f"EVO animation FAILED: {type(error).__name__}: {error}"
-            )
-            raise
-        finally:
-            _debug_log("EVO animation task exit")
-
-    async def _dismiss_evolution_celebration(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Return to Team Editor and focus the evolved Pokémon's HP field."""
-
-        del event
-        row_index = self._evolution_celebration_row_index
-        _debug_log(
-            f"EVO dismiss task start: row={row_index}"
-        )
-        self.page.pop_dialog()
-        self._evolution_celebration_target = None
-        self._evolution_celebration_sparkles = []
-        self._evolution_celebration_row_index = None
-        self.page.update()
-        _debug_log("EVO celebration dialog cleared")
-
-        await self._scroll_to_team_editor(
-            offset=350,
-            delay=0.05,
-        )
-        _debug_log("EVO return-to-editor scroll complete")
-
-        if row_index is not None:
-            hp_control = self.editor_controls.get((row_index, "HP"))
-            if isinstance(hp_control, ft.TextField):
-                await asyncio.sleep(0.05)
-                await hp_control.focus()
-                _debug_log(
-                    f"EVO HP focus complete: row={row_index}"
-                )
-            else:
-                _debug_log(
-                    f"EVO HP focus skipped: no mounted HP field for row={row_index}"
-                )
-
-        if self._pending_save_evolution_prompts:
-            await asyncio.sleep(0.10)
-            self._show_next_save_evolution_prompt()
-            _debug_log("EVO next queued save prompt shown")
-
-        _debug_log("EVO dismiss task exit")
 
     def _collect_save_evolution_prompts(self) -> list[dict]:
         """Find pure level evolutions newly triggered by this save."""
@@ -4835,10 +3310,10 @@ class MyTeamView:
         prompts: list[dict] = []
 
         for row_index, current in enumerate(self.working_team):
-            if row_index >= len(self.saved_team_snapshot):
+            location = saved_member_location(current, self.saved_team_snapshot, self.saved_box_snapshot)
+            if location is None:
                 continue
-
-            previous = self.saved_team_snapshot[row_index]
+            previous = (self.saved_team_snapshot if location[0] == 'party' else self.saved_box_snapshot)[location[1]]
             current_name = str(current.get("Pokemon") or "").strip()
             previous_name = str(previous.get("Pokemon") or "").strip()
             if (
@@ -4898,244 +3373,9 @@ class MyTeamView:
 
         return prompts
 
-    def _show_next_save_evolution_prompt(self) -> None:
-        """Show the next queued post-save evolution question or reminder."""
-
-        if not self._pending_save_evolution_prompts:
-            return
-
-        prompt = self._pending_save_evolution_prompts.pop(0)
-        row_index = int(prompt.get("row_index", -1))
-        pokemon = prompt.get("pokemon")
-        steps = prompt.get("steps")
-        reason = str(prompt.get("reason") or "")
-        if not isinstance(pokemon, dict) or not isinstance(steps, list):
-            self._show_next_save_evolution_prompt()
-            return
-
-        valid_steps = [step for step in steps if isinstance(step, dict)]
-        if not valid_steps:
-            self._show_next_save_evolution_prompt()
-            return
 
 
-        pokemon_name = str(pokemon.get("Pokemon") or "this Pokémon")
-        subject, object_pronoun, _ = self._evolution_pronouns(pokemon)
-        held_item = self._normalize_item_name(
-            str(pokemon.get("Held Item") or "")
-        )
-        required_level = self._safe_level(valid_steps[0].get("level"))
 
-        if held_item == "everstone":
-            target_names = [
-                str(step.get("to") or "").strip()
-                for step in valid_steps
-                if str(step.get("to") or "").strip()
-            ]
-            evolved_name = target_names[0] if len(target_names) == 1 else None
-            self._show_everstone_evolution_reminder(
-                pokemon,
-                evolved_name,
-                required_level=required_level,
-                continue_queue=True,
-            )
-            return
-
-        options = []
-        available_options = self._evolution_options_for(pokemon_name)
-        target_names = {
-            self._normalize_pokemon_name(step.get("to"))
-            for step in valid_steps
-        }
-        for option in available_options:
-            if (
-                self._normalize_pokemon_name(option.get("into"))
-                in target_names
-            ):
-                options.append(option)
-
-        if not options:
-            options = [
-                {
-                    "into": str(step.get("to") or "").strip(),
-                    "display_text": (
-                        f"Reach Lv. {self._safe_level(step.get('level'))}"
-                    ),
-                }
-                for step in valid_steps
-                if str(step.get("to") or "").strip()
-            ]
-
-        if not options:
-            self._show_next_save_evolution_prompt()
-            return
-
-        if reason == "everstone_removed":
-            intro = (
-                f"{pokemon_name} is no longer holding an Everstone. "
-                f"At Lv. {required_level}, {subject} can evolve now."
-            )
-        else:
-            intro = f"Looks like {pokemon_name} hit level {required_level}!"
-
-        if len(options) == 1:
-            evolved_name = str(options[0].get("into") or "").strip()
-            question = f"Has {subject} evolved into {evolved_name}?"
-        else:
-            question = f"Has {subject} evolved?"
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            "Evolution check",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Column(
-            controls=[
-                ft.Text(intro, color=TEXT_SECONDARY),
-                ft.Text(question, color=TEXT_SECONDARY),
-            ],
-            spacing=8,
-            tight=True,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Not Yet",
-                on_click=(
-                    lambda event:
-                    self._dismiss_save_evolution_prompt(event)
-                ),
-            ),
-            ft.Button(
-                content=(
-                    "Yes — choose evolution"
-                    if len(options) > 1
-                    else "Yes — evolve!"
-                ),
-                icon=ft.Icons.AUTO_AWESOME_ROUNDED,
-                bgcolor=PRIMARY_BLUE,
-                color=TEXT_PRIMARY,
-                icon_color=TEXT_PRIMARY,
-                on_click=(
-                    lambda event:
-                    self._accept_save_evolution_prompt(
-                        event,
-                        row_index,
-                        pokemon,
-                        options,
-                    )
-                ),
-            ),
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
-
-    def _dismiss_save_evolution_prompt(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Dismiss one post-save prompt and continue any queued checks."""
-
-        del event
-        self.page.pop_dialog()
-        self.page.update()
-        if self._pending_save_evolution_prompts:
-            _debug_log(
-                f"TEAM save queued {len(self._pending_save_evolution_prompts)} evolution prompt(s)"
-            )
-            self._show_next_save_evolution_prompt()
-        else:
-            _debug_log("TEAM save complete: no evolution prompts")
-
-    def _accept_save_evolution_prompt(
-        self,
-        event: ft.Event[ft.Button],
-        row_index: int,
-        pokemon: dict,
-        options: list[dict],
-    ) -> None:
-        """Continue an accepted post-save evolution question."""
-
-        del event
-        self.page.pop_dialog()
-
-        if len(options) > 1:
-            self._show_evolution_choice_dialog(
-                row_index,
-                pokemon,
-                options,
-                skip_standard_confirmation=True,
-            )
-            return
-
-        self._request_evolution_option(
-            row_index,
-            pokemon,
-            options[0],
-            skip_standard_confirmation=True,
-        )
-
-    def _show_everstone_evolution_reminder(
-        self,
-        pokemon: dict,
-        evolved_name: str | None,
-        *,
-        required_level: int = 0,
-        continue_queue: bool,
-    ) -> None:
-        """Explain that Everstone is currently preventing evolution."""
-
-        pokemon_name = str(pokemon.get("Pokemon") or "this Pokémon")
-        _, object_pronoun, _ = self._evolution_pronouns(pokemon)
-
-        if required_level > 0:
-            intro = (
-                f"Looks like {pokemon_name} hit level {required_level}, "
-                "but it's holding an Everstone!"
-            )
-        else:
-            intro = f"{pokemon_name} is holding an Everstone!"
-
-        if evolved_name:
-            guidance = (
-                f"If you'd like {pokemon_name} to evolve into {evolved_name}, "
-                f"take the Everstone from {object_pronoun}."
-            )
-        else:
-            guidance = (
-                f"If you'd like {pokemon_name} to evolve, take the Everstone "
-                f"from {object_pronoun}."
-            )
-
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            "Everstone reminder",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Column(
-            controls=[
-                ft.Text(intro, color=TEXT_SECONDARY),
-                ft.Text(guidance, color=TEXT_SECONDARY),
-            ],
-            spacing=8,
-            tight=True,
-        )
-        dialog.actions = [
-            ft.Button(
-                content="Got it",
-                on_click=(
-                    (
-                        lambda event:
-                        self._dismiss_save_evolution_prompt(event)
-                    )
-                    if continue_queue
-                    else lambda: self.page.pop_dialog()
-                ),
-            )
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-        self.page.show_dialog(dialog)
 
     def _build_type_badges(
         self,
@@ -5609,42 +3849,7 @@ class MyTeamView:
 
         del event
 
-        move_name = str(
-            move.get("Move")
-            or "Unknown Move"
-        )
-
-        self.page.show_dialog(
-            ft.AlertDialog(
-                modal=True,
-                title=ft.Text(
-                    move_name,
-                    size=23,
-                    weight=ft.FontWeight.BOLD,
-                    color=TEXT_PRIMARY,
-                ),
-                content=ft.Container(
-                    content=self._build_move_detail_content(
-                        move
-                    ),
-                    width=540, 
-                ),
-                actions=cast(
-                    list[ft.Control],
-                    [
-                        ft.Button(
-                            content="Close",
-                            on_click=(
-                                self._close_move_details
-                            ),
-                        ),
-                    ],
-                ),
-                actions_alignment=(
-                    ft.MainAxisAlignment.END
-                ),
-            )
-        )
+        show_move_dialog(page=self.page, move=move, my_team=True)
 
 
     def _build_move_detail_content(
@@ -6422,57 +4627,6 @@ class MyTeamView:
         self.page.pop_dialog()
         self.page.update()
         
-    @staticmethod
-    def _build_item_identity(
-        item_name_value: object,
-        *,
-        sprite_size: int = 32,
-        text_size: int = 18,
-    ) -> ft.Control:
-        """Build an item name with its bundled sprite when available."""
-
-        item_name = str(
-            item_name_value
-            or "—"
-        )
-
-        controls = cast(
-            list[ft.Control],
-            [],
-        )
-
-        sprite_src = get_item_sprite_src(
-            item_name_value
-        )
-
-        if sprite_src:
-            controls.append(
-                ft.Image(
-                    src=sprite_src,
-                    width=sprite_size,
-                    height=sprite_size,
-                    fit=ft.BoxFit.CONTAIN,
-                    semantics_label=item_name,
-                )
-            )
-
-        controls.append(
-            ft.Text(
-                item_name,
-                size=text_size,
-                weight=ft.FontWeight.BOLD,
-                color=TEXT_PRIMARY,
-                expand=True,
-            )
-        )
-
-        return ft.Row(
-            controls=controls,
-            spacing=9,
-            vertical_alignment=(
-                ft.CrossAxisAlignment.CENTER
-            ),
-        )
 
     def _build_footer(
         self,
@@ -6708,11 +4862,6 @@ class MyTeamView:
             ability_rules=self.ability_rules,
         )
 
-    @staticmethod
-    def _normalize_item_name(item_name: str) -> str:
-        """Normalize held-item names for reliable comparisons."""
-
-        return " ".join(item_name.strip().casefold().split())
 
     def _recommendation_target_record(self) -> dict | None:
         """Return the working party/Box record targeted by the popup."""
@@ -6723,15 +4872,12 @@ class MyTeamView:
         ):
             return None
 
-        records = (
-            self.working_box
-            if self._recommendation_target_source == "box"
-            else self.working_team
-        )
+        records = self.saved_box_snapshot if self._recommendation_target_source == 'box' else self.saved_team_snapshot
         index = self._recommendation_target_index
         if index < 0 or index >= len(records):
             return None
-        return records[index]
+        location = saved_member_location(records[index], self.working_team, self.working_box)
+        return self.working_team[location[1]] if location is not None and location[0] == 'party' else None
 
     def _show_item_recommendations(
         self,
@@ -6750,523 +4896,8 @@ class MyTeamView:
             target_record if target_record is not None else pokemon
         )
 
-        recommendations = recommend_held_items(
-            pokemon=recommendation_record,
-            moves_data=self.moves_data,
-            items_data=self.items_data,
-        )
+        self._open_item_recommendations(recommendation_record, self.items_data)
 
-        current_item_name = str(
-            recommendation_record.get("Held Item") or ""
-        ).strip()
-        equipped_item = self._normalize_item_name(
-            current_item_name
-        )
-        if equipped_item in {"", "none", "—", "-"}:
-            equipped_item = ""
-            current_item_name = ""
-
-        if equipped_item:
-            recommendations = [
-                recommendation
-                for recommendation in recommendations
-                if self._normalize_item_name(
-                    recommendation.item
-                ) != equipped_item
-            ]
-
-        pokemon_name = str(
-            recommendation_record.get("Pokemon")
-            or "this Pokémon"
-        )
-
-        self.page.show_dialog(
-            ft.AlertDialog(
-                modal=True,
-                title=ft.Text(
-                    "Suggested Held Items",
-                    weight=ft.FontWeight.BOLD,
-                    font_family=FONT_FAMILY_HEADER,
-                    color=TEXT_PRIMARY,
-                ),
-                content=ft.Container(
-                    content=self._build_item_recommendation_content(
-                        pokemon_name,
-                        recommendations,
-                        current_item_name=current_item_name,
-                        had_equipped_item=bool(equipped_item),
-                    ),
-                    width=620,
-                    height=520,
-                ),
-                actions=cast(
-                    list[ft.Control],
-                    [
-                        ft.Button(
-                            content="Close",
-                            on_click=self._close_item_recommendations,
-                        ),
-                    ],
-                ),
-                actions_alignment=ft.MainAxisAlignment.END,
-            )
-        )
-
-    def _build_item_recommendation_content(
-        self,
-        pokemon_name: str,
-        recommendations: list[ItemRecommendation],
-        *,
-        current_item_name: str,
-        had_equipped_item: bool,
-    ) -> ft.Control:
-        """Build the scrollable recommendation-dialog content."""
-
-        controls = cast(
-            list[ft.Control],
-            [
-                ft.Text(
-                    (
-                        "These modeled items fit "
-                        f"{pokemon_name}'s current build. "
-                        "They are presented as options, not ranked "
-                        "from best to worst."
-                    ),
-                    size=14,
-                    color=TEXT_SECONDARY,
-                ),
-            ],
-        )
-
-        if not recommendations:
-            empty_text = (
-                "This Pokémon is already holding the modeled "
-                "recommended item."
-                if had_equipped_item
-                else "No currently modeled held items match this build yet."
-            )
-            controls.append(
-                ft.Container(
-                    content=ft.Text(
-                        empty_text,
-                        size=15,
-                        color=TEXT_SECONDARY,
-                        text_align=ft.TextAlign.CENTER,
-                    ),
-                    padding=24,
-                    bgcolor=SURFACE_RAISED,
-                    border_radius=12,
-                    alignment=ft.Alignment.CENTER,
-                )
-            )
-        else:
-            controls.extend(
-                self._build_item_recommendation_card(
-                    recommendation,
-                    current_item_name=current_item_name,
-                )
-                for recommendation in recommendations
-            )
-
-        return ft.Column(
-            controls=controls,
-            spacing=14,
-            scroll=ft.ScrollMode.AUTO,
-        )
-
-    def _modeled_item_record(self, item_name: str) -> dict | None:
-        """Return one modeled held-item record by normalized name."""
-
-        normalized_name = self._normalize_item_name(item_name)
-        if not normalized_name:
-            return None
-        for item in self.items_data:
-            if not isinstance(item, dict):
-                continue
-            modeled_name = str(item.get("Item") or "").strip()
-            if self._normalize_item_name(modeled_name) == normalized_name:
-                return item
-        return None
-
-    @staticmethod
-    def _format_percent(value: float) -> str:
-        rounded = round(value, 2)
-        return (
-            f"{int(rounded)}%"
-            if float(rounded).is_integer()
-            else f"{rounded:g}%"
-        )
-
-    @staticmethod
-    def _item_effect_dimensions(item: dict) -> dict[str, dict[str, object]]:
-        """Translate modeled item metadata into comparable effects."""
-
-        effects: dict[str, dict[str, object]] = {}
-        item_name = str(item.get("Item") or "").strip()
-        effect_type = str(item.get("EffectType") or "").strip()
-        stat = str(item.get("StatAffected") or "").strip()
-        move_type = str(item.get("MoveTypeAffected") or "").strip()
-        move_category = str(item.get("MoveCategoryAffected") or "").strip()
-        condition = str(item.get("Condition") or "").strip()
-        try:
-            multiplier = float(item.get("Multiplier", 1) or 1)
-        except (TypeError, ValueError):
-            multiplier = 1.0
-
-        if effect_type == "DamageMultiplier":
-            amount = (multiplier - 1.0) * 100
-            if move_type and move_type != "None":
-                key = f"damage:type:{move_type.casefold()}"
-                label = f"{move_type} attack damage"
-            elif move_category and move_category != "None":
-                key = f"damage:category:{move_category.casefold()}"
-                label = f"{move_category} attack damage"
-            elif condition == "SuperEffective":
-                key = "damage:super_effective"
-                label = "Super-effective attack damage"
-            elif condition == "DamagingMove":
-                key = "damage:all_damaging"
-                label = "Damaging move damage"
-            else:
-                key = "damage:general"
-                label = "Attack damage"
-            effects[key] = {"label": label, "amount": amount, "beneficial": True}
-
-        elif effect_type == "StatMultiplier":
-            amount = (multiplier - 1.0) * 100
-            stat_labels = {
-                "ATK": "Attack", "DEF": "Defense",
-                "SPA": "Special Attack", "SPD": "Special Defense",
-                "SPE": "Speed", "DEF/SPD": "Defense and Special Defense",
-            }
-            label = stat_labels.get(stat, stat or "Stat")
-            effects[f"stat:{stat.casefold()}"] = {
-                "label": label, "amount": amount, "beneficial": True
-            }
-
-        elif effect_type == "Healing":
-            amount = multiplier * 100
-            if condition in {"EndOfTurn", "PoisonType"}:
-                effects["healing:end_turn"] = {
-                    "label": "End-of-turn HP recovery",
-                    "amount": amount, "beneficial": True, "suffix": " max HP",
-                }
-            elif condition == "DamageDealt":
-                effects["healing:damage_dealt"] = {
-                    "label": "HP recovered from damage dealt",
-                    "amount": amount, "beneficial": True,
-                }
-
-        elif effect_type == "Immunity" and move_type and move_type != "None":
-            effects[f"immunity:{move_type.casefold()}"] = {
-                "label": (
-                    f"{move_type} immunity until the holder is hit"
-                    if condition == "UntilHit"
-                    else f"{move_type} immunity"
-                ),
-                "amount": None, "beneficial": True,
-            }
-
-        elif effect_type == "Tactical":
-            if item_name == "Rocky Helmet":
-                effects["tactical:contact_damage"] = {
-                    "label": "Damages the opponent when contacted (1/6 max HP)",
-                    "amount": None, "beneficial": True,
-                }
-            elif item_name == "Focus Sash":
-                effects["tactical:focus_sash"] = {
-                    "label": "Can survive an otherwise lethal hit at full HP",
-                    "amount": None, "beneficial": True,
-                }
-
-        if item_name in {"Choice Band", "Choice Scarf", "Choice Specs"}:
-            effects["drawback:move_lock"] = {
-                "label": "Locked into the first selected move",
-                "reverse_label": "Can freely change moves",
-                "amount": None, "beneficial": False,
-            }
-        if item_name == "Assault Vest":
-            effects["drawback:no_status_moves"] = {
-                "label": "Cannot select status moves",
-                "reverse_label": "Can use status moves",
-                "amount": None, "beneficial": False,
-            }
-        if item_name == "Life Orb":
-            effects["drawback:life_orb_recoil"] = {
-                "label": "Loses 10% max HP after dealing damage",
-                "reverse_label": "No Life Orb recoil",
-                "amount": None, "beneficial": False,
-            }
-        return effects
-
-    def _item_comparison_lines(
-        self,
-        current_item_name: str,
-        recommended_item_name: str,
-    ) -> list[tuple[str, str]]:
-        """Return concise gains/losses when switching modeled items."""
-
-        if not current_item_name:
-            return []
-        current_item = self._modeled_item_record(current_item_name)
-        recommended_item = self._modeled_item_record(recommended_item_name)
-        if current_item is None or recommended_item is None:
-            return []
-        current_effects = self._item_effect_dimensions(current_item)
-        recommended_effects = self._item_effect_dimensions(recommended_item)
-        lines: list[tuple[str, str]] = []
-        all_keys = list(dict.fromkeys([*current_effects, *recommended_effects]))
-
-        for key in all_keys:
-            current = current_effects.get(key)
-            recommended = recommended_effects.get(key)
-            if current is not None and recommended is not None:
-                ca, ra = current.get("amount"), recommended.get("amount")
-                if isinstance(ca, (int, float)) and isinstance(ra, (int, float)):
-                    delta = float(ra) - float(ca)
-                    if abs(delta) < 0.005:
-                        continue
-                    beneficial = bool(recommended.get("beneficial", True))
-                    improves = delta > 0 if beneficial else delta < 0
-                    direction = "up" if improves else "down"
-                    sign = "+" if delta > 0 else "−"
-                    label = str(recommended.get("label") or current.get("label") or "Effect")
-                    suffix = str(recommended.get("suffix") or current.get("suffix") or "")
-                    lines.append((
-                        direction,
-                        f"{label} {sign}{self._format_percent(abs(delta))}{suffix}",
-                    ))
-                continue
-
-            effect = recommended or current
-            if effect is None:
-                continue
-            beneficial = bool(effect.get("beneficial", True))
-            is_added = recommended is not None
-            if beneficial:
-                direction = "up" if is_added else "down"
-                label = str(effect.get("label") or "Effect")
-                amount = effect.get("amount")
-                if isinstance(amount, (int, float)):
-                    sign = "+" if is_added else "−"
-                    suffix = str(effect.get("suffix") or "")
-                    label = f"{label} {sign}{self._format_percent(abs(float(amount)))}{suffix}"
-            else:
-                direction = "down" if is_added else "up"
-                label = str(
-                    (effect.get("label") if is_added else effect.get("reverse_label"))
-                    or effect.get("label") or "Effect"
-                )
-            lines.append((direction, label))
-        return lines
-
-    def _build_item_comparison(
-        self,
-        current_item_name: str,
-        recommended_item_name: str,
-    ) -> ft.Control | None:
-        """Build the contextual tradeoff summary for a suggested item."""
-
-        if not current_item_name:
-            return None
-        lines = self._item_comparison_lines(
-            current_item_name, recommended_item_name
-        )
-        controls: list[ft.Control] = [
-            ft.Text(
-                f"Compared with {current_item_name}",
-                size=14, weight=ft.FontWeight.BOLD, color=TEXT_PRIMARY,
-            )
-        ]
-        if not lines:
-            controls.append(ft.Text(
-                "No modeled effect change.", size=13, color=TEXT_MUTED, italic=True
-            ))
-        else:
-            for direction, line_text in lines:
-                is_gain = direction == "up"
-                controls.append(ft.Row(
-                    controls=[
-                        ft.Icon(
-                            ft.Icons.ARROW_UPWARD_ROUNDED if is_gain
-                            else ft.Icons.ARROW_DOWNWARD_ROUNDED,
-                            size=17, color=SUCCESS if is_gain else "#F59E7A",
-                        ),
-                        ft.Text(line_text, size=13, color=TEXT_SECONDARY, expand=True),
-                    ],
-                    spacing=7, vertical_alignment=ft.CrossAxisAlignment.START,
-                ))
-        return ft.Container(
-            content=ft.Column(controls=controls, spacing=6),
-            padding=ft.Padding.symmetric(horizontal=12, vertical=10),
-            bgcolor=SURFACE_RAISED,
-            border=ft.Border.all(1, BORDER_DEFAULT),
-            border_radius=10,
-        )
-
-    def _build_item_recommendation_card(
-        self,
-        recommendation: ItemRecommendation,
-        *,
-        current_item_name: str,
-    ) -> ft.Control:
-        """Build one unranked recommendation with actionable choices."""
-
-        reason_controls = cast(
-            list[ft.Control],
-            [
-                ft.Row(
-                    controls=cast(
-                        list[ft.Control],
-                        [
-                            ft.Icon(
-                                ft.Icons.CHECK_CIRCLE_OUTLINE_ROUNDED,
-                                size=17,
-                                color=SUCCESS,
-                            ),
-                            ft.Text(
-                                reason,
-                                size=14,
-                                color=TEXT_SECONDARY,
-                                expand=True,
-                            ),
-                        ],
-                    ),
-                    spacing=8,
-                    vertical_alignment=ft.CrossAxisAlignment.START,
-                )
-                for reason in recommendation.reasons
-            ],
-        )
-
-        comparison_control = self._build_item_comparison(
-            current_item_name,
-            recommendation.item,
-        )
-
-        catalog_item = self.journey_item_by_name.get(
-            self._normalize_item_name(recommendation.item)
-        )
-        checklist_available = catalog_item is not None
-        checklist_item_id = (
-            str(catalog_item.get("id", "")).strip()
-            if catalog_item is not None
-            else ""
-        )
-        already_on_checklist = (
-            bool(checklist_item_id)
-            and self._journey_checklist_contains_item(checklist_item_id)
-        )
-
-        action_controls: list[ft.Control] = [
-            ft.Button(
-                content="Add to Pokémon",
-                icon=ft.Icons.CATCHING_POKEMON_ROUNDED,
-                bgcolor=PRIMARY_BLUE,
-                color=TEXT_PRIMARY,
-                icon_color=TEXT_PRIMARY,
-                on_click=(
-                    lambda event, item_name=recommendation.item:
-                    self._request_add_recommended_item_to_pokemon(
-                        event,
-                        item_name,
-                    )
-                ),
-            ),
-            ft.Button(
-                content=(
-                    "Already in Journey Checklist"
-                    if already_on_checklist
-                    else "Add to Journey Checklist"
-                ),
-                icon=(
-                    ft.Icons.CHECK_CIRCLE_ROUNDED
-                    if already_on_checklist
-                    else ft.Icons.PLAYLIST_ADD_CHECK_ROUNDED
-                ),
-                disabled=(
-                    not checklist_available or already_on_checklist
-                ),
-                tooltip=(
-                    "This item is already in the Journey Checklist."
-                    if already_on_checklist
-                    else (
-                        None
-                        if checklist_available
-                        else (
-                            "This item is not yet available in the "
-                            "Journey item catalog."
-                        )
-                    )
-                ),
-                on_click=(
-                    (
-                        lambda event, item_name=recommendation.item:
-                        self._add_recommended_item_to_checklist(
-                            event,
-                            item_name,
-                        )
-                    )
-                    if checklist_available and not already_on_checklist
-                    else None
-                ),
-            ),
-        ]
-
-        return ft.Container(
-            content=ft.Column(
-                controls=cast(
-                    list[ft.Control],
-                    [
-                        MyTeamView._build_item_identity(
-                            recommendation.item,
-                            sprite_size=38,
-                            text_size=19,
-                        ),
-                        ft.Text(
-                            recommendation.description,
-                            size=TEXT_SIZE_BODY,
-                            color=TEXT_SECONDARY,
-                        ),
-                        ft.Text(
-                            "Why this item?",
-                            size=14,
-                            weight=ft.FontWeight.BOLD,
-                            color=TEXT_PRIMARY,
-                        ),
-                        *reason_controls,
-                        *(
-                            [comparison_control]
-                            if comparison_control is not None
-                            else []
-                        ),
-                        ft.Row(
-                            controls=action_controls,
-                            spacing=10,
-                            run_spacing=10,
-                            wrap=True,
-                        ),
-                        ft.Text(
-                            (
-                                "Adding an item to a Pokémon updates the Team Editor. "
-                                "Remember to click Save Team to keep the change."
-                            ),
-                            size=12,
-                            color=TEXT_MUTED,
-                            italic=True,
-                        ),
-                    ],
-                ),
-                spacing=9,
-            ),
-            padding=16,
-            bgcolor=PRIMARY_BLUE_SOFT,
-            border=ft.Border.all(
-                1,
-                BORDER_DEFAULT,
-            ),
-            border_radius=12,
-        )
 
     def _journey_checklist_contains_item(
         self,
@@ -7294,100 +4925,8 @@ class MyTeamView:
 
         return False
 
-    def _request_add_recommended_item_to_pokemon(
-        self,
-        event: ft.Event[ft.Button],
-        item_name: str,
-    ) -> None:
-        """Add a recommendation, confirming replacement when necessary."""
 
-        del event
-        target = self._recommendation_target_record()
-        if target is None:
-            return
 
-        current_item = str(target.get("Held Item") or "").strip()
-        normalized_current = self._normalize_item_name(current_item)
-        normalized_new = self._normalize_item_name(item_name)
-
-        if normalized_current == normalized_new:
-            return
-
-        self._pending_recommended_item = item_name
-        self.page.pop_dialog()
-
-        if normalized_current not in {"", "none", "—", "-"}:
-            pokemon_name = str(
-                target.get("Pokemon") or "this Pokémon"
-            )
-            dialog = ft.AlertDialog()
-            dialog.modal = True
-            dialog.title = ft.Text(
-                f"Replace {current_item}?",
-                weight=ft.FontWeight.BOLD,
-            )
-            dialog.content = ft.Column(
-                controls=[
-                    ft.Text(
-                        (
-                            f"{pokemon_name} is currently holding {current_item}. "
-                            f"Replace it with {item_name} in the Team Editor?"
-                        ),
-                        color=TEXT_SECONDARY,
-                    ),
-                    ft.Text(
-                        (
-                            "This updates the Team Editor only. "
-                            "Remember to click Save Team to keep the change."
-                        ),
-                        size=12,
-                        color=TEXT_MUTED,
-                        italic=True,
-                    ),
-                ],
-                spacing=10,
-                tight=True,
-            )
-                
-            dialog.actions = [
-                ft.Button(
-                    content="Cancel",
-                    on_click=self._cancel_recommended_item_change,
-                ),
-                ft.Button(
-                    content="Replace Item",
-                    icon=ft.Icons.SWAP_HORIZ_ROUNDED,
-                    bgcolor=PRIMARY_BLUE,
-                    color=TEXT_PRIMARY,
-                    icon_color=TEXT_PRIMARY,
-                    on_click=self._confirm_recommended_item_change,
-                ),
-            ]
-            dialog.actions_alignment = ft.MainAxisAlignment.END
-            self.page.show_dialog(dialog)
-            return
-
-        self._apply_recommended_item_to_working_record(item_name)
-
-    def _cancel_recommended_item_change(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        del event
-        self._pending_recommended_item = None
-        self.page.pop_dialog()
-        self.page.update()
-
-    def _confirm_recommended_item_change(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        del event
-        item_name = self._pending_recommended_item
-        self._pending_recommended_item = None
-        self.page.pop_dialog()
-        if item_name:
-            self._apply_recommended_item_to_working_record(item_name)
 
     def _apply_recommended_item_to_working_record(
         self,
@@ -7427,29 +4966,7 @@ class MyTeamView:
         self.save_status.color = "#FFE5A3"
         self.page.update()
 
-        dialog = ft.AlertDialog()
-        dialog.modal = True
-        dialog.title = ft.Text(
-            "Held Item Added",
-            weight=ft.FontWeight.BOLD,
-        )
-        dialog.content = ft.Text(
-            (
-                f"{item_name} has been given to {pokemon_name} to hold. "
-                'Please be sure to click "Save Team" to send the '
-                "updated information to the Battle Compass."
-            ),
-            color=TEXT_SECONDARY,
-        )
-        dialog.actions = [
-            ft.Button(
-            content="Got It",
-            on_click=self._dismiss_held_item_added_dialog,
-        )
-        ]
-        dialog.actions_alignment = ft.MainAxisAlignment.END
-
-        self.page.show_dialog(dialog)
+        self._show_held_item_added_dialog(item_name, pokemon_name)
 
         catalog_item = self.journey_item_by_name.get(
             self._normalize_item_name(item_name)
@@ -7499,21 +5016,6 @@ class MyTeamView:
         if succeeded and self.on_journey_updated is not None:
             self.on_journey_updated()
 
-    async def _dismiss_held_item_added_dialog(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Close the confirmation and return to the Team Editor to save."""
-
-        del event
-
-        self.page.pop_dialog()
-        self.page.update()
-
-        await self._scroll_to_team_editor(
-            offset=350,
-            delay=0.05,
-        )
 
     def _add_recommended_item_to_checklist(
         self,
@@ -7612,18 +5114,6 @@ class MyTeamView:
 
         self.page.update()
 
-    def _close_item_recommendations(
-        self,
-        event: ft.Event[ft.Button],
-    ) -> None:
-        """Close the held-item recommendation dialog."""
-
-        del event
-        self._recommendation_target_source = None
-        self._recommendation_target_index = None
-        self._pending_recommended_item = None
-        self.page.pop_dialog()
-        self.page.update()
 
     async def _export_journey(
         self,
@@ -8219,13 +5709,21 @@ class MyTeamView:
             self.page.update()
             return
 
+        self._confirmed_unverified_move_keys.clear()
         _debug_log("persistence succeeded; starting My Team UI refresh")
+        previous_details = self.saved_box_snapshot if self.selected_source == "box" else self.saved_team_snapshot
+        previous_member = previous_details[self.selected_index] if 0 <= self.selected_index < len(previous_details) else None
         self.team_data = self.app_state.team_data
         self.box_data = self.app_state.box_data
         self.working_team = deepcopy(self.app_state.team_data)
         self.saved_team_snapshot = deepcopy(self.app_state.team_data)
         self.working_box = deepcopy(self.app_state.box_data)
         self.saved_box_snapshot = deepcopy(self.app_state.box_data)
+        location = saved_member_location(previous_member, self.saved_team_snapshot, self.saved_box_snapshot) if previous_member else None
+        if location is not None:
+            self.selected_source, self.selected_index = location
+        else:
+            self.selected_source, self.selected_index = ("party" if self.saved_team_snapshot else "box"), 0
         self.box_table_host.content = self._build_box_table()
         self._refresh_current_team_coverage()
         self.save_button.disabled = True

@@ -1,0 +1,45 @@
+{
+  "audit_scope": "Import integrity and static base-game acquisition flags; NOT independent gameplay certification",
+  "population": 414,
+  "unique_move_names": 565,
+  "pokemon_move_pairs": 22079,
+  "methods": {
+    "egg": 953,
+    "form_change": 6,
+    "level": 6161,
+    "reminder": 41,
+    "tm": 17799
+  },
+  "availability": {
+    "base_game": 21462,
+    "dlc_indigo_disk": 1361,
+    "dlc_teal_mask": 1184,
+    "excluded_egg_move": 953
+  },
+  "tm_numbers_present": 229,
+  "level_zero_records": 115,
+  "reminder_records": 41,
+  "form_change_records": 6,
+  "egg_only_pairs": 702,
+  "dlc_only_pairs": 1948,
+  "pairs_with_at_least_one_eligible_method": 19296,
+  "verified_ready_forms": 414,
+  "csv_hash_validity": {
+    "pokemon.csv": true,
+    "moves.csv": true,
+    "move_names.csv": true,
+    "pokemon_moves.csv": true,
+    "machines.csv": true,
+    "pokemon_move_methods.csv": true,
+    "version_groups.csv": true
+  },
+  "issues": [],
+  "notes": [
+    "A level-0 source record is not a level requirement; check evolution mechanics for its species.",
+    "Reminder-only entries have no level value; they must not acquire an invented level.",
+    "TM eligibility means method is base-game-compatible, not that the player has acquired that TM.",
+    "Form-change eligibility depends on being in the corresponding form.",
+    "Prior-form-exclusive moves are not always available through Remember Moves after evolution.",
+    "Project owner accepts Pok\u00e9API base-game source; Battle Compass wiring and progression gating are not yet enabled."
+  ]
+}

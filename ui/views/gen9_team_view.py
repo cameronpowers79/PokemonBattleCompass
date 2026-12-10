@@ -6,6 +6,7 @@ isolated from the Sword/Shield battle, legality, strategy and journey engines.
 from __future__ import annotations
 
 import json
+import asyncio
 from copy import deepcopy
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -14,17 +15,30 @@ from uuid import uuid4
 import flet as ft
 import flet_datatable2 as fdt
 
-from ui.constants import POKEMON_TYPES, TYPE_COLORS
+from ui.constants import POKEMON_TYPES, TYPE_COLORS_GEN9 as TYPE_COLORS, SPRITE_DIR
 from ui.theme import (
     BORDER_DEFAULT, CARD_RADIUS, PRIMARY_BLUE, SURFACE, SURFACE_RAISED,
     TEXT_MUTED, TEXT_PRIMARY, TEXT_SECONDARY, PRIMARY_BLUE_SOFT,
-    FONT_FAMILY_DISPLAY,
+    FONT_FAMILY_DISPLAY, SUCCESS_SOFT,
 )
 from ui.viewmodels.app_state import AppState
 from ui.storage.journey_storage import (
     serialize_journey_export, parse_journey_export, journey_export_filename,
 )
-from ui.rendering import get_sprite_path, asset_exists
+from ui.rendering import get_sprite_path, asset_exists, get_item_sprite_src
+from ui.components.reference_dialogs import show_type_matchup_dialog, show_move_dialog, show_item_dialog, show_ability_dialog
+from ui.components.team_coverage_panel import team_coverage_panel
+from ui.components.party_box_actions import PartyBoxActions
+from ui.components.item_recommendation_dialogs import ItemRecommendationDialogs
+from ui.components.evolution_dialogs import EvolutionDialogs
+from ui.components.box_tiles import box_tiles, saved_member_location
+from engine.team_coverage import team_coverage
+from engine.gen9_evolution_info import (evolution_info, evolution_steps,
+                                        load_evolution_families, external_evolution_target)
+from ui.gen9_detail_style import gen9_move_card_color
+from engine.gen9_editor_validation import unverified_changes
+from ui.components.move_override_dialog import show_unverified_move_dialog
+from engine.gen9_team_fields import load_species_types, canonical_option, apply_species_types
 
 ASSETS = Path(__file__).resolve().parents[2] / 'assets'
 GEN9_ART = ASSETS / 'raw' / 'pokesprite' / 'pokemon-gen9'
@@ -33,7 +47,7 @@ STAT_KEYS = ('HP', 'ATK', 'DEF', 'SPA', 'SPD', 'SPE')
 STAT_NAMES = {'HP':'HP','ATK':'Attack','DEF':'Defense','SPA':'Sp. Atk','SPD':'Sp. Def','SPE':'Speed'}
 MOVE_KEYS = ('Move1', 'Move2', 'Move3', 'Move4')
 # Match Gen VIII My Team exactly, inserting editable Tera Type beside the
-# two natural types.  Auto-population will come with the Gen IX species data.
+# two natural types.
 FIELDS = ('Pokemon','Nickname','Gender','Nature','Type1','Type2','TeraType','Level',
           *STAT_KEYS,*MOVE_KEYS,'Ability','Held Item')
 LABELS = {'Pokemon':'Pokémon','Type1':'Primary Type','Type2':'Secondary Type',
@@ -59,49 +73,108 @@ def artwork_path(name: str, *, gender: str | None = None, nature: str | None = N
     if not name.strip():
         return None
     slug = slugify_pokemon_name(name.strip())
+    regional_prefixes = {'galarian': 'galar', 'alolan': 'alola', 'hisuian': 'hisui', 'paldean': 'paldea', 'kantonian': '', 'johtonian': '', 'hoennian': '', 'unovan': ''}
+    first, _, rest = name.strip().partition(' ')
+    if first.casefold() in regional_prefixes and rest:
+        suffix = regional_prefixes[first.casefold()]
+        slug = slugify_pokemon_name(rest) + (f'-{suffix}' if suffix else '')
+    if name.strip().casefold() == 'wooper':
+        slug = 'wooper-paldea'
     candidate = GEN9_ART / f'{slug}-texture.png'
     if asset_exists(candidate):
         return candidate
-    return get_sprite_path(name, gender=gender, nature=nature,
+    # Explicit regions must never fall back to a different regional form.
+    if first.casefold() in regional_prefixes or name.strip().casefold() == 'wooper':
+        for suffix in ('-texture', ''):
+            candidate = SPRITE_DIR / f'{slug}{suffix}.png'
+            if asset_exists(candidate):
+                return candidate
+        return None
+    # Bare SV Weezing and Meowth refer to their original forms, not Galar.
+    fallback_name = {'weezing': 'Kantonian Weezing', 'meowth': 'Kantonian Meowth',
+                     'slowpoke': 'Kantonian Slowpoke', 'slowbro': 'Kantonian Slowbro',
+                     'slowking': 'Johtonian Slowking'}.get(name.strip().casefold(), name)
+    if first.casefold() in {'hisuian', 'paldean'}:
+        return None  # never show an unrelated Gen VIII form
+    return get_sprite_path(fallback_name, gender=gender, nature=nature,
                            held_item=held_item, use_texture=True)
 
 
-class Gen9TeamView:
-    def __init__(self, page: ft.Page, *, app_state: AppState, on_start_new_journey=None, on_journey_loaded=None):
+class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs):
+    def __init__(self, page: ft.Page, *, app_state: AppState, on_start_new_journey=None, on_journey_loaded=None, on_scroll_to=None):
         self.page, self.app_state = page, app_state
         self.on_start_new_journey = on_start_new_journey
         self.on_journey_loaded = on_journey_loaded
+        self.on_scroll_to = on_scroll_to
         self.party = deepcopy(app_state.team_data)
         self.box = deepcopy(app_state.box_data)
         self.saved_party, self.saved_box = deepcopy(self.party), deepcopy(self.box)
         self.selected, self.show_box = 0, False
-        self.fields: dict[str, ft.Control] = {}
         # Controls stay mounted while the user edits; never rebuild on blur.
         self.editor_controls: dict[tuple[int, str], ft.Control] = {}
-        self.box_selected = 0
-        self.show_nicknames = True
+        self.party_management_host = ft.Container()
+        self.party_management_selected_index = None
+        self.pending_party_action = None
+        self.pending_box_index = None
+        self.pending_swap_party_index = None
+        self.journey_item_by_name = {}  # Paldea acquisition is intentionally deferred.
+        self._recommendation_target_source = None
+        self._recommendation_target_index = None
+        self._pending_recommended_item = None
+        self._pending_save_evolution_prompts = []
+        self._evolution_celebration_target = None
+        self._evolution_celebration_sparkles = []
+        self._evolution_celebration_row_index = None
+        self.show_nicknames = bool(app_state.my_journey_data.get("show_nicknames", False))
         self.status = ft.Text('', color=TEXT_SECONDARY, size=13)
         self.host = ft.Container()
-        # Existing move metadata is display-only in the Gen IX preview.
-        # Never invoke legality checks or damage/strategy evaluation.
+        self.journey_status = ft.Text('', color=TEXT_SECONDARY, size=13)
+        # Name and learnset validation are enabled; battle evaluation is still deferred.
         self.move_types = self._read_move_types()
+        self.moves_data = app_state.reference_data['moves_data']
+        self.move_lookup = {str(move['Move']).casefold(): move for move in self.moves_data if move.get('Move')}
+        self.type_chart = app_state.reference_data['type_chart']
+        self.items_data = app_state.reference_data['items']
+        data_dir = ASSETS.parent / 'data'
+        self.species_types = load_species_types(data_dir)
+        self.learnsets = json.loads((data_dir / 'learnsets_sv.json').read_text(encoding='utf-8'))['pokemon']
+        ability_catalog = json.loads((data_dir / 'abilities_registry_sv.json').read_text(encoding='utf-8'))['pokemon']
+        self.ability_options = sorted({a for entry in ability_catalog.values()
+            for a in [*entry.get('normal', []), entry.get('hidden')] if a}
+            | {a for a in app_state.reference_data.get('abilities', []) if isinstance(a, str) and a})
+        self.move_options = sorted({str(m['Move']) for m in self.moves_data if m.get('Move')})
+        self.ability_descriptions = {r['Ability']: r['Description'] for r in
+            app_state.reference_data.get('ability_descriptions', [])
+            if isinstance(r, dict) and isinstance(r.get('Ability'), str) and isinstance(r.get('Description'), str)}
+        # Do not present known Gen VIII-only descriptions as Gen IX facts.
+        for changed in ('Snow Warning', 'Slush Rush', 'Ice Body', 'Snow Cloak', 'Protean', 'Libero',
+                        'Intrepid Sword', 'Dauntless Shield', 'Transistor', 'Battle Bond', 'Disguise', 'Intimidate'):
+            self.ability_descriptions.pop(changed, None)
+        self.ability_rules = app_state.reference_data.get('ability_rules', [])
+        self.evolution_families = load_evolution_families(data_dir)
+        self.item_options = ['None', *json.loads((data_dir / 'item_validation_sv.json').read_text(encoding='utf-8'))]
+        self.item_options = list(dict.fromkeys(self.item_options))
+        for record in self.party + self.box:
+            apply_species_types(record, self.species_types)
+        self.saved_party, self.saved_box = deepcopy(self.party), deepcopy(self.box)
 
     @property
     def has_unsaved_changes(self) -> bool:
-        if self.party != self.saved_party or self.box != self.saved_box:
-            return True
-        rows = self._list()
-        if 0 <= self.selected < len(rows):
-            row = rows[self.selected]
-            for key, field in self.fields.items():
-                current = str(field.value or '').strip()
-                stored = row.get(key)
-                if current != ('' if stored is None else str(stored)):
-                    return True
-        return False
+        return self.party != self.saved_party or self.box != self.saved_box
+
+    @property
+    def working_team(self):
+        return self.party
+
+    @property
+    def working_box(self):
+        return self.box
 
     def discard_unsaved_changes(self) -> None:
         self.party, self.box = deepcopy(self.saved_party), deepcopy(self.saved_box)
+        self.pending_party_action = self.pending_box_index = self.pending_swap_party_index = self.party_management_selected_index = None
+        self.status.value = "Team is up to date."
+        self.status.color = "#4ADE80"
         self.selected, self.show_box = 0, False
         self._render()
         self.page.update()
@@ -111,103 +184,65 @@ class Gen9TeamView:
         return self.host
 
     def _list(self) -> list[dict]:
-        return self.box if self.show_box else self.party
-
-    def _commit(self) -> bool:
-        rows = self._list()
-        if not (0 <= self.selected < len(rows)):
-            return True
-        row = rows[self.selected]
-        for key, field in self.fields.items():
-            raw = str(field.value or '').strip()
-            if key in NUMERIC:
-                if raw and (not raw.isdecimal() or (key=='Level' and not 1 <= int(raw) <= 100)
-                            or (key!='Level' and not 0 <= int(raw) <= 999)):
-                    self.status.value = f'{LABELS.get(key,key)} must be a valid number.'
-                    self.status.color = '#F87171'
-                    self.page.update()
-                    return False
-                row[key] = int(raw) if raw else None
-            else:
-                row[key] = raw or None
-        if row.get('Pokemon') and not row.get('MemberID'):
-            row['MemberID'] = f'pkm_{uuid4().hex}'
-        self.status.value = 'Unsaved changes — select Save Team to keep these details.'
-        self.status.color = TEXT_SECONDARY
-        return True
+        return self.saved_box if self.show_box else self.saved_party
 
     def _select(self, index: int, boxed: bool) -> None:
-        if not self._commit(): return
         self.show_box, self.selected = boxed, index
         self._render()
         self.page.update()
 
     def _add(self, event=None) -> None:
-        if not self._commit(): return
-        if len(self.party) < 6:
-            self.show_box = False
-            self.party.append({'Pokemon':None, 'Level':None, 'MemberID':f'pkm_{uuid4().hex}'})
-        else:
-            self.show_box = True
-            self.box.append({'Pokemon':None, 'Level':None, 'MemberID':f'pkm_{uuid4().hex}'})
-        self.selected = len(self._list()) - 1
-        self._render(); self.page.update()
+        if len(self.party) >= 6:
+            return
+        self.party.append({'Pokemon': None, 'Level': None, 'MemberID': f'pkm_{uuid4().hex}'})
+        self._refresh_after_box_action()
 
-    def _transfer(self, event=None) -> None:
-        if not self._commit(): return
-        rows = self._list()
-        if not 0 <= self.selected < len(rows): return
-        if self.show_box and len(self.party) >= 6:
-            self.status.value = 'The active party already has six Pokémon.'
-            self.page.update(); return
-        pokemon = rows.pop(self.selected)
-        other = self.party if self.show_box else self.box
-        other.append(pokemon)
-        self.show_box = not self.show_box
-        self.selected = len(other)-1
-        self._render(); self.page.update()
+    def _party_management_artwork(self, pokemon):
+        return self._image(pokemon, 46)
 
-    def _swap(self, index: int) -> None:
-        if not self._commit(): return
-        if not (self.show_box and self.box and self.party and 0 <= index < len(self.party)): return
-        self.box[self.selected], self.party[index] = self.party[index], self.box[self.selected]
-        self._render(); self.page.update()
+    def _refresh_after_box_action(self):
+        self.status.value = 'Unsaved changes — select Save Team to keep these details.'
+        self.status.color = TEXT_SECONDARY
+        self._render()
+        self.page.update()
 
-    def _request_swap(self, event=None) -> None:
-        if not self._commit(): return
-        if not self.show_box or not self.box or not self.party: return
-        dialog = ft.AlertDialog(
-            modal=True,
-            title=ft.Text('Swap with party Pokémon'),
-            content=ft.Column([
-                ft.OutlinedButton(
-                    f'{index+1}. {row.get("Nickname") or row.get("Pokemon") or "Unknown"}',
-                    on_click=lambda e, idx=index: (self.page.pop_dialog(), self._swap(idx)))
-                for index,row in enumerate(self.party)
-            ], tight=True),
-            actions=[ft.TextButton('Cancel', on_click=lambda e:self.page.pop_dialog())],
-        )
-        self.page.show_dialog(dialog)
+    def _inspect_box_tile(self, pokemon):
+        location = saved_member_location(pokemon, self.saved_party, self.saved_box)
+        if location is not None:
+            source, index = location
+            self._select(index, source == 'box')
 
-    def _request_remove(self, event=None) -> None:
-        if not self._commit(): return
-        rows=self._list()
-        if not 0 <= self.selected < len(rows): return
-        name=rows[self.selected].get('Nickname') or rows[self.selected].get('Pokemon') or 'this Pokémon'
-        def confirm(event=None):
-            self.page.pop_dialog()
-            rows.pop(self.selected)
-            self.selected=max(0,min(self.selected,len(rows)-1))
-            self._render(); self.page.update()
-        self.page.show_dialog(ft.AlertDialog(modal=True,
-            title=ft.Text('Release Pokémon?'),
-            content=ft.Text(f'Remove {name} from this Journey?'),
-            actions=[ft.TextButton('Cancel',on_click=lambda e:self.page.pop_dialog()),
-                     ft.Button('Remove',on_click=confirm)]))
+    async def _scroll_to_team_editor(self, *, offset=0, delay=0.10):
+        if self.on_scroll_to is not None:
+            await asyncio.sleep(delay)
+            await self.on_scroll_to(offset=offset, duration=360, curve=ft.AnimationCurve.EASE_OUT_CUBIC)
 
-    async def _save(self, event=None) -> None:
-        if not self._commit(): return
+    def _after_box_retrieval(self):
+        self.page.run_task(self._scroll_to_team_editor)
+
+    def _toggle_nickname_column(self, event=None):
+        self.show_nicknames = not self.show_nicknames
+        self._render()
+        self.page.update()
+        self.page.run_task(self.app_state.save_nickname_column_preference, self.show_nicknames)
+
+    async def _save(self, event=None, *, confirmed=None) -> None:
         for record in self.party + self.box:
+            if not apply_species_types(record, self.species_types):
+                self.status.value = f"Choose a valid Scarlet/Violet Pokémon species or form: {record.get('Pokemon') or '(blank)'}"
+                self.status.color = '#F87171'; self.page.update(); return
+            for key in ('TeraType', 'Held Item', 'Ability', *MOVE_KEYS):
+                raw = record.get(key)
+                canonical = canonical_option(raw, self._options(key))
+                if raw and not canonical:
+                    if key in MOVE_KEYS:
+                        self.status.value = f'Invalid move selection: {raw}'
+                    elif key == 'Ability':
+                        self.status.value = f'Invalid Ability selection: {raw}'
+                    else:
+                        self.status.value = f'Choose a valid {LABELS.get(key,key)}.' 
+                    self.status.color = '#F87171'; self.page.update(); return
+                record[key] = canonical
             for key in NUMERIC:
                 value = record.get(key)
                 if value in (None, ''): continue
@@ -219,21 +254,43 @@ class Gen9TeamView:
         if any(not str(row.get('Pokemon') or '').strip() for row in self.party+self.box):
             self.status.value = 'Enter a species for each occupied slot before saving.'
             self.status.color = '#F87171'; self.page.update(); return
-        if await self.app_state.save_gen9_tracker(self.party,self.box):
+        draft = self.party + self.box
+        unverified = unverified_changes(draft, self.saved_party, self.saved_box, self.learnsets)
+        if unverified and confirmed != draft:
+            snapshot = deepcopy(draft)
+            async def keep(event=None):
+                self.page.pop_dialog()
+                await self._save(confirmed=snapshot)
+            show_unverified_move_dialog(self.page, unverified, keep)
+            return
+        selected_rows = self._list()
+        selected_member = selected_rows[self.selected] if 0 <= self.selected < len(selected_rows) else None
+        pending_evolution_prompts = self._collect_save_evolution_prompts()
+        saved = await self.app_state.save_gen9_tracker(self.party,self.box)
+        if saved:
             self.party=deepcopy(self.app_state.team_data)
             self.box=deepcopy(self.app_state.box_data)
             self.saved_party,self.saved_box=deepcopy(self.party),deepcopy(self.box)
+            location = saved_member_location(selected_member, self.saved_party, self.saved_box) if selected_member else None
+            if location is not None:
+                source, self.selected = location
+                self.show_box = source == 'box'
+            else:
+                self.show_box, self.selected = not bool(self.saved_party), 0
             self.status.value='Team saved.'
             self.status.color='#4ADE80'
         else:
             self.status.value='Save failed; previous Journey retained.'
             self.status.color='#F87171'
         self._render(); self.page.update()
+        if saved:
+            self._pending_save_evolution_prompts = pending_evolution_prompts
+            self._show_next_save_evolution_prompt()
 
     async def _export_journey(self, event=None) -> None:
         if self.has_unsaved_changes:
-            self.status.value = 'Save or discard changes before exporting.'
-            self.status.color = '#FFE5A3'; self.page.update(); return
+            self.journey_status.value = 'Save or discard changes before exporting.'
+            self.journey_status.color = '#FFE5A3'; self.page.update(); return
         try:
             try: app_version = version('pokemon-battle-compass')
             except PackageNotFoundError: app_version = '0.3.1'
@@ -243,19 +300,19 @@ class Gen9TeamView:
                 dialog_title='Export Journey', file_name=journey_export_filename(),
                 file_type=ft.FilePickerFileType.CUSTOM,allowed_extensions=['json'],
                 src_bytes=serialized.encode('utf-8'))
-            self.status.value = 'Journey export requested.'
-            self.status.color = TEXT_SECONDARY
+            self.journey_status.value = 'Journey export requested.'
+            self.journey_status.color = TEXT_SECONDARY
         except (OSError, RuntimeError, ValueError) as error:
-            self.status.value = f'Export failed: {error}'
-            self.status.color = '#F87171'
+            self.journey_status.value = f'Export failed: {error}'
+            self.journey_status.color = '#F87171'
         self.page.update()
 
     async def _load_journey(self, event=None) -> None:
         if self.has_unsaved_changes:
-            self.status.value = 'Save or discard changes before loading a Journey.'
-            self.status.color = '#FFE5A3'; self.page.update(); return
+            self.journey_status.value = 'Save or discard changes before loading a Journey.'
+            self.journey_status.color = '#FFE5A3'; self.page.update(); return
         if self.page.web:
-            self.status.value = 'In the web version, use the Journey import page.'
+            self.journey_status.value = 'In the web version, use the Journey import page.'
             self.page.update()
             return
         try:
@@ -277,19 +334,19 @@ class Gen9TeamView:
             incoming=parsed.journey
             incoming_game = incoming.get('game', 'Sword')
         except (OSError, UnicodeError, ValueError, RuntimeError) as error:
-            self.status.value = f'Load failed: {error}'
-            self.status.color = '#F87171'; self.page.update(); return
+            self.journey_status.value = f'Load failed: {error}'
+            self.journey_status.color = '#F87171'; self.page.update(); return
 
         async def confirm(event=None):
             self.page.pop_dialog()
             if await self.app_state.import_journey(incoming):
                 # The saved Journey, not the previous screen, determines the game.
                 if self.app_state.game != incoming_game:
-                    self.status.value = (
+                    self.journey_status.value = (
                         f'Journey saved, but expected {incoming_game} and found '
                         f'{self.app_state.game}. Restart the application to reload it.'
                     )
-                    self.status.color = '#F87171'
+                    self.journey_status.color = '#F87171'
                     self._render(); self.page.update()
                     return
                 # Switching Sword/Shield <-> Scarlet/Violet must reconstruct
@@ -301,11 +358,11 @@ class Gen9TeamView:
                 self.box=deepcopy(self.app_state.box_data)
                 self.saved_party,self.saved_box=deepcopy(self.party),deepcopy(self.box)
                 self.selected,self.show_box=0,False
-                self.status.value='Journey loaded.'
-                self.status.color='#4ADE80'
+                self.journey_status.value='Journey loaded.'
+                self.journey_status.color='#4ADE80'
             else:
-                self.status.value='Could not save imported Journey.'
-                self.status.color='#F87171'
+                self.journey_status.value='Could not save imported Journey.'
+                self.journey_status.color='#F87171'
             self._render(); self.page.update()
 
         self.page.show_dialog(ft.AlertDialog(modal=True,
@@ -316,35 +373,54 @@ class Gen9TeamView:
             actions=[ft.TextButton('Cancel',on_click=lambda e:self.page.pop_dialog()),
                      ft.Button('Load Journey',on_click=confirm)]))
 
-    def _field(self, key: str, row: dict) -> ft.Control:
-        """Box editing uses the same explicit controls as party editing."""
+    def _options(self, key):
+        if key in MOVE_KEYS:
+            return self.move_options
+        return {'Pokemon': list(self.species_types), 'TeraType': POKEMON_TYPES,
+                'Held Item': self.item_options, 'Ability': self.ability_options}.get(key, ())
+
+    def _suggestions(self, key, value):
+        query = str(value or '').strip().casefold()
+        options = self._options(key)
+        if not query:
+            return []
+        matches = sorted((x for x in options if query in x.casefold()),
+                         key=lambda x: (not x.casefold().startswith(query), x.casefold()))[:30]
+        return [ft.AutoCompleteSuggestion(key=x, value=x) for x in matches]
+
+    def _sync_editor_action_state(self):
+        """Refresh Save/Discard immediately without rebuilding or losing focus."""
+        dirty = self.has_unsaved_changes
+        for name in ('save_button', 'discard_button'):
+            button = getattr(self, name, None)
+            if button is not None and button.disabled != (not dirty):
+                button.disabled = not dirty
+                button.update()
+        self.status.value = 'Unsaved changes' if dirty else 'Team is up to date.'
+        self.status.color = '#FFE5A3' if dirty else '#4ADE80'
+        self.status.update()
+
+    def _reference_change(self, key, control, row, index=None):
+        value = str(control.value or '').strip()
+        row[key] = canonical_option(value, self._options(key)) or value or None
+        control.suggestions = self._suggestions(key, value)
+        if key == 'Pokemon':
+            apply_species_types(row, self.species_types)
+            for field in ('Type1', 'Type2'):
+                target = self.editor_controls.get((index, field))
+                if target is not None:
+                    target.value = row.get(field) or ''
+                    target.update()
+        self._sync_editor_action_state()
+        control.update()
+
+    def _reference_editor(self, key, row, width, index=None):
         value = str(row.get(key) or '')
-        if key == 'Gender':
-            options = GENDER_OPTIONS
-            control = ft.Dropdown(
-                label=LABELS.get(key, key),
-                value=value if value in options else None,
-                options=[ft.DropdownOption(key=option, text=option)
-                         for option in options],
-                width=138, dense=True, text_size=12,
-            )
-        elif key == 'Nature':
-            control = ft.AutoComplete(
-                value=value,
-                suggestions=self._nature_suggestions(value),
-                suggestions_max_height=240,
-                width=138,
-            )
-        else:
-            control = ft.TextField(
-                label=LABELS.get(key, key), value=value,
-                width=138 if key not in ('Pokemon','Nickname','Ability','Held Item') else 186,
-                dense=True,
-                keyboard_type=(ft.KeyboardType.NUMBER if key in NUMERIC
-                               else ft.KeyboardType.TEXT),
-            )
-        self.fields[key] = control
-        return control
+        def change(event):
+            self._reference_change(key, event.control, row, index)
+        return ft.AutoComplete(value=value, width=width,
+            suggestions=self._suggestions(key, value), suggestions_max_height=240,
+            on_change=change, on_select=change)
 
     def _image(self,row:dict,size:int=128) -> ft.Control:
         name=str(row.get('Pokemon') or '')
@@ -355,14 +431,14 @@ class Gen9TeamView:
         return ft.Image(src=path.relative_to(ASSETS).as_posix(),width=size,height=size,
                         fit=ft.BoxFit.CONTAIN,semantics_label=name)
 
-    def _type_badge(self, value: str | None, label: str = '') -> ft.Control:
+    def _type_badge(self, value: str | None, label: str = '', height: int = 24) -> ft.Control:
         name = str(value or '').strip().title()
         if name not in POKEMON_TYPES:
             return ft.Text(f'{label}: —' if label else '—', color=TEXT_MUTED, size=13)
         filename = f'{name.lower()}{"-tera" if label == "TERA" else ""}.png'
         path = GEN9_BADGES / filename
         if asset_exists(path):
-            badge = ft.Image(src=f'gen9_type_badges/{filename}', height=27,
+            badge = ft.Image(src=f'gen9_type_badges/{filename}', height=height,
                              fit=ft.BoxFit.CONTAIN,
                              semantics_label=f'{name} {"Tera " if label == "TERA" else ""}type')
             return badge
@@ -372,7 +448,7 @@ class Gen9TeamView:
                 padding=ft.Padding.symmetric(horizontal=10,vertical=5))
 
     def _record_name(self,row:dict) -> str:
-        return str((row.get('Nickname') if self.show_nicknames else None) or row.get('Pokemon') or 'New Pokémon')
+        return str(row.get('Nickname') or row.get('Pokemon') or 'New Pokémon')
 
     def _table_change(self, index: int, key: str, value: str | None) -> None:
         """Change only the in-memory draft; storage changes at Save Team."""
@@ -384,8 +460,7 @@ class Gen9TeamView:
             self.party[index][key] = int(value) if value.isdecimal() else (value or None)
         else:
             self.party[index][key] = value or None
-        self.status.value = 'Unsaved changes — select Save Team to keep these details.'
-        self.status.color = TEXT_SECONDARY
+        self._sync_editor_action_state()
 
     async def _focus_next_numeric_field(self, row_index: int, key: str) -> None:
         """Enter advances Level -> HP -> ... -> Speed -> next Level."""
@@ -430,6 +505,8 @@ class Gen9TeamView:
     def _build_editor_control(self, index: int, key: str, value: object) -> ft.Control:
         """Use Gen VIII's visible edit controls, not borderless display text."""
         current = '' if value is None else str(value)
+        if key in ('Pokemon', 'TeraType', 'Held Item', 'Ability', *MOVE_KEYS):
+            return self._reference_editor(key, self.party[index], 150 if key in MOVE_KEYS else 145 if key in ('Held Item', 'Ability') else 125, index)
         if key == 'Gender':
             return ft.Dropdown(
                 value=current if current in GENDER_OPTIONS else None,
@@ -455,7 +532,7 @@ class Gen9TeamView:
                   **{move:150 for move in MOVE_KEYS}}
         width = widths.get(key, 64 if key in NUMERIC else 125)
         return ft.TextField(
-            value=current, width=width, dense=True, text_size=12,
+            value=current, width=width, dense=True, text_size=12, read_only=key in ('Type1', 'Type2'),
             hint_text='Optional nickname' if key == 'Nickname' else None,
             text_align=ft.TextAlign.RIGHT if key in NUMERIC else ft.TextAlign.LEFT,
             keyboard_type=(ft.KeyboardType.NUMBER if key in NUMERIC
@@ -514,22 +591,6 @@ class Gen9TeamView:
         # Never update the page on blur: it can consume the next Tab key.
         # The details refresh when selection changes or Save Team is pressed.
 
-    def _selector_buttons(self,records:list[dict],boxed:bool) -> list[ft.Control]:
-        result=[]
-        for index,row in enumerate(records):
-            active=self.show_box==boxed and self.selected==index
-            result.append(ft.Container(
-                content=ft.Column([
-                    self._image(row,75),
-                    ft.Text(self._record_name(row),weight=ft.FontWeight.BOLD,
-                            color=TEXT_PRIMARY,text_align=ft.TextAlign.CENTER,size=13),
-                    ft.Text(f'Lv. {row.get("Level") or "—"}',color=TEXT_SECONDARY,size=12),
-                ],horizontal_alignment=ft.CrossAxisAlignment.CENTER,spacing=3),
-                padding=9,width=146,bgcolor=SURFACE_RAISED,border_radius=10,
-                border=ft.Border.all(2 if active else 1,PRIMARY_BLUE if active else BORDER_DEFAULT),
-                on_click=lambda e,i=index,b=boxed:self._select(i,b)))
-        return result
-
     @staticmethod
     def _read_move_types() -> dict[str, str]:
         path = Path(__file__).resolve().parents[2] / 'data' / 'moves.json'
@@ -570,12 +631,14 @@ class Gen9TeamView:
 
     def _detail_selector(self) -> ft.Control:
         options = []
-        for source, records in (('party', self.party), ('box', self.box)):
+        for source, records in (('party', self.saved_party), ('box', self.saved_box)):
+            if records:
+                options.append(ft.DropdownOption(key=f"heading:{source}", content=ft.Text(f"{source.upper()} · {len(records)}", weight=ft.FontWeight.BOLD, color=TEXT_MUTED)))
             for index, row in enumerate(records):
                 name = self._record_name(row)
                 options.append(ft.DropdownOption(
                     key=f'{source}:{index}',
-                    text=f'{"Party" if source == "party" else "Box"} · {name}',
+                    text=name,
                 ))
         value = f'{"box" if self.show_box else "party"}:{self.selected}'
         if not options:
@@ -584,20 +647,24 @@ class Gen9TeamView:
             label='Select Pokémon',
             value=value,
             options=options,
-            width=360,
+            width=320,
             on_select=self._detail_selected,
         )
 
     def _detail_selected(self, event) -> None:
         value = str(event.control.value or '')
+        if value.startswith('heading:'):
+            event.control.value = f'{"box" if self.show_box else "party"}:{self.selected}'
+            self.page.update()
+            return
         try:
             source, index = value.split(':', 1)
             index = int(index)
         except (ValueError, TypeError):
             return
-        if source == 'party' and 0 <= index < len(self.party):
+        if source == 'party' and 0 <= index < len(self.saved_party):
             self._select(index, False)
-        elif source == 'box' and 0 <= index < len(self.box):
+        elif source == 'box' and 0 <= index < len(self.saved_box):
             self._select(index, True)
 
     def _nature_summary(self, row: dict) -> ft.Control:
@@ -641,47 +708,241 @@ class Gen9TeamView:
                     weight=ft.FontWeight.BOLD, color=value_color),
         ], spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER)
 
+    def _show_type_matchups(self, types):
+        show_type_matchup_dialog(page=self.page, type_chart=self.type_chart,
+                                  pokemon_types=list(types), gen9=True)
+
+    def _header_badges(self, row):
+        types = tuple(dict.fromkeys(row[k] for k in ('Type1', 'Type2') if row.get(k) in POKEMON_TYPES))
+        badges = []
+        if types:
+            badges.append(ft.GestureDetector(content=ft.Row(
+                [self._type_badge(t, height=20) for t in types], spacing=8, tight=True),
+                mouse_cursor=ft.MouseCursor.CLICK,
+                on_tap=lambda e: self._show_type_matchups(types)))
+        tera = row.get('TeraType')
+        if tera in POKEMON_TYPES:
+            if badges:
+                badges.append(ft.Container(width=1, height=23, bgcolor=TEXT_MUTED))
+            badges.append(ft.GestureDetector(content=self._type_badge(tera, 'TERA', height=20),
+                tooltip=f'{tera} defensive matchups when Terastallized', mouse_cursor=ft.MouseCursor.CLICK,
+                on_tap=lambda e: self._show_type_matchups((tera,))))
+        return ft.Row(badges, spacing=8, tight=True, wrap=True,
+                      alignment=ft.MainAxisAlignment.CENTER,
+                      vertical_alignment=ft.CrossAxisAlignment.CENTER)
+
     def _move_cards(self, row: dict) -> ft.Control:
-        # Only known move types get Gen VIII-style coloring; no legality or
-        # damage evaluation, and unfamiliar Gen IX moves remain neutral.
         cards = []
         for key in MOVE_KEYS:
             name = str(row.get(key) or '').strip()
-            move_type = self.move_types.get(name.casefold())
+            move = self.move_lookup.get(name.casefold())
+            move_type = move.get('Type') if move else None
             elements = [ft.Text(name or 'Empty move slot', size=16,
                                 weight=ft.FontWeight.BOLD,
-                                color=TEXT_PRIMARY if name else TEXT_SECONDARY,
-                                expand=True)]
-            if move_type:
-                elements.append(self._type_badge(move_type))
-            card = ft.Container(
-                content=ft.Row(elements, spacing=8,
-                               vertical_alignment=ft.CrossAxisAlignment.CENTER),
-                padding=14, bgcolor=TYPE_COLORS.get(move_type, '#4B5563'),
-                opacity=1.0 if name else 0.55, border_radius=10,
-            )
+                                color='#FFFFFFFF' if move else TEXT_SECONDARY, expand=True)]
+            if move_type in POKEMON_TYPES:
+                elements.append(ft.GestureDetector(content=self._type_badge(move_type, height=18),
+                    mouse_cursor=ft.MouseCursor.CLICK, tooltip=f'View {move_type} offensive matchups',
+                    on_tap=lambda e,t=move_type: show_type_matchup_dialog(page=self.page,
+                        type_chart=self.type_chart, pokemon_type=t, mode='offensive', gen9=True)))
+            card = ft.Container(content=ft.Row(elements, spacing=8,
+                    vertical_alignment=ft.CrossAxisAlignment.CENTER), padding=14,
+                    bgcolor=gen9_move_card_color(move_type),
+                    opacity=1.0 if move else 0.55, border_radius=10,
+                    tooltip=f'View details for {name}' if move else None)
+            if move:
+                card = ft.GestureDetector(content=card, mouse_cursor=ft.MouseCursor.CLICK,
+                    on_tap=lambda e,m=move: show_move_dialog(page=self.page, move=m, gen9=True, my_team=True))
             cards.append(ft.Container(content=card, col={'xs': 12, 'sm': 6}))
         return ft.ResponsiveRow(cards, columns=12, spacing=12, run_spacing=12)
+
+    def _item_identity(self, name):
+        sprite = get_item_sprite_src(name)
+        controls = [ft.Image(src=sprite, width=32, height=32, fit=ft.BoxFit.CONTAIN,
+                             semantics_label=name)] if sprite else []
+        controls.append(ft.Text(name, size=18, weight=ft.FontWeight.BOLD, color=TEXT_PRIMARY, expand=True))
+        return ft.Row(controls, spacing=9, vertical_alignment=ft.CrossAxisAlignment.CENTER)
+
+    def _recommendation_target_record(self):
+        source, index = self._recommendation_target_source, self._recommendation_target_index
+        if source is None or index is None:
+            return None
+        records = self.saved_box if source == 'box' else self.saved_party
+        if not 0 <= index < len(records):
+            return None
+        location = saved_member_location(records[index], self.party, self.box)
+        return self.party[location[1]] if location is not None and location[0] == 'party' else None
+
+    def _show_item_recommendations(self, row):
+        self._recommendation_target_source = 'box' if self.show_box else 'party'
+        self._recommendation_target_index = self.selected
+        allowed = {name.casefold() for name in self.item_options}
+        items = [item for item in self.items_data if str(item.get('Item', '')).casefold() in allowed]
+        target = self._recommendation_target_record()
+        record = deepcopy(target if target is not None else row)
+        known, options = evolution_info(self.evolution_families, record.get('Pokemon'), record.get('Gender'))
+        if known:
+            record['CanEvolve'] = bool(options) or bool(external_evolution_target(record.get('Pokemon')))
+        self._open_item_recommendations(record, items)
+
+    def _apply_recommended_item_to_working_record(self, item_name):
+        target = self._recommendation_target_record()
+        if target is None or not canonical_option(item_name, self.item_options):
+            return
+        target['Held Item'] = item_name
+        self._refresh_after_box_action()
+        self.status.value = f"{item_name} added to {target.get('Pokemon')}. Save Team to keep it."
+        self.status.color = '#FFE5A3'
+        self.page.update()
+        self._show_held_item_added_dialog(item_name, str(target.get('Pokemon') or 'this Pokémon'))
 
     def _detail_footer(self, row: dict) -> ft.Control:
         ability = str(row.get('Ability') or '—')
         item = str(row.get('Held Item') or '—')
         ability_card = ft.Container(content=ft.Column([
             ft.Text('Ability', size=13, color=TEXT_MUTED),
-            ft.Text(ability, size=18, weight=ft.FontWeight.BOLD,
-                    color=TEXT_PRIMARY),
-        ], spacing=4), height=80, padding=14,
-            bgcolor=PRIMARY_BLUE_SOFT, border_radius=10)
+            ft.Text(ability, size=18, weight=ft.FontWeight.BOLD, color=TEXT_PRIMARY),
+        ], spacing=4), height=80, padding=14, bgcolor=PRIMARY_BLUE_SOFT, border_radius=10)
+        if ability != '—':
+            ability_card = ft.GestureDetector(content=ability_card, mouse_cursor=ft.MouseCursor.CLICK,
+                on_tap=lambda e: show_ability_dialog(page=self.page, ability_name=ability,
+                    ability_descriptions=self.ability_descriptions, ability_rules=self.ability_rules, modeling_pending=True))
+        identity = self._item_identity(item)
+        if item not in ('—', 'None'):
+            identity = ft.GestureDetector(content=identity, mouse_cursor=ft.MouseCursor.CLICK,
+                on_tap=lambda e: show_item_dialog(page=self.page, item_name=item,
+                    items=self.items_data, item_sprite_src=get_item_sprite_src(item)))
         item_card = ft.Container(content=ft.Column([
-            ft.Text('Held Item', size=13, color=TEXT_MUTED),
-            ft.Text(item, size=18, weight=ft.FontWeight.BOLD,
-                    color=TEXT_PRIMARY),
-        ], spacing=4), height=80, padding=14,
-            bgcolor=SURFACE, border_radius=10)
+            ft.Row([ft.Text('Held Item', size=13, color=TEXT_MUTED, expand=True),
+                ft.IconButton(icon=ft.Icons.HELP_OUTLINE_ROUNDED, icon_size=22,
+                    icon_color=SUCCESS_SOFT, width=20, height=20,
+                    tooltip='View held item recommendations',
+                    style=ft.ButtonStyle(padding=0), on_click=lambda e: self._show_item_recommendations(row))], spacing=6),
+            identity], spacing=4), height=80, padding=14,
+            bgcolor=PRIMARY_BLUE_SOFT, border_radius=10)
         return ft.ResponsiveRow([
             ft.Container(content=ability_card, col={'xs': 12, 'sm': 6}),
             ft.Container(content=item_card, col={'xs': 12, 'sm': 6}),
         ], columns=12, spacing=12, run_spacing=12)
+
+    def _coverage(self):
+        coverage = team_coverage([r for r in self.saved_party if r.get('Pokemon')], self.type_chart, self.moves_data, gen9=True)
+        return ft.Container(width=1280, content=ft.Column([
+            ft.Text('Based on the saved party’s natural types, equipped moves, and recorded Abilities. Boxed Pokémon, unsaved edits and Terastallization are excluded. Type coverage is not a damage or survival prediction.', size=13, color=TEXT_SECONDARY),
+            team_coverage_panel(self.page, coverage, heading='Current Team Coverage', gen9=True,
+                offensive_description='Best effectiveness from your team’s currently learned attacking moves against each single defending type; higher is better. No usable move means no coverage credit.')], spacing=12))
+
+    @staticmethod
+    def _normalize_pokemon_name(name):
+        return str(name or '').strip().casefold()
+
+    def _evolution_options_for_record(self, pokemon):
+        _, options = evolution_info(self.evolution_families, pokemon.get('Pokemon'), pokemon.get('Gender'))
+        return [{'into': name, 'display_text': requirement} for name, requirement in options]
+
+    def _evolution_step_for(self, from_name, into_name):
+        _, steps = evolution_steps(self.evolution_families, from_name)
+        # Manual warning thresholds also apply to gender-qualified steps once
+        # the selected branch has been filtered for the working record.
+        for step in steps:
+            if step['to'] == into_name:
+                if step['method'] != 'level':
+                    _, eligible_steps = evolution_steps(self.evolution_families, from_name, 'Female')
+                    step = next((x for x in eligible_steps if x['to'] == into_name), step)
+                return step
+        return None
+
+    def _is_final_evolution_stage(self, name):
+        known, options = evolution_info(self.evolution_families, name)
+        return known and not options and not external_evolution_target(name)
+
+    def _request_detail_evolution(self, event=None):
+        if self.show_box or not 0 <= self.selected < len(self.saved_party):
+            return
+        location = saved_member_location(self.saved_party[self.selected], self.party, self.box)
+        if location is None or location[0] != 'party':
+            return
+        index = location[1]
+        pokemon = self.party[index]
+        options = self._evolution_options_for_record(pokemon)
+        if len(options) == 1:
+            self._request_evolution_option(index, pokemon, options[0])
+        elif options:
+            self._show_evolution_choice_dialog(index, pokemon, options, skip_standard_confirmation=False)
+
+    def _apply_evolution_to_editor(self, row_index, old_name, evolved_name, pokemon):
+        if not 0 <= row_index < len(self.party):
+            return
+        record = self.party[row_index]
+        if record.get('MemberID') != pokemon.get('MemberID') or record.get('Pokemon') != old_name:
+            return
+        name = canonical_option(evolved_name, self.species_types)
+        if not name:
+            return
+        old = deepcopy(record)
+        record['Pokemon'] = name
+        apply_species_types(record, self.species_types)
+        self._refresh_after_box_action()
+        self._show_evolution_celebration(row_index, old_name, name, old)
+
+    def _evolution_artwork(self, pokemon_name, gender, *, held_item=None, nature=None, size=112):
+        return self._image({'Pokemon': pokemon_name, 'Gender': gender,
+                            'Held Item': held_item, 'Nature': nature}, size)
+
+    def _collect_save_evolution_prompts(self):
+        prompts = []
+        for i, current in enumerate(self.party):
+            location = saved_member_location(current, self.saved_party, self.saved_box)
+            if location is None:
+                continue
+            previous = (self.saved_party if location[0] == 'party' else self.saved_box)[location[1]]
+            if previous.get('Pokemon') != current.get('Pokemon'):
+                continue
+            old_level, level = self._safe_level(previous.get('Level')), self._safe_level(current.get('Level'))
+            old_item = self._normalize_item_name(str(previous.get('Held Item') or ''))
+            item = self._normalize_item_name(str(current.get('Held Item') or ''))
+            _, steps = evolution_steps(self.evolution_families, current.get('Pokemon'), current.get('Gender'))
+            triggered = []
+            reason = ''
+            for step in steps:
+                if step['method'] != 'level':
+                    continue
+                threshold = self._safe_level(step.get('level'))
+                if not threshold or level < threshold:
+                    continue
+                if old_level < threshold:
+                    reason = 'level'
+                    triggered.append(step)
+                elif old_item == 'everstone' and item != 'everstone':
+                    reason = 'everstone_removed'
+                    triggered.append(step)
+            if triggered:
+                prompts.append({'row_index': i, 'pokemon': deepcopy(current), 'steps': triggered, 'reason': reason})
+        return prompts
+
+    def _evolution_summary(self, row: dict) -> ft.Control:
+        known, options = evolution_info(self.evolution_families, row.get('Pokemon'), row.get('Gender'))
+        if not options:
+            return ft.Container(content=ft.Text(
+                (f'Can evolve into {external_evolution_target(row.get("Pokemon"))} in another game'
+                 if external_evolution_target(row.get('Pokemon')) else
+                 'Final evolutionary stage' if known else 'Evolution information unavailable'),
+                size=14, weight=ft.FontWeight.BOLD, color=TEXT_MUTED,
+                text_align=ft.TextAlign.CENTER), margin=ft.Margin.only(top=4))
+        controls = [ft.Text('Evolution Options' if len(options) > 1 else 'Next Evolution',
+                size=13, weight=ft.FontWeight.BOLD, color=PRIMARY_BLUE,
+                text_align=ft.TextAlign.CENTER),
+            *[ft.Text(f'{name} — {requirement}', size=14, color=TEXT_SECONDARY,
+                      text_align=ft.TextAlign.CENTER) for name, requirement in options]]
+        location = saved_member_location(row, self.party, self.box)
+        if not self.show_box and location is not None and location[0] == 'party':
+            controls.append(ft.Button(content="Evolve!", icon=ft.Icons.AUTO_AWESOME_ROUNDED,
+                bgcolor=PRIMARY_BLUE, color=TEXT_PRIMARY, icon_color=TEXT_PRIMARY,
+                on_click=self._request_detail_evolution))
+        return ft.Container(content=ft.Column(controls, spacing=6,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER, tight=True),
+            margin=ft.Margin.only(top=4), padding=ft.Padding.symmetric(horizontal=12, vertical=8),
+            bgcolor=PRIMARY_BLUE_SOFT, border_radius=10)
 
     def _detail(self, row: dict) -> ft.Control:
         name = str(row.get('Pokemon') or 'Unknown')
@@ -694,8 +955,6 @@ class Gen9TeamView:
                 ft.Icons.FEMALE if gender == 'female' else ft.Icons.MALE,
                 size=22, color='#FF5BA7' if gender == 'female' else PRIMARY_BLUE))
 
-        types = [self._type_badge(row.get('Type1')),
-                 self._type_badge(row.get('Type2'))]
         header = ft.ResponsiveRow([
             ft.Container(content=self._image(row, 170),
                          col={'xs': 12, 'sm': 4},
@@ -704,14 +963,10 @@ class Gen9TeamView:
                 ft.Row(name_controls, spacing=6,
                        alignment=ft.MainAxisAlignment.CENTER,
                        vertical_alignment=ft.CrossAxisAlignment.CENTER),
-                ft.Row(types, spacing=8, tight=True,
-                       alignment=ft.MainAxisAlignment.CENTER),
+                self._header_badges(row),
                 ft.Text(f'Lv. {row.get("Level") or "—"}', size=18,
                         color=TEXT_SECONDARY),
-                ft.Row([ft.Text('Tera Type', size=13, color=TEXT_SECONDARY),
-                        self._type_badge(row.get('TeraType'), 'TERA')],
-                       spacing=8, tight=True,
-                       alignment=ft.MainAxisAlignment.CENTER),
+                self._evolution_summary(row),
             ], spacing=10, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
                 col={'xs': 12, 'sm': 8}, alignment=ft.Alignment.CENTER),
         ], columns=12, spacing=16, run_spacing=12,
@@ -736,8 +991,6 @@ class Gen9TeamView:
                 ft.Column([
                     ft.Text('Moves', size=19, weight=ft.FontWeight.BOLD,
                             color=TEXT_PRIMARY),
-                    ft.Text('Move details are coming with Gen IX support.',
-                            size=13, color=TEXT_MUTED, expand=True),
                 ], spacing=3),
                 self._move_cards(row),
                 self._detail_footer(row),
@@ -752,43 +1005,45 @@ class Gen9TeamView:
             border=ft.Border.all(1,BORDER_DEFAULT),border_radius=CARD_RADIUS)
 
     def _render(self) -> None:
-        self.fields={}
         rows=self._list()
+        if not rows and (self.saved_party or self.saved_box):
+            self.show_box, self.selected = not bool(self.saved_party), 0
+            rows = self._list()
         if self.selected>=len(rows): self.selected=max(0,len(rows)-1)
         selected=rows[self.selected] if rows and self.selected>=0 else None
         editor=[]
         editor.append(ft.Text('Update a level, stat, move, or item below, then save. Gen IX battle features are coming soon.',color=TEXT_SECONDARY))
         editor.append(ft.Text('Swipe horizontally to view additional fields.',size=12,color=TEXT_MUTED,italic=True))
+        editor.append(ft.TextButton(content="Hide Nicknames" if self.show_nicknames else "Want to give your Pokémon nicknames? Click here",
+            icon=ft.Icons.EDIT_OUTLINED, on_click=self._toggle_nickname_column))
         editor.append(self._build_team_table())
-        if selected is not None and self.show_box:
-            editor.append(ft.Text('Editing boxed Pokémon',size=17,weight=ft.FontWeight.BOLD))
-            editor.append(ft.Row([self._field(key,selected) for key in ('Pokemon','Nickname','Gender','Nature','Type1','Type2','TeraType','Level')],
-                                 spacing=10,scroll=ft.ScrollMode.AUTO))
-            editor.append(ft.Row([self._field(key,selected) for key in STAT_KEYS],
-                                 spacing=10,scroll=ft.ScrollMode.AUTO))
-            editor.append(ft.Row([self._field(key,selected) for key in MOVE_KEYS],
-                                 spacing=10,scroll=ft.ScrollMode.AUTO))
+        self.add_pokemon_button = self._team_action_button('add', self._add, disabled=len(self.party) >= 6)
+        self.manage_party_button = self._team_action_button('manage', self._show_party_management_dialog, disabled=not self.party)
+        self.reorder_party_button = self._reorder_party_button()
+        self.save_button = self._team_action_button('save', self._save, disabled=not self.has_unsaved_changes)
+        self.discard_button = self._team_action_button('discard', lambda e: self.discard_unsaved_changes(), disabled=not self.has_unsaved_changes)
         editor.append(ft.Row([
-            ft.Button('Add Pokémon',icon=ft.Icons.ADD,on_click=self._add),
-            ft.Button('Save Team',icon=ft.Icons.SAVE,on_click=self._save,bgcolor=PRIMARY_BLUE,color='#FFFFFF'),
-            ft.OutlinedButton('Discard Changes',on_click=lambda e:self.discard_unsaved_changes()),
-            ft.OutlinedButton('Export Journey',on_click=self._export_journey),
-            ft.OutlinedButton('Load Journey',on_click=self._load_journey),
-            *([ft.OutlinedButton('Start New Journey', on_click=lambda e: self.on_start_new_journey())]
-              if self.on_start_new_journey is not None else []),
-        ],spacing=12,wrap=True))
-        editor.append(self.status)
+            self.add_pokemon_button, self.manage_party_button, self.reorder_party_button,
+            self.save_button, self.discard_button, self.status,
+        ], spacing=14, wrap=True, vertical_alignment=ft.CrossAxisAlignment.CENTER))
         details=([self._detail_selector(), self._detail(selected)]
                  if selected is not None else
                  [ft.Text('Select or add a Pokémon to see its details.', color=TEXT_SECONDARY)])
-        box=[ft.Text('Select a Pokémon to view its details or move it to the party.',color=TEXT_SECONDARY)]
-        box.append(ft.Row(self._selector_buttons(self.box,True) or [ft.Text('Your Box is empty.',color=TEXT_MUTED)],wrap=True,spacing=8))
-        if selected is not None:
-            box.append(ft.Row([
-                ft.OutlinedButton('Move to Party' if self.show_box else 'Move to Box',on_click=self._transfer),
-                *([ft.OutlinedButton('Swap with Party',on_click=self._request_swap)] if self.show_box and len(self.party)>=6 else []),
-                ft.OutlinedButton('Release Pokémon',on_click=self._request_remove),
-            ],wrap=True,spacing=12))
-        content=[self._panel('Manage My Team',editor),self._panel('Pokémon Details',details,940),
-                 self._panel('Box',box,1280)]
+        box = [ft.Text('Boxed Pokémon remain part of your Journey. Use the controls below to move or release one; use Pokémon Details only when you want to inspect it.', color=TEXT_SECONDARY)]
+        def tile_selected(pokemon):
+            location = saved_member_location(pokemon, self.saved_party, self.saved_box)
+            return location is not None and location == ('box' if self.show_box else 'party', self.selected)
+        box.append(box_tiles(self.box, image=self._image, label=self._record_name,
+            selected=tile_selected, inspect=self._inspect_box_tile))
+        box.append(ft.Row([
+            ft.Button('Move to Party', icon=ft.Icons.SWAP_HORIZ_ROUNDED,
+                on_click=self._request_move_boxed_to_party, disabled=not self.box),
+            ft.Button('Release', icon=ft.Icons.DELETE_OUTLINE_ROUNDED,
+                color='#FCA5A5', icon_color='#FCA5A5', on_click=self._request_release_boxed,
+                disabled=not self.box),
+        ], wrap=True, spacing=14))
+        notice = ft.Text('Pokémon Details reflect the saved team and Box. Save Team to see your changes.',
+            color=TEXT_MUTED, size=13)
+        content=[self._panel('Manage My Team',editor),self._panel('Pokémon Details',[notice,*details],940),
+                 self._panel('My Box',box,940), self._coverage()]
         self.host.content=ft.Column(content,spacing=24,horizontal_alignment=ft.CrossAxisAlignment.CENTER)

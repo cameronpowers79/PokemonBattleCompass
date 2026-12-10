@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 """Gen IX incremental species/catalog verification. No UI wiring assumed."""
 import unittest
 from pathlib import Path
@@ -35,10 +36,12 @@ class TestGen9FirstCatalogBatch(unittest.TestCase):
             for methods in row['moves'].values():
                 for method in methods:
                     if method['method']=='tm':
-                        self.assertLessEqual(int(method['item'][2:]),171,key)
+                        assert_acquisition_policy(self, {key: [method]})
 
     def test_incomplete_learnsets_are_not_disguised_as_complete(self):
         completed={k for k,v in self.catalogs['learnsets']['pokemon'].items() if k in EXPECTED and v['moves']}
-        self.assertEqual(completed,{'sprigatito','fuecoco','quaxly'})
+        self.assertEqual(completed, EXPECTED)
+        tracker=json.loads((ROOT/'gen9_learnset_verification.json').read_text())['pokemon']
+        for key in EXPECTED: assert_verification_accepted(self, tracker, key)
 
 if __name__=='__main__': unittest.main()

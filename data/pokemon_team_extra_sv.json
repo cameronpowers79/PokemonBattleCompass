@@ -1,0 +1,2532 @@
+{
+  "scope": "My Team identity and natural types only; not Journey acquisition or certified learnsets",
+  "source": "PokéAPI SV version group 25 compatibility; existing Galar type data and explicit regional type references; expanded from PokéAPI pokemon_types.csv and pokemon_species_names.csv",
+  "pokemon": {
+    "Aipom": {
+      "source_id": "aipom",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Alcremie": {
+      "source_id": "alcremie",
+      "types": [
+        "Fairy"
+      ]
+    },
+    "Alolan Diglett": {
+      "source_id": "diglett-alola",
+      "types": [
+        "Ground",
+        "Steel"
+      ]
+    },
+    "Alolan Dugtrio": {
+      "source_id": "dugtrio-alola",
+      "types": [
+        "Ground",
+        "Steel"
+      ]
+    },
+    "Alolan Exeggutor": {
+      "source_id": "exeggutor-alola",
+      "types": [
+        "Grass",
+        "Dragon"
+      ]
+    },
+    "Alolan Geodude": {
+      "source_id": "geodude-alola",
+      "types": [
+        "Rock",
+        "Electric"
+      ]
+    },
+    "Alolan Golem": {
+      "source_id": "golem-alola",
+      "types": [
+        "Rock",
+        "Electric"
+      ]
+    },
+    "Alolan Graveler": {
+      "source_id": "graveler-alola",
+      "types": [
+        "Rock",
+        "Electric"
+      ]
+    },
+    "Alolan Grimer": {
+      "source_id": "grimer-alola",
+      "types": [
+        "Poison",
+        "Dark"
+      ]
+    },
+    "Alolan Meowth": {
+      "source_id": "meowth-alola",
+      "types": [
+        "Dark"
+      ]
+    },
+    "Alolan Muk": {
+      "source_id": "muk-alola",
+      "types": [
+        "Poison",
+        "Dark"
+      ]
+    },
+    "Alolan Ninetales": {
+      "source_id": "ninetales-alola",
+      "types": [
+        "Ice",
+        "Fairy"
+      ]
+    },
+    "Alolan Persian": {
+      "source_id": "persian-alola",
+      "types": [
+        "Dark"
+      ]
+    },
+    "Alolan Raichu": {
+      "source_id": "raichu-alola",
+      "types": [
+        "Electric",
+        "Psychic"
+      ]
+    },
+    "Alolan Sandshrew": {
+      "source_id": "sandshrew-alola",
+      "types": [
+        "Ice",
+        "Steel"
+      ]
+    },
+    "Alolan Sandslash": {
+      "source_id": "sandslash-alola",
+      "types": [
+        "Ice",
+        "Steel"
+      ]
+    },
+    "Alolan Vulpix": {
+      "source_id": "vulpix-alola",
+      "types": [
+        "Ice"
+      ]
+    },
+    "Ambipom": {
+      "source_id": "ambipom",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Araquanid": {
+      "source_id": "araquanid",
+      "types": [
+        "Water",
+        "Bug"
+      ]
+    },
+    "Arbok": {
+      "source_id": "arbok",
+      "types": [
+        "Poison"
+      ]
+    },
+    "Arceus": {
+      "source_id": "arceus",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Archaludon": {
+      "source_id": "archaludon",
+      "types": [
+        "Steel",
+        "Dragon"
+      ]
+    },
+    "Ariados": {
+      "source_id": "ariados",
+      "types": [
+        "Bug",
+        "Poison"
+      ]
+    },
+    "Azelf": {
+      "source_id": "azelf",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Basculegion": {
+      "source_id": "basculegion-male",
+      "types": [
+        "Water",
+        "Ghost"
+      ]
+    },
+    "Bastiodon": {
+      "source_id": "bastiodon",
+      "types": [
+        "Rock",
+        "Steel"
+      ]
+    },
+    "Bayleef": {
+      "source_id": "bayleef",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Beldum": {
+      "source_id": "beldum",
+      "types": [
+        "Steel",
+        "Psychic"
+      ]
+    },
+    "Bellossom": {
+      "source_id": "bellossom",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Bellsprout": {
+      "source_id": "bellsprout",
+      "types": [
+        "Grass",
+        "Poison"
+      ]
+    },
+    "Blastoise": {
+      "source_id": "blastoise",
+      "types": [
+        "Water"
+      ]
+    },
+    "Blaziken": {
+      "source_id": "blaziken",
+      "types": [
+        "Fire",
+        "Fighting"
+      ]
+    },
+    "Blitzle": {
+      "source_id": "blitzle",
+      "types": [
+        "Electric"
+      ]
+    },
+    "Braixen": {
+      "source_id": "braixen",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Brionne": {
+      "source_id": "brionne",
+      "types": [
+        "Water"
+      ]
+    },
+    "Bulbasaur": {
+      "source_id": "bulbasaur",
+      "types": [
+        "Grass",
+        "Poison"
+      ]
+    },
+    "Calyrex": {
+      "source_id": "calyrex",
+      "types": [
+        "Psychic",
+        "Grass"
+      ]
+    },
+    "Carbink": {
+      "source_id": "carbink",
+      "types": [
+        "Rock",
+        "Fairy"
+      ]
+    },
+    "Chandelure": {
+      "source_id": "chandelure",
+      "types": [
+        "Ghost",
+        "Fire"
+      ]
+    },
+    "Charizard": {
+      "source_id": "charizard",
+      "types": [
+        "Fire",
+        "Flying"
+      ]
+    },
+    "Charjabug": {
+      "source_id": "charjabug",
+      "types": [
+        "Bug",
+        "Electric"
+      ]
+    },
+    "Charmander": {
+      "source_id": "charmander",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Charmeleon": {
+      "source_id": "charmeleon",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Chesnaught": {
+      "source_id": "chesnaught",
+      "types": [
+        "Grass",
+        "Fighting"
+      ]
+    },
+    "Chespin": {
+      "source_id": "chespin",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Chikorita": {
+      "source_id": "chikorita",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Chimchar": {
+      "source_id": "chimchar",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Chimecho": {
+      "source_id": "chimecho",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Chinchou": {
+      "source_id": "chinchou",
+      "types": [
+        "Water",
+        "Electric"
+      ]
+    },
+    "Chingling": {
+      "source_id": "chingling",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Cinccino": {
+      "source_id": "cinccino",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Cinderace": {
+      "source_id": "cinderace",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Clefable": {
+      "source_id": "clefable",
+      "types": [
+        "Fairy"
+      ]
+    },
+    "Clefairy": {
+      "source_id": "clefairy",
+      "types": [
+        "Fairy"
+      ]
+    },
+    "Cleffa": {
+      "source_id": "cleffa",
+      "types": [
+        "Fairy"
+      ]
+    },
+    "Cobalion": {
+      "source_id": "cobalion",
+      "types": [
+        "Steel",
+        "Fighting"
+      ]
+    },
+    "Combusken": {
+      "source_id": "combusken",
+      "types": [
+        "Fire",
+        "Fighting"
+      ]
+    },
+    "Comfey": {
+      "source_id": "comfey",
+      "types": [
+        "Fairy"
+      ]
+    },
+    "Conkeldurr": {
+      "source_id": "conkeldurr",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Corphish": {
+      "source_id": "corphish",
+      "types": [
+        "Water"
+      ]
+    },
+    "Cosmoem": {
+      "source_id": "cosmoem",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Cosmog": {
+      "source_id": "cosmog",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Cottonee": {
+      "source_id": "cottonee",
+      "types": [
+        "Grass",
+        "Fairy"
+      ]
+    },
+    "Cramorant": {
+      "source_id": "cramorant",
+      "types": [
+        "Flying",
+        "Water"
+      ]
+    },
+    "Cranidos": {
+      "source_id": "cranidos",
+      "types": [
+        "Rock"
+      ]
+    },
+    "Crawdaunt": {
+      "source_id": "crawdaunt",
+      "types": [
+        "Water",
+        "Dark"
+      ]
+    },
+    "Cresselia": {
+      "source_id": "cresselia",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Croconaw": {
+      "source_id": "croconaw",
+      "types": [
+        "Water"
+      ]
+    },
+    "Cutiefly": {
+      "source_id": "cutiefly",
+      "types": [
+        "Bug",
+        "Fairy"
+      ]
+    },
+    "Cyndaquil": {
+      "source_id": "cyndaquil",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Darkrai": {
+      "source_id": "darkrai",
+      "types": [
+        "Dark"
+      ]
+    },
+    "Dartrix": {
+      "source_id": "dartrix",
+      "types": [
+        "Grass",
+        "Flying"
+      ]
+    },
+    "Decidueye": {
+      "source_id": "decidueye",
+      "types": [
+        "Grass",
+        "Ghost"
+      ]
+    },
+    "Delphox": {
+      "source_id": "delphox",
+      "types": [
+        "Fire",
+        "Psychic"
+      ]
+    },
+    "Deoxys": {
+      "source_id": "deoxys-normal",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Dewgong": {
+      "source_id": "dewgong",
+      "types": [
+        "Water",
+        "Ice"
+      ]
+    },
+    "Dewott": {
+      "source_id": "dewott",
+      "types": [
+        "Water"
+      ]
+    },
+    "Dewpider": {
+      "source_id": "dewpider",
+      "types": [
+        "Water",
+        "Bug"
+      ]
+    },
+    "Dialga": {
+      "source_id": "dialga",
+      "types": [
+        "Steel",
+        "Dragon"
+      ]
+    },
+    "Diancie": {
+      "source_id": "diancie",
+      "types": [
+        "Rock",
+        "Fairy"
+      ]
+    },
+    "Dipplin": {
+      "source_id": "dipplin",
+      "types": [
+        "Grass",
+        "Dragon"
+      ]
+    },
+    "Dodrio": {
+      "source_id": "dodrio",
+      "types": [
+        "Normal",
+        "Flying"
+      ]
+    },
+    "Doduo": {
+      "source_id": "doduo",
+      "types": [
+        "Normal",
+        "Flying"
+      ]
+    },
+    "Drilbur": {
+      "source_id": "drilbur",
+      "types": [
+        "Ground"
+      ]
+    },
+    "Drizzile": {
+      "source_id": "drizzile",
+      "types": [
+        "Water"
+      ]
+    },
+    "Ducklett": {
+      "source_id": "ducklett",
+      "types": [
+        "Water",
+        "Flying"
+      ]
+    },
+    "Duosion": {
+      "source_id": "duosion",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Duraludon": {
+      "source_id": "duraludon",
+      "types": [
+        "Steel",
+        "Dragon"
+      ]
+    },
+    "Dusclops": {
+      "source_id": "dusclops",
+      "types": [
+        "Ghost"
+      ]
+    },
+    "Dusknoir": {
+      "source_id": "dusknoir",
+      "types": [
+        "Ghost"
+      ]
+    },
+    "Duskull": {
+      "source_id": "duskull",
+      "types": [
+        "Ghost"
+      ]
+    },
+    "Ekans": {
+      "source_id": "ekans",
+      "types": [
+        "Poison"
+      ]
+    },
+    "Electabuzz": {
+      "source_id": "electabuzz",
+      "types": [
+        "Electric"
+      ]
+    },
+    "Electivire": {
+      "source_id": "electivire",
+      "types": [
+        "Electric"
+      ]
+    },
+    "Elekid": {
+      "source_id": "elekid",
+      "types": [
+        "Electric"
+      ]
+    },
+    "Emboar": {
+      "source_id": "emboar",
+      "types": [
+        "Fire",
+        "Fighting"
+      ]
+    },
+    "Empoleon": {
+      "source_id": "empoleon",
+      "types": [
+        "Water",
+        "Steel"
+      ]
+    },
+    "Enamorus": {
+      "source_id": "enamorus-incarnate",
+      "types": [
+        "Fairy",
+        "Flying"
+      ]
+    },
+    "Entei": {
+      "source_id": "entei",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Espurr": {
+      "source_id": "espurr",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Eternatus": {
+      "source_id": "eternatus",
+      "types": [
+        "Poison",
+        "Dragon"
+      ]
+    },
+    "Excadrill": {
+      "source_id": "excadrill",
+      "types": [
+        "Ground",
+        "Steel"
+      ]
+    },
+    "Exeggcute": {
+      "source_id": "exeggcute",
+      "types": [
+        "Grass",
+        "Psychic"
+      ]
+    },
+    "Exeggutor": {
+      "source_id": "exeggutor",
+      "types": [
+        "Grass",
+        "Psychic"
+      ]
+    },
+    "Feebas": {
+      "source_id": "feebas",
+      "types": [
+        "Water"
+      ]
+    },
+    "Fennekin": {
+      "source_id": "fennekin",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Feraligatr": {
+      "source_id": "feraligatr",
+      "types": [
+        "Water"
+      ]
+    },
+    "Fezandipiti": {
+      "source_id": "fezandipiti",
+      "types": [
+        "Poison",
+        "Fairy"
+      ]
+    },
+    "Flygon": {
+      "source_id": "flygon",
+      "types": [
+        "Ground",
+        "Dragon"
+      ]
+    },
+    "Froakie": {
+      "source_id": "froakie",
+      "types": [
+        "Water"
+      ]
+    },
+    "Frogadier": {
+      "source_id": "frogadier",
+      "types": [
+        "Water"
+      ]
+    },
+    "Furret": {
+      "source_id": "furret",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Galarian Articuno": {
+      "source_id": "articuno-galar",
+      "types": [
+        "Psychic",
+        "Flying"
+      ]
+    },
+    "Galarian Meowth": {
+      "source_id": "meowth-galar",
+      "types": [
+        "Steel"
+      ]
+    },
+    "Galarian Moltres": {
+      "source_id": "moltres-galar",
+      "types": [
+        "Dark",
+        "Flying"
+      ]
+    },
+    "Galarian Slowbro": {
+      "source_id": "slowbro-galar",
+      "types": [
+        "Poison",
+        "Psychic"
+      ]
+    },
+    "Galarian Slowking": {
+      "source_id": "slowking-galar",
+      "types": [
+        "Poison",
+        "Psychic"
+      ]
+    },
+    "Galarian Slowpoke": {
+      "source_id": "slowpoke-galar",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Galarian Weezing": {
+      "source_id": "weezing-galar",
+      "types": [
+        "Poison",
+        "Fairy"
+      ]
+    },
+    "Galarian Zapdos": {
+      "source_id": "zapdos-galar",
+      "types": [
+        "Fighting",
+        "Flying"
+      ]
+    },
+    "Galvantula": {
+      "source_id": "galvantula",
+      "types": [
+        "Bug",
+        "Electric"
+      ]
+    },
+    "Geodude": {
+      "source_id": "geodude",
+      "types": [
+        "Rock",
+        "Ground"
+      ]
+    },
+    "Gimmighoul": {
+      "source_id": "gimmighoul",
+      "types": [
+        "Ghost"
+      ]
+    },
+    "Giratina": {
+      "source_id": "giratina-altered",
+      "types": [
+        "Ghost",
+        "Dragon"
+      ]
+    },
+    "Glastrier": {
+      "source_id": "glastrier",
+      "types": [
+        "Ice"
+      ]
+    },
+    "Gligar": {
+      "source_id": "gligar",
+      "types": [
+        "Ground",
+        "Flying"
+      ]
+    },
+    "Gliscor": {
+      "source_id": "gliscor",
+      "types": [
+        "Ground",
+        "Flying"
+      ]
+    },
+    "Gloom": {
+      "source_id": "gloom",
+      "types": [
+        "Grass",
+        "Poison"
+      ]
+    },
+    "Golem": {
+      "source_id": "golem",
+      "types": [
+        "Rock",
+        "Ground"
+      ]
+    },
+    "Golett": {
+      "source_id": "golett",
+      "types": [
+        "Ground",
+        "Ghost"
+      ]
+    },
+    "Golurk": {
+      "source_id": "golurk",
+      "types": [
+        "Ground",
+        "Ghost"
+      ]
+    },
+    "Gouging Fire": {
+      "source_id": "gouging-fire",
+      "types": [
+        "Fire",
+        "Dragon"
+      ]
+    },
+    "Granbull": {
+      "source_id": "granbull",
+      "types": [
+        "Fairy"
+      ]
+    },
+    "Graveler": {
+      "source_id": "graveler",
+      "types": [
+        "Rock",
+        "Ground"
+      ]
+    },
+    "Greninja": {
+      "source_id": "greninja",
+      "types": [
+        "Water",
+        "Dark"
+      ]
+    },
+    "Grookey": {
+      "source_id": "grookey",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Grotle": {
+      "source_id": "grotle",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Groudon": {
+      "source_id": "groudon",
+      "types": [
+        "Ground"
+      ]
+    },
+    "Grovyle": {
+      "source_id": "grovyle",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Grubbin": {
+      "source_id": "grubbin",
+      "types": [
+        "Bug"
+      ]
+    },
+    "Gurdurr": {
+      "source_id": "gurdurr",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Hakamo-o": {
+      "source_id": "hakamo-o",
+      "types": [
+        "Dragon",
+        "Fighting"
+      ]
+    },
+    "Heatran": {
+      "source_id": "heatran",
+      "types": [
+        "Fire",
+        "Steel"
+      ]
+    },
+    "Hisuian Arcanine": {
+      "source_id": "arcanine-hisui",
+      "types": [
+        "Fire",
+        "Rock"
+      ]
+    },
+    "Hisuian Avalugg": {
+      "source_id": "avalugg-hisui",
+      "types": [
+        "Ice",
+        "Rock"
+      ]
+    },
+    "Hisuian Braviary": {
+      "source_id": "braviary-hisui",
+      "types": [
+        "Psychic",
+        "Flying"
+      ]
+    },
+    "Hisuian Decidueye": {
+      "source_id": "decidueye-hisui",
+      "types": [
+        "Grass",
+        "Fighting"
+      ]
+    },
+    "Hisuian Electrode": {
+      "source_id": "electrode-hisui",
+      "types": [
+        "Electric",
+        "Grass"
+      ]
+    },
+    "Hisuian Goodra": {
+      "source_id": "goodra-hisui",
+      "types": [
+        "Steel",
+        "Dragon"
+      ]
+    },
+    "Hisuian Growlithe": {
+      "source_id": "growlithe-hisui",
+      "types": [
+        "Fire",
+        "Rock"
+      ]
+    },
+    "Hisuian Lilligant": {
+      "source_id": "lilligant-hisui",
+      "types": [
+        "Grass",
+        "Fighting"
+      ]
+    },
+    "Hisuian Qwilfish": {
+      "source_id": "qwilfish-hisui",
+      "types": [
+        "Dark",
+        "Poison"
+      ]
+    },
+    "Hisuian Samurott": {
+      "source_id": "samurott-hisui",
+      "types": [
+        "Water",
+        "Dark"
+      ]
+    },
+    "Hisuian Sliggoo": {
+      "source_id": "sliggoo-hisui",
+      "types": [
+        "Steel",
+        "Dragon"
+      ]
+    },
+    "Hisuian Sneasel": {
+      "source_id": "sneasel-hisui",
+      "types": [
+        "Fighting",
+        "Poison"
+      ]
+    },
+    "Hisuian Typhlosion": {
+      "source_id": "typhlosion-hisui",
+      "types": [
+        "Fire",
+        "Ghost"
+      ]
+    },
+    "Hisuian Voltorb": {
+      "source_id": "voltorb-hisui",
+      "types": [
+        "Electric",
+        "Grass"
+      ]
+    },
+    "Hisuian Zoroark": {
+      "source_id": "zoroark-hisui",
+      "types": [
+        "Normal",
+        "Ghost"
+      ]
+    },
+    "Hisuian Zorua": {
+      "source_id": "zorua-hisui",
+      "types": [
+        "Normal",
+        "Ghost"
+      ]
+    },
+    "Hitmonchan": {
+      "source_id": "hitmonchan",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Hitmonlee": {
+      "source_id": "hitmonlee",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Hitmontop": {
+      "source_id": "hitmontop",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Ho-Oh": {
+      "source_id": "ho-oh",
+      "types": [
+        "Fire",
+        "Flying"
+      ]
+    },
+    "Hoopa": {
+      "source_id": "hoopa",
+      "types": [
+        "Psychic",
+        "Ghost"
+      ]
+    },
+    "Hoothoot": {
+      "source_id": "hoothoot",
+      "types": [
+        "Normal",
+        "Flying"
+      ]
+    },
+    "Horsea": {
+      "source_id": "horsea",
+      "types": [
+        "Water"
+      ]
+    },
+    "Hydrapple": {
+      "source_id": "hydrapple",
+      "types": [
+        "Grass",
+        "Dragon"
+      ]
+    },
+    "Illumise": {
+      "source_id": "illumise",
+      "types": [
+        "Bug"
+      ]
+    },
+    "Incineroar": {
+      "source_id": "incineroar",
+      "types": [
+        "Fire",
+        "Dark"
+      ]
+    },
+    "Indeedee": {
+      "source_id": "indeedee-male",
+      "types": [
+        "Psychic",
+        "Normal"
+      ]
+    },
+    "Infernape": {
+      "source_id": "infernape",
+      "types": [
+        "Fire",
+        "Fighting"
+      ]
+    },
+    "Inkay": {
+      "source_id": "inkay",
+      "types": [
+        "Dark",
+        "Psychic"
+      ]
+    },
+    "Inteleon": {
+      "source_id": "inteleon",
+      "types": [
+        "Water"
+      ]
+    },
+    "Iron Boulder": {
+      "source_id": "iron-boulder",
+      "types": [
+        "Rock",
+        "Psychic"
+      ]
+    },
+    "Iron Crown": {
+      "source_id": "iron-crown",
+      "types": [
+        "Steel",
+        "Psychic"
+      ]
+    },
+    "Iron Leaves": {
+      "source_id": "iron-leaves",
+      "types": [
+        "Grass",
+        "Psychic"
+      ]
+    },
+    "Ivysaur": {
+      "source_id": "ivysaur",
+      "types": [
+        "Grass",
+        "Poison"
+      ]
+    },
+    "Jangmo-o": {
+      "source_id": "jangmo-o",
+      "types": [
+        "Dragon"
+      ]
+    },
+    "Jirachi": {
+      "source_id": "jirachi",
+      "types": [
+        "Steel",
+        "Psychic"
+      ]
+    },
+    "Johtonian Slowking": {
+      "source_id": "slowking",
+      "types": [
+        "Water",
+        "Psychic"
+      ]
+    },
+    "Johtonian Wooper": {
+      "source_id": "wooper",
+      "types": [
+        "Water",
+        "Ground"
+      ]
+    },
+    "Joltik": {
+      "source_id": "joltik",
+      "types": [
+        "Bug",
+        "Electric"
+      ]
+    },
+    "Kantonian Articuno": {
+      "source_id": "articuno",
+      "types": [
+        "Ice",
+        "Flying"
+      ]
+    },
+    "Kantonian Meowth": {
+      "source_id": "meowth",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Kantonian Moltres": {
+      "source_id": "moltres",
+      "types": [
+        "Fire",
+        "Flying"
+      ]
+    },
+    "Kantonian Persian": {
+      "source_id": "persian",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Kantonian Slowbro": {
+      "source_id": "slowbro",
+      "types": [
+        "Water",
+        "Psychic"
+      ]
+    },
+    "Kantonian Slowpoke": {
+      "source_id": "slowpoke",
+      "types": [
+        "Water",
+        "Psychic"
+      ]
+    },
+    "Kantonian Weezing": {
+      "source_id": "weezing",
+      "types": [
+        "Poison"
+      ]
+    },
+    "Kantonian Zapdos": {
+      "source_id": "zapdos",
+      "types": [
+        "Electric",
+        "Flying"
+      ]
+    },
+    "Keldeo": {
+      "source_id": "keldeo-ordinary",
+      "types": [
+        "Water",
+        "Fighting"
+      ]
+    },
+    "Kingdra": {
+      "source_id": "kingdra",
+      "types": [
+        "Water",
+        "Dragon"
+      ]
+    },
+    "Kleavor": {
+      "source_id": "kleavor",
+      "types": [
+        "Bug",
+        "Rock"
+      ]
+    },
+    "Koffing": {
+      "source_id": "koffing",
+      "types": [
+        "Poison"
+      ]
+    },
+    "Kommo-o": {
+      "source_id": "kommo-o",
+      "types": [
+        "Dragon",
+        "Fighting"
+      ]
+    },
+    "Kubfu": {
+      "source_id": "kubfu",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Kyogre": {
+      "source_id": "kyogre",
+      "types": [
+        "Water"
+      ]
+    },
+    "Kyurem": {
+      "source_id": "kyurem",
+      "types": [
+        "Dragon",
+        "Ice"
+      ]
+    },
+    "Lampent": {
+      "source_id": "lampent",
+      "types": [
+        "Ghost",
+        "Fire"
+      ]
+    },
+    "Landorus": {
+      "source_id": "landorus-incarnate",
+      "types": [
+        "Ground",
+        "Flying"
+      ]
+    },
+    "Lanturn": {
+      "source_id": "lanturn",
+      "types": [
+        "Water",
+        "Electric"
+      ]
+    },
+    "Lapras": {
+      "source_id": "lapras",
+      "types": [
+        "Water",
+        "Ice"
+      ]
+    },
+    "Latias": {
+      "source_id": "latias",
+      "types": [
+        "Dragon",
+        "Psychic"
+      ]
+    },
+    "Latios": {
+      "source_id": "latios",
+      "types": [
+        "Dragon",
+        "Psychic"
+      ]
+    },
+    "Leavanny": {
+      "source_id": "leavanny",
+      "types": [
+        "Bug",
+        "Grass"
+      ]
+    },
+    "Litten": {
+      "source_id": "litten",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Litwick": {
+      "source_id": "litwick",
+      "types": [
+        "Ghost",
+        "Fire"
+      ]
+    },
+    "Lombre": {
+      "source_id": "lombre",
+      "types": [
+        "Water",
+        "Grass"
+      ]
+    },
+    "Lotad": {
+      "source_id": "lotad",
+      "types": [
+        "Water",
+        "Grass"
+      ]
+    },
+    "Ludicolo": {
+      "source_id": "ludicolo",
+      "types": [
+        "Water",
+        "Grass"
+      ]
+    },
+    "Lugia": {
+      "source_id": "lugia",
+      "types": [
+        "Psychic",
+        "Flying"
+      ]
+    },
+    "Lunala": {
+      "source_id": "lunala",
+      "types": [
+        "Psychic",
+        "Ghost"
+      ]
+    },
+    "Magby": {
+      "source_id": "magby",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Magcargo": {
+      "source_id": "magcargo",
+      "types": [
+        "Fire",
+        "Rock"
+      ]
+    },
+    "Magearna": {
+      "source_id": "magearna",
+      "types": [
+        "Steel",
+        "Fairy"
+      ]
+    },
+    "Magmar": {
+      "source_id": "magmar",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Magmortar": {
+      "source_id": "magmortar",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Malamar": {
+      "source_id": "malamar",
+      "types": [
+        "Dark",
+        "Psychic"
+      ]
+    },
+    "Mamoswine": {
+      "source_id": "mamoswine",
+      "types": [
+        "Ice",
+        "Ground"
+      ]
+    },
+    "Manaphy": {
+      "source_id": "manaphy",
+      "types": [
+        "Water"
+      ]
+    },
+    "Mandibuzz": {
+      "source_id": "mandibuzz",
+      "types": [
+        "Dark",
+        "Flying"
+      ]
+    },
+    "Marshtomp": {
+      "source_id": "marshtomp",
+      "types": [
+        "Water",
+        "Ground"
+      ]
+    },
+    "Meganium": {
+      "source_id": "meganium",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Meloetta": {
+      "source_id": "meloetta-aria",
+      "types": [
+        "Normal",
+        "Psychic"
+      ]
+    },
+    "Meowstic": {
+      "source_id": "meowstic-male",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Mesprit": {
+      "source_id": "mesprit",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Metagross": {
+      "source_id": "metagross",
+      "types": [
+        "Steel",
+        "Psychic"
+      ]
+    },
+    "Metang": {
+      "source_id": "metang",
+      "types": [
+        "Steel",
+        "Psychic"
+      ]
+    },
+    "Mew": {
+      "source_id": "mew",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Mewtwo": {
+      "source_id": "mewtwo",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Mienfoo": {
+      "source_id": "mienfoo",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Mienshao": {
+      "source_id": "mienshao",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Mightyena": {
+      "source_id": "mightyena",
+      "types": [
+        "Dark"
+      ]
+    },
+    "Milcery": {
+      "source_id": "milcery",
+      "types": [
+        "Fairy"
+      ]
+    },
+    "Milotic": {
+      "source_id": "milotic",
+      "types": [
+        "Water"
+      ]
+    },
+    "Minccino": {
+      "source_id": "minccino",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Minior": {
+      "source_id": "minior-red-meteor",
+      "types": [
+        "Rock",
+        "Flying"
+      ]
+    },
+    "Minun": {
+      "source_id": "minun",
+      "types": [
+        "Electric"
+      ]
+    },
+    "Monferno": {
+      "source_id": "monferno",
+      "types": [
+        "Fire",
+        "Fighting"
+      ]
+    },
+    "Morpeko": {
+      "source_id": "morpeko-full-belly",
+      "types": [
+        "Electric",
+        "Dark"
+      ]
+    },
+    "Mudkip": {
+      "source_id": "mudkip",
+      "types": [
+        "Water"
+      ]
+    },
+    "Munchlax": {
+      "source_id": "munchlax",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Munkidori": {
+      "source_id": "munkidori",
+      "types": [
+        "Poison",
+        "Psychic"
+      ]
+    },
+    "Necrozma": {
+      "source_id": "necrozma",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Ninetales": {
+      "source_id": "ninetales",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Noctowl": {
+      "source_id": "noctowl",
+      "types": [
+        "Normal",
+        "Flying"
+      ]
+    },
+    "Nosepass": {
+      "source_id": "nosepass",
+      "types": [
+        "Rock"
+      ]
+    },
+    "Nuzleaf": {
+      "source_id": "nuzleaf",
+      "types": [
+        "Grass",
+        "Dark"
+      ]
+    },
+    "Oddish": {
+      "source_id": "oddish",
+      "types": [
+        "Grass",
+        "Poison"
+      ]
+    },
+    "Ogerpon": {
+      "source_id": "ogerpon",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Okidogi": {
+      "source_id": "okidogi",
+      "types": [
+        "Poison",
+        "Fighting"
+      ]
+    },
+    "Oshawott": {
+      "source_id": "oshawott",
+      "types": [
+        "Water"
+      ]
+    },
+    "Overqwil": {
+      "source_id": "overqwil",
+      "types": [
+        "Dark",
+        "Poison"
+      ]
+    },
+    "Palafin": {
+      "source_id": "palafin-zero",
+      "types": [
+        "Water"
+      ]
+    },
+    "Palkia": {
+      "source_id": "palkia",
+      "types": [
+        "Water",
+        "Dragon"
+      ]
+    },
+    "Pecharunt": {
+      "source_id": "pecharunt",
+      "types": [
+        "Poison",
+        "Ghost"
+      ]
+    },
+    "Perrserker": {
+      "source_id": "perrserker",
+      "types": [
+        "Steel"
+      ]
+    },
+    "Phantump": {
+      "source_id": "phantump",
+      "types": [
+        "Ghost",
+        "Grass"
+      ]
+    },
+    "Phione": {
+      "source_id": "phione",
+      "types": [
+        "Water"
+      ]
+    },
+    "Pignite": {
+      "source_id": "pignite",
+      "types": [
+        "Fire",
+        "Fighting"
+      ]
+    },
+    "Pikipek": {
+      "source_id": "pikipek",
+      "types": [
+        "Normal",
+        "Flying"
+      ]
+    },
+    "Piloswine": {
+      "source_id": "piloswine",
+      "types": [
+        "Ice",
+        "Ground"
+      ]
+    },
+    "Piplup": {
+      "source_id": "piplup",
+      "types": [
+        "Water"
+      ]
+    },
+    "Plusle": {
+      "source_id": "plusle",
+      "types": [
+        "Electric"
+      ]
+    },
+    "Politoed": {
+      "source_id": "politoed",
+      "types": [
+        "Water"
+      ]
+    },
+    "Poliwag": {
+      "source_id": "poliwag",
+      "types": [
+        "Water"
+      ]
+    },
+    "Poliwhirl": {
+      "source_id": "poliwhirl",
+      "types": [
+        "Water"
+      ]
+    },
+    "Poliwrath": {
+      "source_id": "poliwrath",
+      "types": [
+        "Water",
+        "Fighting"
+      ]
+    },
+    "Poltchageist": {
+      "source_id": "poltchageist",
+      "types": [
+        "Grass",
+        "Ghost"
+      ]
+    },
+    "Poochyena": {
+      "source_id": "poochyena",
+      "types": [
+        "Dark"
+      ]
+    },
+    "Popplio": {
+      "source_id": "popplio",
+      "types": [
+        "Water"
+      ]
+    },
+    "Porygon": {
+      "source_id": "porygon",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Porygon-Z": {
+      "source_id": "porygon-z",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Porygon2": {
+      "source_id": "porygon2",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Primarina": {
+      "source_id": "primarina",
+      "types": [
+        "Water",
+        "Fairy"
+      ]
+    },
+    "Prinplup": {
+      "source_id": "prinplup",
+      "types": [
+        "Water"
+      ]
+    },
+    "Probopass": {
+      "source_id": "probopass",
+      "types": [
+        "Rock",
+        "Steel"
+      ]
+    },
+    "Quagsire": {
+      "source_id": "quagsire",
+      "types": [
+        "Water",
+        "Ground"
+      ]
+    },
+    "Quilava": {
+      "source_id": "quilava",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Quilladin": {
+      "source_id": "quilladin",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Raboot": {
+      "source_id": "raboot",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Raging Bolt": {
+      "source_id": "raging-bolt",
+      "types": [
+        "Electric",
+        "Dragon"
+      ]
+    },
+    "Raikou": {
+      "source_id": "raikou",
+      "types": [
+        "Electric"
+      ]
+    },
+    "Rampardos": {
+      "source_id": "rampardos",
+      "types": [
+        "Rock"
+      ]
+    },
+    "Rayquaza": {
+      "source_id": "rayquaza",
+      "types": [
+        "Dragon",
+        "Flying"
+      ]
+    },
+    "Regice": {
+      "source_id": "regice",
+      "types": [
+        "Ice"
+      ]
+    },
+    "Regidrago": {
+      "source_id": "regidrago",
+      "types": [
+        "Dragon"
+      ]
+    },
+    "Regieleki": {
+      "source_id": "regieleki",
+      "types": [
+        "Electric"
+      ]
+    },
+    "Regigigas": {
+      "source_id": "regigigas",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Regirock": {
+      "source_id": "regirock",
+      "types": [
+        "Rock"
+      ]
+    },
+    "Registeel": {
+      "source_id": "registeel",
+      "types": [
+        "Steel"
+      ]
+    },
+    "Reshiram": {
+      "source_id": "reshiram",
+      "types": [
+        "Dragon",
+        "Fire"
+      ]
+    },
+    "Reuniclus": {
+      "source_id": "reuniclus",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Rhydon": {
+      "source_id": "rhydon",
+      "types": [
+        "Ground",
+        "Rock"
+      ]
+    },
+    "Rhyhorn": {
+      "source_id": "rhyhorn",
+      "types": [
+        "Ground",
+        "Rock"
+      ]
+    },
+    "Rhyperior": {
+      "source_id": "rhyperior",
+      "types": [
+        "Ground",
+        "Rock"
+      ]
+    },
+    "Ribombee": {
+      "source_id": "ribombee",
+      "types": [
+        "Bug",
+        "Fairy"
+      ]
+    },
+    "Rillaboom": {
+      "source_id": "rillaboom",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Rowlet": {
+      "source_id": "rowlet",
+      "types": [
+        "Grass",
+        "Flying"
+      ]
+    },
+    "Samurott": {
+      "source_id": "samurott",
+      "types": [
+        "Water"
+      ]
+    },
+    "Sandshrew": {
+      "source_id": "sandshrew",
+      "types": [
+        "Ground"
+      ]
+    },
+    "Sandslash": {
+      "source_id": "sandslash",
+      "types": [
+        "Ground"
+      ]
+    },
+    "Sceptile": {
+      "source_id": "sceptile",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Scorbunny": {
+      "source_id": "scorbunny",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Scrafty": {
+      "source_id": "scrafty",
+      "types": [
+        "Dark",
+        "Fighting"
+      ]
+    },
+    "Scraggy": {
+      "source_id": "scraggy",
+      "types": [
+        "Dark",
+        "Fighting"
+      ]
+    },
+    "Seadra": {
+      "source_id": "seadra",
+      "types": [
+        "Water"
+      ]
+    },
+    "Seedot": {
+      "source_id": "seedot",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Seel": {
+      "source_id": "seel",
+      "types": [
+        "Water"
+      ]
+    },
+    "Sentret": {
+      "source_id": "sentret",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Serperior": {
+      "source_id": "serperior",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Servine": {
+      "source_id": "servine",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Sewaddle": {
+      "source_id": "sewaddle",
+      "types": [
+        "Bug",
+        "Grass"
+      ]
+    },
+    "Shaymin": {
+      "source_id": "shaymin-land",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Shieldon": {
+      "source_id": "shieldon",
+      "types": [
+        "Rock",
+        "Steel"
+      ]
+    },
+    "Shiftry": {
+      "source_id": "shiftry",
+      "types": [
+        "Grass",
+        "Dark"
+      ]
+    },
+    "Sinistcha": {
+      "source_id": "sinistcha",
+      "types": [
+        "Grass",
+        "Ghost"
+      ]
+    },
+    "Skarmory": {
+      "source_id": "skarmory",
+      "types": [
+        "Steel",
+        "Flying"
+      ]
+    },
+    "Slugma": {
+      "source_id": "slugma",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Smeargle": {
+      "source_id": "smeargle",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Sneasler": {
+      "source_id": "sneasler",
+      "types": [
+        "Fighting",
+        "Poison"
+      ]
+    },
+    "Snivy": {
+      "source_id": "snivy",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Snorlax": {
+      "source_id": "snorlax",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Snubbull": {
+      "source_id": "snubbull",
+      "types": [
+        "Fairy"
+      ]
+    },
+    "Sobble": {
+      "source_id": "sobble",
+      "types": [
+        "Water"
+      ]
+    },
+    "Solgaleo": {
+      "source_id": "solgaleo",
+      "types": [
+        "Psychic",
+        "Steel"
+      ]
+    },
+    "Solosis": {
+      "source_id": "solosis",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Spectrier": {
+      "source_id": "spectrier",
+      "types": [
+        "Ghost"
+      ]
+    },
+    "Spinarak": {
+      "source_id": "spinarak",
+      "types": [
+        "Bug",
+        "Poison"
+      ]
+    },
+    "Squirtle": {
+      "source_id": "squirtle",
+      "types": [
+        "Water"
+      ]
+    },
+    "Suicune": {
+      "source_id": "suicune",
+      "types": [
+        "Water"
+      ]
+    },
+    "Swadloon": {
+      "source_id": "swadloon",
+      "types": [
+        "Bug",
+        "Grass"
+      ]
+    },
+    "Swampert": {
+      "source_id": "swampert",
+      "types": [
+        "Water",
+        "Ground"
+      ]
+    },
+    "Swanna": {
+      "source_id": "swanna",
+      "types": [
+        "Water",
+        "Flying"
+      ]
+    },
+    "Swinub": {
+      "source_id": "swinub",
+      "types": [
+        "Ice",
+        "Ground"
+      ]
+    },
+    "Tatsugiri": {
+      "source_id": "tatsugiri-curly",
+      "types": [
+        "Dragon",
+        "Water"
+      ]
+    },
+    "Tauros": {
+      "source_id": "tauros",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Tentacool": {
+      "source_id": "tentacool",
+      "types": [
+        "Water",
+        "Poison"
+      ]
+    },
+    "Tentacruel": {
+      "source_id": "tentacruel",
+      "types": [
+        "Water",
+        "Poison"
+      ]
+    },
+    "Tepig": {
+      "source_id": "tepig",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Terapagos": {
+      "source_id": "terapagos",
+      "types": [
+        "Normal"
+      ]
+    },
+    "Terrakion": {
+      "source_id": "terrakion",
+      "types": [
+        "Rock",
+        "Fighting"
+      ]
+    },
+    "Thundurus": {
+      "source_id": "thundurus-incarnate",
+      "types": [
+        "Electric",
+        "Flying"
+      ]
+    },
+    "Thwackey": {
+      "source_id": "thwackey",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Timburr": {
+      "source_id": "timburr",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Torchic": {
+      "source_id": "torchic",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Tornadus": {
+      "source_id": "tornadus-incarnate",
+      "types": [
+        "Flying"
+      ]
+    },
+    "Torracat": {
+      "source_id": "torracat",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Torterra": {
+      "source_id": "torterra",
+      "types": [
+        "Grass",
+        "Ground"
+      ]
+    },
+    "Totodile": {
+      "source_id": "totodile",
+      "types": [
+        "Water"
+      ]
+    },
+    "Toucannon": {
+      "source_id": "toucannon",
+      "types": [
+        "Normal",
+        "Flying"
+      ]
+    },
+    "Toxtricity": {
+      "source_id": "toxtricity-amped",
+      "types": [
+        "Electric",
+        "Poison"
+      ]
+    },
+    "Trapinch": {
+      "source_id": "trapinch",
+      "types": [
+        "Ground"
+      ]
+    },
+    "Treecko": {
+      "source_id": "treecko",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Trevenant": {
+      "source_id": "trevenant",
+      "types": [
+        "Ghost",
+        "Grass"
+      ]
+    },
+    "Trumbeak": {
+      "source_id": "trumbeak",
+      "types": [
+        "Normal",
+        "Flying"
+      ]
+    },
+    "Turtwig": {
+      "source_id": "turtwig",
+      "types": [
+        "Grass"
+      ]
+    },
+    "Typhlosion": {
+      "source_id": "typhlosion",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Tyrogue": {
+      "source_id": "tyrogue",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Ursaluna": {
+      "source_id": "ursaluna",
+      "types": [
+        "Ground",
+        "Normal"
+      ]
+    },
+    "Urshifu": {
+      "source_id": "urshifu-single-strike",
+      "types": [
+        "Fighting",
+        "Dark"
+      ]
+    },
+    "Uxie": {
+      "source_id": "uxie",
+      "types": [
+        "Psychic"
+      ]
+    },
+    "Venusaur": {
+      "source_id": "venusaur",
+      "types": [
+        "Grass",
+        "Poison"
+      ]
+    },
+    "Vibrava": {
+      "source_id": "vibrava",
+      "types": [
+        "Ground",
+        "Dragon"
+      ]
+    },
+    "Victreebel": {
+      "source_id": "victreebel",
+      "types": [
+        "Grass",
+        "Poison"
+      ]
+    },
+    "Vikavolt": {
+      "source_id": "vikavolt",
+      "types": [
+        "Bug",
+        "Electric"
+      ]
+    },
+    "Vileplume": {
+      "source_id": "vileplume",
+      "types": [
+        "Grass",
+        "Poison"
+      ]
+    },
+    "Virizion": {
+      "source_id": "virizion",
+      "types": [
+        "Grass",
+        "Fighting"
+      ]
+    },
+    "Volbeat": {
+      "source_id": "volbeat",
+      "types": [
+        "Bug"
+      ]
+    },
+    "Volcanion": {
+      "source_id": "volcanion",
+      "types": [
+        "Fire",
+        "Water"
+      ]
+    },
+    "Vullaby": {
+      "source_id": "vullaby",
+      "types": [
+        "Dark",
+        "Flying"
+      ]
+    },
+    "Vulpix": {
+      "source_id": "vulpix",
+      "types": [
+        "Fire"
+      ]
+    },
+    "Walking Wake": {
+      "source_id": "walking-wake",
+      "types": [
+        "Water",
+        "Dragon"
+      ]
+    },
+    "Wartortle": {
+      "source_id": "wartortle",
+      "types": [
+        "Water"
+      ]
+    },
+    "Weepinbell": {
+      "source_id": "weepinbell",
+      "types": [
+        "Grass",
+        "Poison"
+      ]
+    },
+    "Weezing": {
+      "source_id": "weezing",
+      "types": [
+        "Poison"
+      ]
+    },
+    "Whimsicott": {
+      "source_id": "whimsicott",
+      "types": [
+        "Grass",
+        "Fairy"
+      ]
+    },
+    "Wooper": {
+      "source_id": "wooper-paldea",
+      "types": [
+        "Poison",
+        "Ground"
+      ]
+    },
+    "Wyrdeer": {
+      "source_id": "wyrdeer",
+      "types": [
+        "Normal",
+        "Psychic"
+      ]
+    },
+    "Yanma": {
+      "source_id": "yanma",
+      "types": [
+        "Bug",
+        "Flying"
+      ]
+    },
+    "Yanmega": {
+      "source_id": "yanmega",
+      "types": [
+        "Bug",
+        "Flying"
+      ]
+    },
+    "Zacian": {
+      "source_id": "zacian",
+      "types": [
+        "Fairy"
+      ]
+    },
+    "Zamazenta": {
+      "source_id": "zamazenta",
+      "types": [
+        "Fighting"
+      ]
+    },
+    "Zarude": {
+      "source_id": "zarude",
+      "types": [
+        "Dark",
+        "Grass"
+      ]
+    },
+    "Zebstrika": {
+      "source_id": "zebstrika",
+      "types": [
+        "Electric"
+      ]
+    },
+    "Zekrom": {
+      "source_id": "zekrom",
+      "types": [
+        "Dragon",
+        "Electric"
+      ]
+    }
+  }
+}

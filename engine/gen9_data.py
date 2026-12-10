@@ -16,7 +16,7 @@ CATALOGS = {
     'learnsets': 'learnsets_sv.json',
     'abilities': 'abilities_registry_sv.json',
 }
-ALLOWED_METHODS = frozenset({'level', 'tm', 'reminder', 'evolution', 'egg', 'other'})
+ALLOWED_METHODS = frozenset({'level', 'tm', 'reminder', 'evolution', 'form_change', 'egg', 'other'})
 
 
 class Gen9DataError(ValueError):
@@ -99,18 +99,30 @@ def validate_sv_catalogs(base_stats: Any, learnsets: Any, abilities: Any, *,
             if not isinstance(move, str) or not move:
                 _fail(f'{key}: invalid move name')
             if known_moves is not None and move not in known_moves:
-                _fail(f'{key}: unknown move {move}')
+                # Preserve DLC-only learnability rows even if their battle mechanics
+                # are not in the base-game move registry; never recommend them.
+                dlc_only_unmodeled = all(
+                    isinstance(entry, dict)
+                    and entry.get('availability') in ('dlc_teal_mask', 'dlc_indigo_disk')
+                    and entry.get('supported_for_validation') is False
+                    and entry.get('supported_for_strategy') is False
+                    for entry in methods
+                ) if isinstance(methods, list) and methods else False
+                if not dlc_only_unmodeled:
+                    _fail(f'{key}: unknown move {move}')
             if not isinstance(methods, list) or not methods:
                 _fail(f'{key}/{move}: methods must be a nonempty list')
             for method in methods:
                 if not isinstance(method, dict) or method.get('method') not in ALLOWED_METHODS:
                     _fail(f'{key}/{move}: invalid method')
-                if method['method'] == 'level' and (type(method.get('level')) is not int or not 1 <= method['level'] <= 100):
+                if method['method'] == 'level' and (type(method.get('level')) is not int or not 0 <= method['level'] <= 100):
                     _fail(f'{key}/{move}: invalid level')
                 if method['method'] == 'tm' and not isinstance(method.get('item'), str):
                     _fail(f'{key}/{move}: TM needs item identifier')
                 if any(type(method.get(f)) is not bool for f in ('supported_for_validation', 'supported_for_strategy')):
                     _fail(f'{key}/{move}: explicit eligibility booleans required')
+                if method.get('availability') in ('dlc_teal_mask', 'dlc_indigo_disk') and (method['supported_for_strategy'] or method['supported_for_validation']):
+                    _fail(f'{key}/{move}: DLC-only acquisition must not be supported')
                 if method['method'] == 'egg' and (method['supported_for_strategy'] or method['supported_for_validation']):
                     _fail(f'{key}/{move}: egg methods excluded by Compass policy')
 

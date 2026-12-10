@@ -717,6 +717,21 @@ async def main(page: ft.Page) -> None:
                             color=TEXT_SECONDARY),
                 ], spacing=16), padding=32, bgcolor=SURFACE, border_radius=14)
 
+            def gen9_journey_placeholder():
+                placeholder = coming_soon("My Journey")
+                placeholder.content.controls.extend([
+                    ft.Row([
+                        ft.Button(content="Export Journey", icon=ft.Icons.DOWNLOAD_OUTLINED,
+                                  bgcolor="#73508A", color="#FFFFFF", on_click=tracker._export_journey),
+                        ft.Button(content="Load Journey", icon=ft.Icons.UPLOAD_FILE_OUTLINED,
+                                  bgcolor="#4995F5", color="#FFFFFF", on_click=tracker._load_journey),
+                        ft.Button(content="Start New Journey", icon=ft.Icons.EXPLORE_OUTLINED,
+                                  bgcolor="#4DA56A", color="#FFFFFF", on_click=lambda e: start_new_journey_from_app()),
+                    ], wrap=True, spacing=12),
+                    tracker.journey_status,
+                ])
+                return placeholder
+
             def persist_tracker_view(name: str):
                 page.run_task(app_state.save_active_view, name)
 
@@ -724,13 +739,14 @@ async def main(page: ft.Page) -> None:
                 page=page, game=app_state.game,
                 battle_compass_view=lambda: coming_soon("Battle Compass"),
                 my_team_view=tracker.build,
-                my_journey_view=lambda: coming_soon("My Journey"),
+                my_journey_view=gen9_journey_placeholder,
                 about_view=lambda: coming_soon("About"),
                 initial_view="my_team" if app_state.active_view in ("battle_compass", "my_journey") else app_state.active_view,
                 on_view_changed=persist_tracker_view,
                 my_team_has_unsaved_changes=lambda: tracker.has_unsaved_changes,
                 discard_my_team_changes=tracker.discard_unsaved_changes,
             )
+            tracker.on_scroll_to = app_shell.scroll_to
             page.controls.clear()
             page.on_resize = lambda event: app_shell.apply_responsive_layout(event.width)
             page.add(app_shell.build())

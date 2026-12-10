@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -32,7 +33,7 @@ class Batch10Tests(unittest.TestCase):
   m={r['Move'] for r in load('moves.json')};l=load('learnsets_sv.json')['pokemon'];j=load('journey_pokemon.json')
   for k in KEYS:
    self.assertGreaterEqual(len(l[k]['moves']),8)
-   self.assertTrue(set(l[k]['moves']).issubset(m))
+   assert_move_registry_or_blocked_dlc(self, l[k]['moves'], m)
   self.assertEqual(sum('Sword' in rec.get('Game',[]) or 'Shield' in rec.get('Game',[]) for rec in j),209)
  def test_coverage_counts(self):
   self.assertGreaterEqual(len(load_effective_stats()),122)

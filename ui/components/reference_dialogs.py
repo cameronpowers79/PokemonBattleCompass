@@ -18,7 +18,7 @@ import flet as ft
 
 
 
-from ui.constants import POKEMON_TYPES, TYPE_COLORS
+from ui.constants import POKEMON_TYPES, TYPE_COLORS, TYPE_COLORS_GEN9
 
 from ui.theme import (
 
@@ -42,9 +42,9 @@ from ui.theme import (
 
 
 
-def _type_badge_src(pokemon_type: str) -> str:
+def _type_badge_src(pokemon_type: str, gen9: bool = False) -> str:
 
-    return f"type_badges/{pokemon_type}.png"
+    return f"gen9_type_badges/{pokemon_type.lower()}.png" if gen9 else f"type_badges/{pokemon_type}.png"
 
 
 
@@ -71,8 +71,14 @@ def _close_dialog(
 def _build_type_chip(
 
     pokemon_type: str,
+    gen9: bool = False,
 
 ) -> ft.Control:
+
+    if gen9:
+        return ft.Image(src=_type_badge_src(pokemon_type, True),
+                        height=22, fit=ft.BoxFit.CONTAIN,
+                        semantics_label=f"{pokemon_type} type")
 
     return ft.Container(
 
@@ -88,7 +94,7 @@ def _build_type_chip(
 
                         src=_type_badge_src(
 
-                            pokemon_type
+                            pokemon_type, gen9
 
                         ),
 
@@ -122,7 +128,7 @@ def _build_type_chip(
 
         ),
 
-        bgcolor=TYPE_COLORS.get(
+        bgcolor=(TYPE_COLORS_GEN9 if gen9 else TYPE_COLORS).get(
 
             pokemon_type,
 
@@ -157,6 +163,7 @@ def _build_type_group(
     types: list[str],
 
     accent: str,
+    gen9: bool = False,
 
 ) -> ft.Control:
 
@@ -168,7 +175,7 @@ def _build_type_group(
 
             _build_type_chip(
 
-                pokemon_type
+                pokemon_type, gen9
 
             )
 
@@ -285,6 +292,7 @@ def show_type_matchup_dialog(
     pokemon_types: list[str] | None = None,
 
     mode: Literal["defensive", "offensive"] = "defensive",
+    gen9: bool = False,
 
 ) -> None:
 
@@ -362,7 +370,7 @@ def show_type_matchup_dialog(
 
             groups.append(
 
-                _build_type_group(
+                _build_type_group(gen9=gen9,
 
                     title="Super effective against",
 
@@ -382,7 +390,7 @@ def show_type_matchup_dialog(
 
             groups.append(
 
-                _build_type_group(
+                _build_type_group(gen9=gen9,
 
                     title="Not very effective against",
 
@@ -402,7 +410,7 @@ def show_type_matchup_dialog(
 
             groups.append(
 
-                _build_type_group(
+                _build_type_group(gen9=gen9,
 
                     title="No effect against",
 
@@ -420,7 +428,7 @@ def show_type_matchup_dialog(
 
         groups.append(
 
-            _build_type_group(
+            _build_type_group(gen9=gen9,
 
                 title="Normal damage against",
 
@@ -578,7 +586,7 @@ def show_type_matchup_dialog(
 
             groups.append(
 
-                _build_type_group(
+                _build_type_group(gen9=gen9,
 
                     title="Especially weak to",
 
@@ -598,7 +606,7 @@ def show_type_matchup_dialog(
 
             groups.append(
 
-                _build_type_group(
+                _build_type_group(gen9=gen9,
 
                     title="Weak to",
 
@@ -618,7 +626,7 @@ def show_type_matchup_dialog(
 
             groups.append(
 
-                _build_type_group(
+                _build_type_group(gen9=gen9,
 
                     title="Resists",
 
@@ -638,7 +646,7 @@ def show_type_matchup_dialog(
 
             groups.append(
 
-                _build_type_group(
+                _build_type_group(gen9=gen9,
 
                     title="Strongly resists",
 
@@ -658,7 +666,7 @@ def show_type_matchup_dialog(
 
             groups.append(
 
-                _build_type_group(
+                _build_type_group(gen9=gen9,
 
                     title="Immune to",
 
@@ -676,7 +684,7 @@ def show_type_matchup_dialog(
 
         groups.append(
 
-            _build_type_group(
+            _build_type_group(gen9=gen9,
 
                 title="Normal damage",
 
@@ -728,7 +736,7 @@ def show_type_matchup_dialog(
         list[ft.Control],
         [
             ft.Image(
-                src=_type_badge_src(display_type),
+                src=_type_badge_src(display_type, gen9),
                 height=28,
                 fit=ft.BoxFit.CONTAIN,
                 semantics_label=f"{display_type} type",
@@ -860,6 +868,7 @@ def show_ability_dialog(
     ability_descriptions: dict[str, str],
 
     ability_rules: list[dict],
+    modeling_pending: bool = False,
 
 ) -> None:
 
@@ -889,7 +898,7 @@ def show_ability_dialog(
 
         for rule in ability_rules
 
-        if rule.get("Ability") == ability_name
+        if not modeling_pending and rule.get("Ability") == ability_name
 
     ]
 
@@ -937,7 +946,7 @@ def show_ability_dialog(
 
 
 
-    code_modeled_note = _CODE_MODELED_ABILITY_NOTES.get(ability_name)
+    code_modeled_note = None if modeling_pending else _CODE_MODELED_ABILITY_NOTES.get(ability_name)
 
     if matching_rules or code_modeled_note:
 
@@ -1914,6 +1923,31 @@ def _move_stat_box(
 
 
 
+def _my_team_move_navigation_aids(move: dict) -> list[str]:
+    """Original Gen VIII My Team wording, shared with Gen IX."""
+    aids = []
+    if bool(move.get("MakesContact")):
+        aids.append("Makes contact, so it can trigger contact-based abilities and effects.")
+    hits = _numeric_value(move.get("Hits"))
+    if hits is not None and hits > 1:
+        aids.append(f"Hits {_format_number(hits)} times.")
+    priority = _numeric_value(move.get("Priority"))
+    if priority is not None:
+        if priority > 0:
+            aids.append(f"Has +{_format_number(priority)} priority, so it usually moves before standard-priority moves.")
+        elif priority < 0:
+            aids.append(f"Has {_format_number(priority)} priority, so it usually moves after standard-priority moves.")
+    tags = move.get("MechanicsTags")
+    if isinstance(tags, list):
+        for tag in tags:
+            if not isinstance(tag, str) or tag in {"ItemRemoval", "StatReset", "PassiveDamage", "Hazard", "ForcedSwitch", "AbilitySuppression"}:
+                continue
+            description = MOVE_TAG_DESCRIPTIONS.get(tag)
+            if description and description not in aids:
+                aids.append(description)
+    return aids
+
+
 def show_move_dialog(
 
     *,
@@ -1921,6 +1955,8 @@ def show_move_dialog(
     page: ft.Page,
 
     move: dict,
+    gen9: bool = False,
+    my_team: bool = False,
 
 ) -> None:
 
@@ -2028,11 +2064,7 @@ def show_move_dialog(
 
     )
 
-    navigation_aids = _move_navigation_aids(
-
-        move
-
-    )
+    navigation_aids = (_my_team_move_navigation_aids(move) if my_team else _move_navigation_aids(move))
 
 
 
@@ -2054,7 +2086,7 @@ def show_move_dialog(
 
                             src=_type_badge_src(
 
-                                move_type
+                                move_type, gen9
 
                             ),
 
@@ -2105,6 +2137,7 @@ def show_move_dialog(
                 spacing=10,
 
                 wrap=True,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
 
             ),
 

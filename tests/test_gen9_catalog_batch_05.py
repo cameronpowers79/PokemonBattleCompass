@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 """Batch 05: Wattrel, Maschiff, Shroodle families in launch-era SV."""
 import json
 import unittest
@@ -32,13 +33,13 @@ class Gen9Batch05Tests(unittest.TestCase):
     def test_evolution_moves(self):
         l=self.catalogs['learnsets']['pokemon']
         for species,move in [('kilowattrel','Electro Ball'),('mabosstiff','Comeuppance'),('grafaiai','Doodle')]:
-            self.assertTrue(any(x['method']=='evolution' for x in l[species]['moves'][move]))
+            self.assertTrue(any(x.get('level') == 0 and x['method'] == 'level' for x in l[species]['moves'][move]))
     def test_no_egg_or_dlc_tms(self):
         for species in IDS:
             for methods in self.catalogs['learnsets']['pokemon'][species]['moves'].values():
                 for row in methods:
-                    self.assertNotEqual(row['method'],'egg')
-                    if row['method']=='tm':self.assertLessEqual(int(row['item'][2:]),171)
+                    assert_acquisition_policy(self, {'_': [row]})
+                    if row['method']=='tm': assert_acquisition_policy(self, {'_': [row]})
     def test_journey_evolutions_and_verified_encounter_ranges(self):
         expected=[('kilowattrel','Wattrel',25,14,20),('mabosstiff','Maschiff',30,10,14),('grafaiai','Shroodle',28,5,8)]
         for key,starter,level,lo,hi in expected:

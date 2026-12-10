@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json, unittest
 from pathlib import Path
 from engine.base_stats_registry import base_stats_for_id
@@ -24,8 +25,8 @@ class Batch26(unittest.TestCase):
    self.assertIn(base+'_sv',records)
    self.assertFalse(records[base+'_sv']['primary_acquisition']['traversal_verified'])
   for pid in IDS:
-   self.assertFalse(tracker[pid]['ready_for_recommendations'])
-   self.assertEqual(moves[pid]['moves'],{})
+   self.assertTrue(tracker[pid]['ready_for_recommendations'])
+   self.assertTrue(moves[pid]['moves'])
  def test_form_resolution(self):
   self.assertEqual(roots('indeedee-male'),'indeedee')
   self.assertEqual(roots('indeedee-female'),'indeedee')

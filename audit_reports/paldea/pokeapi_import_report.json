@@ -1,0 +1,1664 @@
+{
+  "populated": [
+    {
+      "key": "abomasnow",
+      "move_count": 64
+    },
+    {
+      "key": "alomomola",
+      "move_count": 53
+    },
+    {
+      "key": "altaria",
+      "move_count": 66
+    },
+    {
+      "key": "amoonguss",
+      "move_count": 40
+    },
+    {
+      "key": "ampharos",
+      "move_count": 62
+    },
+    {
+      "key": "annihilape",
+      "move_count": 78
+    },
+    {
+      "key": "appletun",
+      "move_count": 54
+    },
+    {
+      "key": "applin",
+      "move_count": 8
+    },
+    {
+      "key": "arboliva",
+      "move_count": 49
+    },
+    {
+      "key": "arcanine",
+      "move_count": 56
+    },
+    {
+      "key": "arctibax",
+      "move_count": 36
+    },
+    {
+      "key": "armarouge",
+      "move_count": 58
+    },
+    {
+      "key": "arrokuda",
+      "move_count": 38
+    },
+    {
+      "key": "avalugg",
+      "move_count": 48
+    },
+    {
+      "key": "axew",
+      "move_count": 56
+    },
+    {
+      "key": "azumarill",
+      "move_count": 64
+    },
+    {
+      "key": "azurill",
+      "move_count": 40
+    },
+    {
+      "key": "bagon",
+      "move_count": 48
+    },
+    {
+      "key": "banette",
+      "move_count": 59
+    },
+    {
+      "key": "barboach",
+      "move_count": 48
+    },
+    {
+      "key": "barraskewda",
+      "move_count": 40
+    },
+    {
+      "key": "basculin",
+      "move_count": 50
+    },
+    {
+      "key": "baxcalibur",
+      "move_count": 53
+    },
+    {
+      "key": "beartic",
+      "move_count": 77
+    },
+    {
+      "key": "bellibolt",
+      "move_count": 43
+    },
+    {
+      "key": "bergmite",
+      "move_count": 37
+    },
+    {
+      "key": "bisharp",
+      "move_count": 56
+    },
+    {
+      "key": "blissey",
+      "move_count": 79
+    },
+    {
+      "key": "bombirdier",
+      "move_count": 61
+    },
+    {
+      "key": "bonsly",
+      "move_count": 52
+    },
+    {
+      "key": "bounsweet",
+      "move_count": 40
+    },
+    {
+      "key": "brambleghast",
+      "move_count": 42
+    },
+    {
+      "key": "bramblin",
+      "move_count": 44
+    },
+    {
+      "key": "braviary",
+      "move_count": 50
+    },
+    {
+      "key": "breloom",
+      "move_count": 69
+    },
+    {
+      "key": "bronzong",
+      "move_count": 67
+    },
+    {
+      "key": "bronzor",
+      "move_count": 58
+    },
+    {
+      "key": "brute_bonnet",
+      "move_count": 51
+    },
+    {
+      "key": "bruxish",
+      "move_count": 52
+    },
+    {
+      "key": "buizel",
+      "move_count": 55
+    },
+    {
+      "key": "cacnea",
+      "move_count": 70
+    },
+    {
+      "key": "cacturne",
+      "move_count": 73
+    },
+    {
+      "key": "camerupt",
+      "move_count": 63
+    },
+    {
+      "key": "capsakid",
+      "move_count": 39
+    },
+    {
+      "key": "carkol",
+      "move_count": 49
+    },
+    {
+      "key": "ceruledge",
+      "move_count": 58
+    },
+    {
+      "key": "cetitan",
+      "move_count": 46
+    },
+    {
+      "key": "cetoddle",
+      "move_count": 48
+    },
+    {
+      "key": "chansey",
+      "move_count": 74
+    },
+    {
+      "key": "charcadet",
+      "move_count": 29
+    },
+    {
+      "key": "chewtle",
+      "move_count": 34
+    },
+    {
+      "key": "chi-yu",
+      "move_count": 46
+    },
+    {
+      "key": "chien-pao",
+      "move_count": 45
+    },
+    {
+      "key": "clauncher",
+      "move_count": 47
+    },
+    {
+      "key": "clawitzer",
+      "move_count": 52
+    },
+    {
+      "key": "clodsire",
+      "move_count": 58
+    },
+    {
+      "key": "cloyster",
+      "move_count": 49
+    },
+    {
+      "key": "coalossal",
+      "move_count": 57
+    },
+    {
+      "key": "combee",
+      "move_count": 10
+    },
+    {
+      "key": "copperajah",
+      "move_count": 52
+    },
+    {
+      "key": "corviknight",
+      "move_count": 54
+    },
+    {
+      "key": "corvisquire",
+      "move_count": 35
+    },
+    {
+      "key": "crabominable",
+      "move_count": 60
+    },
+    {
+      "key": "crabrawler",
+      "move_count": 53
+    },
+    {
+      "key": "croagunk",
+      "move_count": 70
+    },
+    {
+      "key": "crocalor",
+      "move_count": 44
+    },
+    {
+      "key": "cryogonal",
+      "move_count": 47
+    },
+    {
+      "key": "cubchoo",
+      "move_count": 59
+    },
+    {
+      "key": "cufant",
+      "move_count": 48
+    },
+    {
+      "key": "cyclizar",
+      "move_count": 56
+    },
+    {
+      "key": "dachsbun",
+      "move_count": 48
+    },
+    {
+      "key": "dedenne",
+      "move_count": 53
+    },
+    {
+      "key": "deerling",
+      "move_count": 45
+    },
+    {
+      "key": "deino",
+      "move_count": 46
+    },
+    {
+      "key": "delibird",
+      "move_count": 63
+    },
+    {
+      "key": "diglett",
+      "move_count": 52
+    },
+    {
+      "key": "ditto",
+      "move_count": 1
+    },
+    {
+      "key": "dolliv",
+      "move_count": 33
+    },
+    {
+      "key": "dondozo",
+      "move_count": 46
+    },
+    {
+      "key": "donphan",
+      "move_count": 63
+    },
+    {
+      "key": "dragalge",
+      "move_count": 53
+    },
+    {
+      "key": "dragapult",
+      "move_count": 59
+    },
+    {
+      "key": "dragonair",
+      "move_count": 49
+    },
+    {
+      "key": "dragonite",
+      "move_count": 82
+    },
+    {
+      "key": "drakloak",
+      "move_count": 51
+    },
+    {
+      "key": "dratini",
+      "move_count": 53
+    },
+    {
+      "key": "drednaw",
+      "move_count": 61
+    },
+    {
+      "key": "dreepy",
+      "move_count": 22
+    },
+    {
+      "key": "drifblim",
+      "move_count": 61
+    },
+    {
+      "key": "drifloon",
+      "move_count": 60
+    },
+    {
+      "key": "drowzee",
+      "move_count": 71
+    },
+    {
+      "key": "dudunsparce",
+      "move_count": 86
+    },
+    {
+      "key": "dugtrio",
+      "move_count": 52
+    },
+    {
+      "key": "dunsparce",
+      "move_count": 82
+    },
+    {
+      "key": "eelektrik",
+      "move_count": 43
+    },
+    {
+      "key": "eelektross",
+      "move_count": 70
+    },
+    {
+      "key": "eevee",
+      "move_count": 44
+    },
+    {
+      "key": "eiscue",
+      "move_count": 49
+    },
+    {
+      "key": "electrode",
+      "move_count": 46
+    },
+    {
+      "key": "espathra",
+      "move_count": 62
+    },
+    {
+      "key": "espeon",
+      "move_count": 67
+    },
+    {
+      "key": "falinks",
+      "move_count": 48
+    },
+    {
+      "key": "farigiraf",
+      "move_count": 74
+    },
+    {
+      "key": "fidough",
+      "move_count": 48
+    },
+    {
+      "key": "finizen",
+      "move_count": 44
+    },
+    {
+      "key": "finneon",
+      "move_count": 45
+    },
+    {
+      "key": "flaaffy",
+      "move_count": 48
+    },
+    {
+      "key": "flabebe",
+      "move_count": 45
+    },
+    {
+      "key": "flamigo",
+      "move_count": 54
+    },
+    {
+      "key": "flapple",
+      "move_count": 48
+    },
+    {
+      "key": "flareon",
+      "move_count": 57
+    },
+    {
+      "key": "fletchinder",
+      "move_count": 44
+    },
+    {
+      "key": "fletchling",
+      "move_count": 40
+    },
+    {
+      "key": "flittle",
+      "move_count": 45
+    },
+    {
+      "key": "floatzel",
+      "move_count": 58
+    },
+    {
+      "key": "floette",
+      "move_count": 46
+    },
+    {
+      "key": "floragato",
+      "move_count": 47
+    },
+    {
+      "key": "florges",
+      "move_count": 46
+    },
+    {
+      "key": "flutter_mane",
+      "move_count": 49
+    },
+    {
+      "key": "fomantis",
+      "move_count": 41
+    },
+    {
+      "key": "foongus",
+      "move_count": 39
+    },
+    {
+      "key": "forretress",
+      "move_count": 67
+    },
+    {
+      "key": "fraxure",
+      "move_count": 52
+    },
+    {
+      "key": "frigibax",
+      "move_count": 35
+    },
+    {
+      "key": "froslass",
+      "move_count": 64
+    },
+    {
+      "key": "frosmoth",
+      "move_count": 51
+    },
+    {
+      "key": "fuecoco",
+      "move_count": 45
+    },
+    {
+      "key": "gabite",
+      "move_count": 53
+    },
+    {
+      "key": "gallade",
+      "move_count": 108
+    },
+    {
+      "key": "garchomp",
+      "move_count": 62
+    },
+    {
+      "key": "gardevoir",
+      "move_count": 77
+    },
+    {
+      "key": "garganacl",
+      "move_count": 57
+    },
+    {
+      "key": "gastly",
+      "move_count": 61
+    },
+    {
+      "key": "gastrodon",
+      "move_count": 52
+    },
+    {
+      "key": "gengar",
+      "move_count": 74
+    },
+    {
+      "key": "gholdengo",
+      "move_count": 45
+    },
+    {
+      "key": "gible",
+      "move_count": 51
+    },
+    {
+      "key": "gimmighoul",
+      "move_count": 18
+    },
+    {
+      "key": "girafarig",
+      "move_count": 76
+    },
+    {
+      "key": "glaceon",
+      "move_count": 56
+    },
+    {
+      "key": "glalie",
+      "move_count": 50
+    },
+    {
+      "key": "glimmet",
+      "move_count": 41
+    },
+    {
+      "key": "glimmora",
+      "move_count": 47
+    },
+    {
+      "key": "gogoat",
+      "move_count": 55
+    },
+    {
+      "key": "golduck",
+      "move_count": 72
+    },
+    {
+      "key": "goodra",
+      "move_count": 61
+    },
+    {
+      "key": "goomy",
+      "move_count": 32
+    },
+    {
+      "key": "gothita",
+      "move_count": 55
+    },
+    {
+      "key": "gothitelle",
+      "move_count": 57
+    },
+    {
+      "key": "gothorita",
+      "move_count": 51
+    },
+    {
+      "key": "grafaiai",
+      "move_count": 56
+    },
+    {
+      "key": "great_tusk",
+      "move_count": 58
+    },
+    {
+      "key": "greavard",
+      "move_count": 52
+    },
+    {
+      "key": "greedent",
+      "move_count": 51
+    },
+    {
+      "key": "grimer",
+      "move_count": 63
+    },
+    {
+      "key": "grimmsnarl",
+      "move_count": 60
+    },
+    {
+      "key": "growlithe",
+      "move_count": 50
+    },
+    {
+      "key": "grumpig",
+      "move_count": 82
+    },
+    {
+      "key": "gulpin",
+      "move_count": 54
+    },
+    {
+      "key": "gumshoos",
+      "move_count": 58
+    },
+    {
+      "key": "gyarados",
+      "move_count": 63
+    },
+    {
+      "key": "happiny",
+      "move_count": 35
+    },
+    {
+      "key": "hariyama",
+      "move_count": 69
+    },
+    {
+      "key": "hatenna",
+      "move_count": 46
+    },
+    {
+      "key": "hatterene",
+      "move_count": 55
+    },
+    {
+      "key": "hattrem",
+      "move_count": 43
+    },
+    {
+      "key": "haunter",
+      "move_count": 63
+    },
+    {
+      "key": "hawlucha",
+      "move_count": 73
+    },
+    {
+      "key": "haxorus",
+      "move_count": 60
+    },
+    {
+      "key": "heracross",
+      "move_count": 69
+    },
+    {
+      "key": "hippopotas",
+      "move_count": 46
+    },
+    {
+      "key": "hippowdon",
+      "move_count": 48
+    },
+    {
+      "key": "honchkrow",
+      "move_count": 57
+    },
+    {
+      "key": "hoppip",
+      "move_count": 56
+    },
+    {
+      "key": "houndoom",
+      "move_count": 62
+    },
+    {
+      "key": "houndour",
+      "move_count": 62
+    },
+    {
+      "key": "houndstone",
+      "move_count": 50
+    },
+    {
+      "key": "hydreigon",
+      "move_count": 73
+    },
+    {
+      "key": "hypno",
+      "move_count": 74
+    },
+    {
+      "key": "igglybuff",
+      "move_count": 55
+    },
+    {
+      "key": "impidimp",
+      "move_count": 42
+    },
+    {
+      "key": "indeedee-female",
+      "move_count": 44
+    },
+    {
+      "key": "indeedee-male",
+      "move_count": 44
+    },
+    {
+      "key": "iron_bundle",
+      "move_count": 41
+    },
+    {
+      "key": "iron_hands",
+      "move_count": 56
+    },
+    {
+      "key": "iron_jugulis",
+      "move_count": 56
+    },
+    {
+      "key": "iron_moth",
+      "move_count": 52
+    },
+    {
+      "key": "iron_thorns",
+      "move_count": 76
+    },
+    {
+      "key": "iron_treads",
+      "move_count": 52
+    },
+    {
+      "key": "iron_valiant",
+      "move_count": 80
+    },
+    {
+      "key": "jigglypuff",
+      "move_count": 90
+    },
+    {
+      "key": "jolteon",
+      "move_count": 59
+    },
+    {
+      "key": "jumpluff",
+      "move_count": 54
+    },
+    {
+      "key": "kilowattrel",
+      "move_count": 47
+    },
+    {
+      "key": "kingambit",
+      "move_count": 58
+    },
+    {
+      "key": "kirlia",
+      "move_count": 64
+    },
+    {
+      "key": "klawf",
+      "move_count": 54
+    },
+    {
+      "key": "klefki",
+      "move_count": 45
+    },
+    {
+      "key": "komala",
+      "move_count": 59
+    },
+    {
+      "key": "koraidon",
+      "move_count": 72
+    },
+    {
+      "key": "kricketot",
+      "move_count": 8
+    },
+    {
+      "key": "kricketune",
+      "move_count": 46
+    },
+    {
+      "key": "krokorok",
+      "move_count": 62
+    },
+    {
+      "key": "krookodile",
+      "move_count": 73
+    },
+    {
+      "key": "larvesta",
+      "move_count": 45
+    },
+    {
+      "key": "larvitar",
+      "move_count": 53
+    },
+    {
+      "key": "leafeon",
+      "move_count": 59
+    },
+    {
+      "key": "lechonk",
+      "move_count": 42
+    },
+    {
+      "key": "lilligant",
+      "move_count": 44
+    },
+    {
+      "key": "litleo",
+      "move_count": 49
+    },
+    {
+      "key": "lokix",
+      "move_count": 50
+    },
+    {
+      "key": "lucario",
+      "move_count": 77
+    },
+    {
+      "key": "lumineon",
+      "move_count": 45
+    },
+    {
+      "key": "lurantis",
+      "move_count": 49
+    },
+    {
+      "key": "luvdisc",
+      "move_count": 40
+    },
+    {
+      "key": "luxio",
+      "move_count": 45
+    },
+    {
+      "key": "luxray",
+      "move_count": 51
+    },
+    {
+      "key": "lycanroc",
+      "move_count": 58
+    },
+    {
+      "key": "mabosstiff",
+      "move_count": 50
+    },
+    {
+      "key": "magikarp",
+      "move_count": 3
+    },
+    {
+      "key": "magnemite",
+      "move_count": 45
+    },
+    {
+      "key": "magneton",
+      "move_count": 46
+    },
+    {
+      "key": "magnezone",
+      "move_count": 54
+    },
+    {
+      "key": "makuhita",
+      "move_count": 66
+    },
+    {
+      "key": "mankey",
+      "move_count": 69
+    },
+    {
+      "key": "mareanie",
+      "move_count": 42
+    },
+    {
+      "key": "mareep",
+      "move_count": 41
+    },
+    {
+      "key": "marill",
+      "move_count": 61
+    },
+    {
+      "key": "maschiff",
+      "move_count": 43
+    },
+    {
+      "key": "masquerain",
+      "move_count": 61
+    },
+    {
+      "key": "maushold",
+      "move_count": 50
+    },
+    {
+      "key": "medicham",
+      "move_count": 72
+    },
+    {
+      "key": "meditite",
+      "move_count": 72
+    },
+    {
+      "key": "meowscarada",
+      "move_count": 72
+    },
+    {
+      "key": "meowth",
+      "move_count": 64
+    },
+    {
+      "key": "mimikyu",
+      "move_count": 60
+    },
+    {
+      "key": "miraidon",
+      "move_count": 56
+    },
+    {
+      "key": "misdreavus",
+      "move_count": 69
+    },
+    {
+      "key": "mismagius",
+      "move_count": 61
+    },
+    {
+      "key": "morgrem",
+      "move_count": 44
+    },
+    {
+      "key": "mudbray",
+      "move_count": 41
+    },
+    {
+      "key": "mudsdale",
+      "move_count": 47
+    },
+    {
+      "key": "muk",
+      "move_count": 69
+    },
+    {
+      "key": "murkrow",
+      "move_count": 61
+    },
+    {
+      "key": "nacli",
+      "move_count": 39
+    },
+    {
+      "key": "naclstack",
+      "move_count": 42
+    },
+    {
+      "key": "noibat",
+      "move_count": 52
+    },
+    {
+      "key": "noivern",
+      "move_count": 64
+    },
+    {
+      "key": "numel",
+      "move_count": 66
+    },
+    {
+      "key": "nymble",
+      "move_count": 31
+    },
+    {
+      "key": "oinkologne-female",
+      "move_count": 47
+    },
+    {
+      "key": "oinkologne-male",
+      "move_count": 47
+    },
+    {
+      "key": "oranguru",
+      "move_count": 62
+    },
+    {
+      "key": "oricorio",
+      "move_count": 46
+    },
+    {
+      "key": "orthworm",
+      "move_count": 44
+    },
+    {
+      "key": "pachirisu",
+      "move_count": 65
+    },
+    {
+      "key": "palafin",
+      "move_count": 62
+    },
+    {
+      "key": "palafin-hero",
+      "move_count": 62
+    },
+    {
+      "key": "palossand",
+      "move_count": 53
+    },
+    {
+      "key": "passimian",
+      "move_count": 63
+    },
+    {
+      "key": "pawmi",
+      "move_count": 49
+    },
+    {
+      "key": "pawmo",
+      "move_count": 53
+    },
+    {
+      "key": "pawmot",
+      "move_count": 71
+    },
+    {
+      "key": "pawniard",
+      "move_count": 54
+    },
+    {
+      "key": "pelipper",
+      "move_count": 55
+    },
+    {
+      "key": "persian",
+      "move_count": 64
+    },
+    {
+      "key": "petilil",
+      "move_count": 35
+    },
+    {
+      "key": "phanpy",
+      "move_count": 56
+    },
+    {
+      "key": "pichu",
+      "move_count": 45
+    },
+    {
+      "key": "pikachu",
+      "move_count": 59
+    },
+    {
+      "key": "pincurchin",
+      "move_count": 50
+    },
+    {
+      "key": "pineco",
+      "move_count": 54
+    },
+    {
+      "key": "polteageist",
+      "move_count": 47
+    },
+    {
+      "key": "primeape",
+      "move_count": 72
+    },
+    {
+      "key": "psyduck",
+      "move_count": 70
+    },
+    {
+      "key": "pupitar",
+      "move_count": 52
+    },
+    {
+      "key": "pyroar",
+      "move_count": 52
+    },
+    {
+      "key": "quaquaval",
+      "move_count": 65
+    },
+    {
+      "key": "quaxly",
+      "move_count": 41
+    },
+    {
+      "key": "quaxwell",
+      "move_count": 42
+    },
+    {
+      "key": "qwilfish",
+      "move_count": 70
+    },
+    {
+      "key": "rabsca",
+      "move_count": 68
+    },
+    {
+      "key": "raichu",
+      "move_count": 62
+    },
+    {
+      "key": "ralts",
+      "move_count": 68
+    },
+    {
+      "key": "rellor",
+      "move_count": 33
+    },
+    {
+      "key": "revavroom",
+      "move_count": 55
+    },
+    {
+      "key": "riolu",
+      "move_count": 60
+    },
+    {
+      "key": "roaring_moon",
+      "move_count": 68
+    },
+    {
+      "key": "rockruff",
+      "move_count": 48
+    },
+    {
+      "key": "rolycoly",
+      "move_count": 39
+    },
+    {
+      "key": "rookidee",
+      "move_count": 38
+    },
+    {
+      "key": "rotom",
+      "move_count": 44
+    },
+    {
+      "key": "rotom-fan",
+      "move_count": 45
+    },
+    {
+      "key": "rotom-frost",
+      "move_count": 45
+    },
+    {
+      "key": "rotom-heat",
+      "move_count": 45
+    },
+    {
+      "key": "rotom-mow",
+      "move_count": 45
+    },
+    {
+      "key": "rotom-wash",
+      "move_count": 45
+    },
+    {
+      "key": "rufflet",
+      "move_count": 45
+    },
+    {
+      "key": "sableye",
+      "move_count": 88
+    },
+    {
+      "key": "salamence",
+      "move_count": 61
+    },
+    {
+      "key": "salandit",
+      "move_count": 58
+    },
+    {
+      "key": "salazzle",
+      "move_count": 71
+    },
+    {
+      "key": "sandaconda",
+      "move_count": 48
+    },
+    {
+      "key": "sandile",
+      "move_count": 54
+    },
+    {
+      "key": "sandy_shocks",
+      "move_count": 54
+    },
+    {
+      "key": "sandygast",
+      "move_count": 55
+    },
+    {
+      "key": "sawsbuck",
+      "move_count": 53
+    },
+    {
+      "key": "scatterbug",
+      "move_count": 9
+    },
+    {
+      "key": "scizor",
+      "move_count": 60
+    },
+    {
+      "key": "scovillain",
+      "move_count": 47
+    },
+    {
+      "key": "scream_tail",
+      "move_count": 80
+    },
+    {
+      "key": "scyther",
+      "move_count": 53
+    },
+    {
+      "key": "seviper",
+      "move_count": 73
+    },
+    {
+      "key": "shelgon",
+      "move_count": 45
+    },
+    {
+      "key": "shellder",
+      "move_count": 42
+    },
+    {
+      "key": "shellos",
+      "move_count": 51
+    },
+    {
+      "key": "shinx",
+      "move_count": 51
+    },
+    {
+      "key": "shroodle",
+      "move_count": 53
+    },
+    {
+      "key": "shroomish",
+      "move_count": 41
+    },
+    {
+      "key": "shuppet",
+      "move_count": 53
+    },
+    {
+      "key": "silicobra",
+      "move_count": 39
+    },
+    {
+      "key": "sinistea",
+      "move_count": 41
+    },
+    {
+      "key": "skeledirge",
+      "move_count": 62
+    },
+    {
+      "key": "skiddo",
+      "move_count": 51
+    },
+    {
+      "key": "skiploom",
+      "move_count": 52
+    },
+    {
+      "key": "skrelp",
+      "move_count": 50
+    },
+    {
+      "key": "skuntank",
+      "move_count": 64
+    },
+    {
+      "key": "skwovet",
+      "move_count": 38
+    },
+    {
+      "key": "slaking",
+      "move_count": 89
+    },
+    {
+      "key": "slakoth",
+      "move_count": 63
+    },
+    {
+      "key": "sliggoo",
+      "move_count": 36
+    },
+    {
+      "key": "slither_wing",
+      "move_count": 57
+    },
+    {
+      "key": "slowbro",
+      "move_count": 78
+    },
+    {
+      "key": "slowking",
+      "move_count": 84
+    },
+    {
+      "key": "slowpoke",
+      "move_count": 65
+    },
+    {
+      "key": "smoliv",
+      "move_count": 36
+    },
+    {
+      "key": "sneasel",
+      "move_count": 69
+    },
+    {
+      "key": "snom",
+      "move_count": 17
+    },
+    {
+      "key": "snorunt",
+      "move_count": 43
+    },
+    {
+      "key": "snover",
+      "move_count": 49
+    },
+    {
+      "key": "spewpa",
+      "move_count": 7
+    },
+    {
+      "key": "spidops",
+      "move_count": 55
+    },
+    {
+      "key": "spiritomb",
+      "move_count": 54
+    },
+    {
+      "key": "spoink",
+      "move_count": 60
+    },
+    {
+      "key": "sprigatito",
+      "move_count": 46
+    },
+    {
+      "key": "squawkabilly-blue",
+      "move_count": 47
+    },
+    {
+      "key": "squawkabilly-green",
+      "move_count": 47
+    },
+    {
+      "key": "squawkabilly-white",
+      "move_count": 47
+    },
+    {
+      "key": "squawkabilly-yellow",
+      "move_count": 47
+    },
+    {
+      "key": "stantler",
+      "move_count": 68
+    },
+    {
+      "key": "staraptor",
+      "move_count": 40
+    },
+    {
+      "key": "staravia",
+      "move_count": 36
+    },
+    {
+      "key": "starly",
+      "move_count": 39
+    },
+    {
+      "key": "steenee",
+      "move_count": 43
+    },
+    {
+      "key": "stonjourner",
+      "move_count": 46
+    },
+    {
+      "key": "stunky",
+      "move_count": 62
+    },
+    {
+      "key": "sudowoodo",
+      "move_count": 66
+    },
+    {
+      "key": "sunflora",
+      "move_count": 45
+    },
+    {
+      "key": "sunkern",
+      "move_count": 38
+    },
+    {
+      "key": "surskit",
+      "move_count": 49
+    },
+    {
+      "key": "swablu",
+      "move_count": 50
+    },
+    {
+      "key": "swalot",
+      "move_count": 59
+    },
+    {
+      "key": "sylveon",
+      "move_count": 54
+    },
+    {
+      "key": "tadbulb",
+      "move_count": 40
+    },
+    {
+      "key": "talonflame",
+      "move_count": 49
+    },
+    {
+      "key": "tandemaus",
+      "move_count": 49
+    },
+    {
+      "key": "tarountula",
+      "move_count": 44
+    },
+    {
+      "key": "tatsugiri",
+      "move_count": 36
+    },
+    {
+      "key": "tauros_paldea_aqua",
+      "move_count": 54
+    },
+    {
+      "key": "tauros_paldea_blaze",
+      "move_count": 55
+    },
+    {
+      "key": "tauros_paldea_combat",
+      "move_count": 50
+    },
+    {
+      "key": "teddiursa",
+      "move_count": 64
+    },
+    {
+      "key": "ting-lu",
+      "move_count": 46
+    },
+    {
+      "key": "tinkatink",
+      "move_count": 46
+    },
+    {
+      "key": "tinkaton",
+      "move_count": 49
+    },
+    {
+      "key": "tinkatuff",
+      "move_count": 44
+    },
+    {
+      "key": "toedscool",
+      "move_count": 58
+    },
+    {
+      "key": "toedscruel",
+      "move_count": 56
+    },
+    {
+      "key": "torkoal",
+      "move_count": 60
+    },
+    {
+      "key": "toxapex",
+      "move_count": 45
+    },
+    {
+      "key": "toxel",
+      "move_count": 17
+    },
+    {
+      "key": "toxicroak",
+      "move_count": 69
+    },
+    {
+      "key": "toxtricity",
+      "move_count": 73
+    },
+    {
+      "key": "toxtricity-low-key",
+      "move_count": 73
+    },
+    {
+      "key": "tropius",
+      "move_count": 62
+    },
+    {
+      "key": "tsareena",
+      "move_count": 55
+    },
+    {
+      "key": "tynamo",
+      "move_count": 7
+    },
+    {
+      "key": "tyranitar",
+      "move_count": 86
+    },
+    {
+      "key": "umbreon",
+      "move_count": 63
+    },
+    {
+      "key": "ursaring",
+      "move_count": 65
+    },
+    {
+      "key": "vaporeon",
+      "move_count": 58
+    },
+    {
+      "key": "varoom",
+      "move_count": 47
+    },
+    {
+      "key": "veluza",
+      "move_count": 48
+    },
+    {
+      "key": "venomoth",
+      "move_count": 53
+    },
+    {
+      "key": "venonat",
+      "move_count": 47
+    },
+    {
+      "key": "vespiquen",
+      "move_count": 58
+    },
+    {
+      "key": "vigoroth",
+      "move_count": 75
+    },
+    {
+      "key": "vivillon",
+      "move_count": 42
+    },
+    {
+      "key": "volcarona",
+      "move_count": 56
+    },
+    {
+      "key": "voltorb",
+      "move_count": 41
+    },
+    {
+      "key": "wattrel",
+      "move_count": 46
+    },
+    {
+      "key": "weavile",
+      "move_count": 71
+    },
+    {
+      "key": "whiscash",
+      "move_count": 56
+    },
+    {
+      "key": "wigglytuff",
+      "move_count": 94
+    },
+    {
+      "key": "wiglett",
+      "move_count": 39
+    },
+    {
+      "key": "wingull",
+      "move_count": 49
+    },
+    {
+      "key": "wo-chien",
+      "move_count": 52
+    },
+    {
+      "key": "wooper-paldea",
+      "move_count": 59
+    },
+    {
+      "key": "wugtrio",
+      "move_count": 41
+    },
+    {
+      "key": "yungoos",
+      "move_count": 45
+    },
+    {
+      "key": "zangoose",
+      "move_count": 84
+    },
+    {
+      "key": "zoroark",
+      "move_count": 65
+    },
+    {
+      "key": "zorua",
+      "move_count": 57
+    },
+    {
+      "key": "zweilous",
+      "move_count": 46
+    }
+  ],
+  "unresolved_pokemon": [],
+  "unresolved_moves": [],
+  "unresolved_methods": [],
+  "missing_machine_numbers": []
+}

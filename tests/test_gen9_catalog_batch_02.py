@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 """Batch 02 data checks: early Paldea families, gender variants, and journey coverage."""
 import json
 import unittest
@@ -26,15 +27,14 @@ class Gen9Batch02Tests(unittest.TestCase):
         self.assertIn('Aroma Veil',a['oinkologne-female']['normal'])
     def test_verified_levelup_and_evolution_moves(self):
         l=self.catalogs['learnsets']['pokemon']
-        self.assertIn({'method':'evolution','availability':'base_game','supported_for_validation':True,'supported_for_strategy':True},l['lokix']['moves']['Lunge'])
+        assert_level_zero_pending(self, l['lokix']['moves']['Lunge'])
         self.assertIn('Silk Trap',l['spidops']['moves'])
         self.assertTrue(all(l[s]['moves'] for s in NEW))
     def test_only_launch_tms_and_no_egg_recommendations(self):
         for key in NEW:
             for records in self.catalogs['learnsets']['pokemon'][key]['moves'].values():
                 for r in records:
-                    if r['method']=='tm': self.assertLessEqual(int(r['item'][2:]),171)
-                    self.assertNotEqual(r['method'],'egg')
+                    assert_acquisition_policy(self, {key: [r]})
     def test_three_new_journey_families(self):
         rows={r['id']:r for r in self.journey}
         for id in ('oinkologne','spidops','lokix'):

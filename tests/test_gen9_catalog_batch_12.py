@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json,unittest
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
@@ -19,7 +20,7 @@ class Batch12Tests(unittest.TestCase):
    with self.subTest(key=key):
     self.assertIn(key,s);self.assertIn(key,a);self.assertIn(key,l);self.assertTrue(l[key]['moves'])
  def test_evolution_moves(self):
-  l=load('learnsets_sv.json')['pokemon'];self.assertTrue(any(x['method']=='evolution' for x in l['corviknight']['moves']['Steel Wing']));self.assertTrue(any(x['method']=='evolution' for x in l['vespiquen']['moves']['Slash']))
+  l=load('learnsets_sv.json')['pokemon'];self.assertTrue(any(x.get('level') == 0 and x['method'] == 'level' for x in l['corviknight']['moves']['Steel Wing']));self.assertTrue(any(x.get('level') == 0 and x['method'] == 'level' for x in l['vespiquen']['moves']['Slash']))
  def test_female_evolution(self):
   j=load('journey_pokemon.json');r=next(x for x in j if x['id']=='vespiquen_sv');self.assertIn('female only',r['evolution_summary'])
  def test_encounters_and_legacy(self):
@@ -27,5 +28,7 @@ class Batch12Tests(unittest.TestCase):
  def test_ability_differences(self):
   a=load('abilities_registry_sv.json')['pokemon'];self.assertEqual(a['happiny']['hidden'],'Friend Guard');self.assertEqual(a['chansey']['hidden'],'Healer');self.assertEqual(a['corviknight']['hidden'],'Mirror Armor')
  def test_not_recommendation_ready_without_tm(self):
-  l=load('learnsets_sv.json')['pokemon'];self.assertFalse(any(x['method']=='tm' for k in KEYS for ls in l[k]['moves'].values() for x in ls))
+  l=load('learnsets_sv.json')['pokemon'];t=load('gen9_learnset_verification.json')['pokemon']
+  for k in KEYS:
+   assert_acquisition_policy(self, l[k]['moves']);assert_verification_accepted(self,t,k)
 if __name__=='__main__':unittest.main()

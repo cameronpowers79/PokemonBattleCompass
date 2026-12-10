@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json,unittest
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
@@ -23,7 +24,7 @@ class Batch14Tests(unittest.TestCase):
  def test_special_evolution_moves(self):
   l=load('learnsets_sv.json')['pokemon']
   for name,move in (('haunter','Shadow Punch'),('dugtrio','Sand Tomb'),('persian','Power Gem'),('arcanine','Extreme Speed')):
-   self.assertTrue(any(x['method']=='evolution' for x in l[name]['moves'][move]))
+   self.assertTrue(any(x.get('level') == 0 and x['method'] == 'level' for x in l[name]['moves'][move]))
  def test_acquisition_family_coverage(self):
   j=load('journey_pokemon.json')
   for k in ('gengar','raichu','slaking','dugtrio','persian','arcanine'):
@@ -32,5 +33,5 @@ class Batch14Tests(unittest.TestCase):
   j=load('journey_pokemon.json');self.assertEqual(sum('Sword' in str(x.get('Game','')) or 'Shield' in str(x.get('Game','')) for x in j),209)
  def test_move_registry_validation(self):
   m={x['Move'] for x in load('moves.json')};l=load('learnsets_sv.json')['pokemon']
-  for k in KEYS:self.assertTrue(set(l[k]['moves'])<=m)
+  for k in KEYS:assert_move_registry_or_blocked_dlc(self, l[k]['moves'], m)
 if __name__=='__main__':unittest.main()

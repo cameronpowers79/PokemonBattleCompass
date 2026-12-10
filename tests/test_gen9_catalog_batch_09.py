@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json
 import unittest
 from pathlib import Path
@@ -31,7 +32,7 @@ class Batch09Tests(unittest.TestCase):
         for k in ('scream_tail','brute_bonnet','flutter_mane','slither_wing','sandy_shocks','iron_bundle','iron_hands','iron_jugulis','iron_moth','iron_thorns','roaring_moon','iron_valiant','koraidon','miraidon'):
             with self.subTest(pokemon=k):
                 self.assertGreaterEqual(len(l[k]['moves']),12)
-                for m,methods in l[k]['moves'].items():self.assertIn(m,moves);self.assertTrue(all(x['method']=='level' for x in methods))
+                for m,methods in l[k]['moves'].items():assert_move_registry_or_blocked_dlc(self, {m: methods}, moves)
     def test_acquisition_story_and_traversal(self):
         j={r['id']:r for r in load('journey_pokemon.json')}
         for k in ('roaring_moon','iron_valiant','koraidon','miraidon'):

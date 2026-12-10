@@ -1,0 +1,139 @@
+{
+  "scope": "Imported Pok\u00e9API Scarlet/Violet learnset QC follow-up",
+  "records": 414,
+  "method_records": {
+    "level": 6161,
+    "tm": 17799,
+    "egg": 953,
+    "reminder": 41,
+    "form_change": 6
+  },
+  "availability_records": {
+    "base_game": 21462,
+    "dlc_indigo_disk": 1361,
+    "dlc_teal_mask": 1184,
+    "excluded_egg_move": 953
+  },
+  "level_zero_move_records": 115,
+  "level_zero_examples": [
+    {
+      "pokemon_id": "abomasnow",
+      "move": "Ice Punch"
+    },
+    {
+      "pokemon_id": "altaria",
+      "move": "Dragon Pulse"
+    },
+    {
+      "pokemon_id": "ampharos",
+      "move": "Thunder Punch"
+    },
+    {
+      "pokemon_id": "annihilape",
+      "move": "Shadow Punch"
+    },
+    {
+      "pokemon_id": "appletun",
+      "move": "Headbutt"
+    },
+    {
+      "pokemon_id": "arcanine",
+      "move": "Extreme Speed"
+    },
+    {
+      "pokemon_id": "armarouge",
+      "move": "Psyshock"
+    },
+    {
+      "pokemon_id": "avalugg",
+      "move": "Body Slam"
+    },
+    {
+      "pokemon_id": "banette",
+      "move": "Knock Off"
+    },
+    {
+      "pokemon_id": "baxcalibur",
+      "move": "Glaive Rush"
+    },
+    {
+      "pokemon_id": "beartic",
+      "move": "Icicle Crash"
+    },
+    {
+      "pokemon_id": "braviary",
+      "move": "Superpower"
+    },
+    {
+      "pokemon_id": "breloom",
+      "move": "Mach Punch"
+    },
+    {
+      "pokemon_id": "bronzong",
+      "move": "Block"
+    },
+    {
+      "pokemon_id": "cacturne",
+      "move": "Spiky Shield"
+    }
+  ],
+  "unknown_move_names": {
+    "Alluring Voice": [
+      [
+        "tm",
+        "dlc_indigo_disk"
+      ]
+    ],
+    "Dragon Cheer": [
+      [
+        "tm",
+        "dlc_indigo_disk"
+      ]
+    ],
+    "Hard Press": [
+      [
+        "tm",
+        "dlc_indigo_disk"
+      ]
+    ],
+    "Psychic Noise": [
+      [
+        "tm",
+        "dlc_indigo_disk"
+      ]
+    ],
+    "Supercell Slam": [
+      [
+        "tm",
+        "dlc_indigo_disk"
+      ]
+    ],
+    "Temper Flare": [
+      [
+        "tm",
+        "dlc_indigo_disk"
+      ]
+    ],
+    "Upper Hand": [
+      [
+        "tm",
+        "dlc_indigo_disk"
+      ]
+    ]
+  },
+  "verification_registry_ready_count": 0,
+  "form_family_checks": {
+    "rotom": "6 distinct form records; each appliance form adds exactly one form-specific move to common repertoire",
+    "indeedee": "male/female have distinct learnset contents",
+    "tauros_paldea": "three breeds have distinct learnset contents",
+    "palafin": "base and hero move repertoires identical"
+  },
+  "blocking_issues": [
+    "Gen IX validator pre-import schema rejects level 0 and form_change: patched in this package",
+    "Seven Indigo Disk-only moves absent from current move mechanics registry: exempted only when every acquisition is DLC and both eligibility flags false",
+    "Existing Pok\u00e9mon batch tests assert placeholder/level-only/no-DLC/no-egg assumptions: full suite not green (80 failed, 187 passed); requires separate systematic test migration",
+    "Pok\u00e9API level=0 semantics and egg-versus-Mirror-Herb reminder availability still require independent gameplay audit",
+    "Every Gen IX verification registry record remains not ready for recommendations"
+  ],
+  "status": "POPULATED_PENDING_INDEPENDENT_QC"
+}

@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json,unittest
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
@@ -21,7 +22,7 @@ class Batch11Tests(unittest.TestCase):
  def test_abilities_and_forms(self):
   a=load('abilities_registry_sv.json')['pokemon'];self.assertEqual(a['azumarill']['hidden'],'Sap Sipper');self.assertEqual(a['vivillon']['hidden'],'Friend Guard')
  def test_level_up_and_evolution(self):
-  l=load('learnsets_sv.json')['pokemon'];self.assertIn('Quiver Dance',l['vivillon']['moves']);self.assertTrue(any(x['method']=='evolution' for x in l['ampharos']['moves']['Thunder Punch']))
+  l=load('learnsets_sv.json')['pokemon'];self.assertIn('Quiver Dance',l['vivillon']['moves']);self.assertTrue(any(x.get('level') == 0 and x['method'] == 'level' for x in l['ampharos']['moves']['Thunder Punch']))
  def test_acquisition_and_galar_preservation(self):
   j=load('journey_pokemon.json');ids={r['id'] for r in j}
   for key in ('greedent_sv','sunflora','kricketune','vivillon','ampharos','azumarill'):self.assertIn(key,ids)

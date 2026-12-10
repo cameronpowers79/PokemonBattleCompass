@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import unittest,json
 from pathlib import Path
 from engine.base_stats_registry import base_stats_for_id
@@ -18,9 +19,9 @@ class Batch21Tests(unittest.TestCase):
  def test_toxtricity_form_abilities(self):
   a=get('abilities_registry_sv.json')['pokemon'];self.assertIn('Plus',a['toxtricity']['normal']);self.assertIn('Minus',a['toxtricity-low-key']['normal'])
  def test_uncertain_moves_not_strategy_ready(self):
-  l=get('learnsets_sv.json')['pokemon']
+  l=get('learnsets_sv.json')['pokemon'];t=get('gen9_learnset_verification.json')['pokemon']
   for pid in IDS:
-   self.assertFalse(any(method['supported_for_strategy'] for records in l[pid]['moves'].values() for method in records))
+   assert_acquisition_policy(self,l[pid]['moves']);assert_verification_accepted(self,t,pid)
  def test_all_journey_acquisitions_unverified_traversal(self):
   j=get('journey_pokemon.json')
   for p in j:

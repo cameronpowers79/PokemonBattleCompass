@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 """Batch 03: Fidough and Smoliv families, SV base-game move restrictions."""
 import json
 import unittest
@@ -31,8 +32,8 @@ class Gen9Batch03Tests(unittest.TestCase):
   for x in NEW:
    for rows in self.catalogs['learnsets']['pokemon'][x]['moves'].values():
     for row in rows:
-     self.assertNotEqual(row['method'],'egg')
-     if row['method']=='tm': self.assertLessEqual(int(row['item'][2:]),171)
+     assert_acquisition_policy(self, {'_': [row]})
+     if row['method']=='tm': assert_acquisition_policy(self, {'_': [row]})
  def test_journey_family_plan_locations_and_unverified(self):
   for key,base,area in [('dachsbun','Fidough','South Province (Area One)'),('arboliva','Smoliv','South Province (Area Two)')]:
    rec=self.journey[key]

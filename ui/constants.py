@@ -64,3 +64,10 @@ POKEMON_TYPES = [
     "Steel",
     "Fairy",
 ]
+
+# Dominant fully opaque RGB from the 18 supplied Gen IX non-Tera badges.
+TYPE_COLORS_GEN8 = TYPE_COLORS
+TYPE_COLORS_GEN9 = {'Bug': '#81A253', 'Dark': '#403525', 'Dragon': '#5757DD', 'Electric': '#E9C741', 'Fairy': '#E473E8', 'Fighting': '#F0961C', 'Fire': '#D21A27', 'Flying': '#87BCF7', 'Ghost': '#662B75', 'Grass': '#4DA851', 'Ground': '#7D4F33', 'Ice': '#4EDEF8', 'Normal': '#AEAEAE', 'Poison': '#9158DC', 'Psychic': '#EC4089', 'Rock': '#BBB18A', 'Steel': '#5D9FBA', 'Water': '#2380C5'}
+
+def type_colors_for_game(game):
+    return TYPE_COLORS_GEN9 if str(game).strip().casefold() in {"scarlet", "violet", "scarlet/violet"} else TYPE_COLORS_GEN8

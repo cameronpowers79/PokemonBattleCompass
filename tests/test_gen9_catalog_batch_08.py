@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 """Batch 08 — new evolutions, ruins, pseudo-legendary, and version-exclusive Titan species."""
 import json, unittest
 from pathlib import Path
@@ -45,6 +46,6 @@ class Batch08(unittest.TestCase):
   for k in IDS:
    for methods in self.data['learnsets']['pokemon'][k]['moves'].values():
     for method in methods:
-     self.assertNotEqual(method['method'],'egg')
-     if method['method']=='tm':self.assertLessEqual(int(method['item'][2:]),171)
+     assert_acquisition_policy(self, {'_': [method]})
+     if method['method']=='tm': assert_acquisition_policy(self, {'_': [method]})
 if __name__=='__main__':unittest.main()

@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 """Batch 04: Squawkabilly plumages and Tadbulb/Bellibolt base SV data."""
 import json
 import unittest
@@ -38,9 +39,8 @@ class Gen9Batch04Tests(unittest.TestCase):
         for key in IDS:
             for methods in self.catalogs['learnsets']['pokemon'][key]['moves'].values():
                 for row in methods:
-                    self.assertNotEqual(row['method'], 'egg')
-                    if row['method']=='tm':
-                        self.assertLessEqual(int(row['item'][2:]),171)
+                    assert_acquisition_policy(self, {'_': [row]})
+                    if row['method']=='tm': assert_acquisition_policy(self, {'_': [row]})
 
     def test_forms_and_thunder_stone_acquisition(self):
         for color in FORMS:

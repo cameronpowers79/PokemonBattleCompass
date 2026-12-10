@@ -124,6 +124,7 @@ def team_coverage(
     *,
     planned_moves: Mapping[Any, Sequence[str]] | None = None,
     weather: str | None = None,
+    gen9: bool = False,
 ) -> dict[str, Any]:
     """Return 18-type defensive and offensive coverage ready for UI consumption.
 
@@ -195,6 +196,7 @@ def team_coverage(
             # ability-bypassing effects, or battle-specific exceptions.
             ability_immune = (
                 ability_name in IMMUNITY_ABILITIES.get(attack_type, frozenset())
+                or (gen9 and (attack_type, ability_name) in {("Ground", "earth eater"), ("Fire", "well-baked body")})
                 or (ability_name == "wonder guard" and base <= 1.0)
             )
             effective = 0.0 if ability_immune else base

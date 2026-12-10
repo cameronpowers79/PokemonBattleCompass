@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json,unittest
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
@@ -21,7 +22,7 @@ class Batch13Tests(unittest.TestCase):
  def test_gen9_ability_change(self):
   a=load('abilities_registry_sv.json')['pokemon'];self.assertIn('Sharpness',a['gallade']['normal'])
  def test_evolution_moves(self):
-  l=load('learnsets_sv.json')['pokemon'];self.assertTrue(any(x['method']=='evolution' for x in l['gallade']['moves']['Slash']))
+  l=load('learnsets_sv.json')['pokemon'];self.assertTrue(any(x.get('level') == 0 and x['method'] == 'level' for x in l['gallade']['moves']['Slash']))
  def test_gallade_male_requirement(self):
   r=next(j for j in load('journey_pokemon.json')[209:] if j['pokemon']=='Gallade');self.assertIn('male only',r['evolution_summary'])
  def test_unverified_traversal(self):

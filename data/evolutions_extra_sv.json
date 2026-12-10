@@ -1,0 +1,2642 @@
+{
+  "scope": "Supplemental tracker evolution information; not Journey acquisition or battle data",
+  "sources": [
+    "data/evolutions.json",
+    "https://www.serebii.net/scarletviolet/evolution.shtml",
+    "https://bulbapedia.bulbagarden.net/wiki/Evolution_methods"
+  ],
+  "pokemon": {
+    "Aipom": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Ambipom",
+          "method": "special",
+          "condition": "Level up knowing Double Hit",
+          "from": "Aipom"
+        }
+      ]
+    },
+    "Alcremie": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Alolan Diglett": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Alolan Dugtrio",
+          "method": "level",
+          "level": 26,
+          "from": "Alolan Diglett"
+        }
+      ]
+    },
+    "Alolan Dugtrio": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Alolan Exeggutor": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Alolan Geodude": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Alolan Graveler",
+          "method": "level",
+          "level": 25,
+          "from": "Alolan Geodude"
+        }
+      ]
+    },
+    "Alolan Golem": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Alolan Graveler": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Alolan Golem",
+          "method": "special",
+          "condition": "Trade",
+          "from": "Alolan Graveler"
+        }
+      ]
+    },
+    "Alolan Grimer": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Alolan Muk",
+          "method": "level",
+          "level": 38,
+          "from": "Alolan Grimer"
+        }
+      ]
+    },
+    "Alolan Meowth": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Alolan Persian",
+          "method": "special",
+          "condition": "Level up with high friendship",
+          "from": "Alolan Meowth"
+        }
+      ]
+    },
+    "Alolan Muk": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Alolan Ninetales": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Alolan Persian": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Alolan Raichu": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Alolan Sandshrew": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Alolan Sandslash",
+          "method": "special",
+          "condition": "Use an Ice Stone",
+          "from": "Alolan Sandshrew"
+        }
+      ]
+    },
+    "Alolan Sandslash": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Alolan Vulpix": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Alolan Ninetales",
+          "method": "special",
+          "condition": "Use an Ice Stone",
+          "from": "Alolan Vulpix"
+        }
+      ]
+    },
+    "Ambipom": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Araquanid": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Arbok": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Arceus": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Archaludon": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Ariados": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Azelf": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Basculegion": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Bastiodon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Bayleef": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Meganium",
+          "method": "level",
+          "level": 32,
+          "from": "Bayleef"
+        }
+      ]
+    },
+    "Beldum": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Metang",
+          "method": "level",
+          "level": 20,
+          "from": "Beldum"
+        }
+      ]
+    },
+    "Bellossom": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Bellsprout": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Weepinbell",
+          "method": "level",
+          "level": 21,
+          "from": "Bellsprout"
+        }
+      ]
+    },
+    "Blastoise": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Blaziken": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Blitzle": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Zebstrika",
+          "method": "level",
+          "level": 27,
+          "from": "Blitzle"
+        }
+      ]
+    },
+    "Braixen": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Delphox",
+          "method": "level",
+          "level": 36,
+          "from": "Braixen"
+        }
+      ]
+    },
+    "Brionne": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Primarina",
+          "method": "level",
+          "level": 34,
+          "from": "Brionne"
+        }
+      ]
+    },
+    "Bulbasaur": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Ivysaur",
+          "method": "level",
+          "level": 16,
+          "from": "Bulbasaur"
+        }
+      ]
+    },
+    "Calyrex": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Carbink": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Chandelure": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Charizard": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Charjabug": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Vikavolt",
+          "method": "special",
+          "condition": "Use a Thunder Stone",
+          "from": "Charjabug"
+        }
+      ]
+    },
+    "Charmander": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Charmeleon",
+          "method": "level",
+          "level": 16,
+          "from": "Charmander"
+        }
+      ]
+    },
+    "Charmeleon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Charizard",
+          "method": "level",
+          "level": 36,
+          "from": "Charmeleon"
+        }
+      ]
+    },
+    "Chesnaught": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Chespin": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Quilladin",
+          "method": "level",
+          "level": 16,
+          "from": "Chespin"
+        }
+      ]
+    },
+    "Chikorita": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Bayleef",
+          "method": "level",
+          "level": 16,
+          "from": "Chikorita"
+        }
+      ]
+    },
+    "Chimchar": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Monferno",
+          "method": "level",
+          "level": 14,
+          "from": "Chimchar"
+        }
+      ]
+    },
+    "Chimecho": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Chinchou": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Lanturn",
+          "method": "level",
+          "level": 27,
+          "from": "Chinchou"
+        }
+      ]
+    },
+    "Chingling": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Chimecho",
+          "method": "special",
+          "condition": "Level up with high friendship at night",
+          "from": "Chingling"
+        }
+      ]
+    },
+    "Cinccino": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Cinderace": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Clefable": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Clefairy": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Clefable",
+          "method": "special",
+          "condition": "Use a Moon Stone",
+          "from": "Clefairy"
+        }
+      ]
+    },
+    "Cleffa": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Clefairy",
+          "method": "special",
+          "condition": "Level up with high friendship",
+          "from": "Cleffa"
+        }
+      ]
+    },
+    "Cobalion": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Combusken": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Blaziken",
+          "method": "level",
+          "level": 36,
+          "from": "Combusken"
+        }
+      ]
+    },
+    "Comfey": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Conkeldurr": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Corphish": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Crawdaunt",
+          "method": "level",
+          "level": 30,
+          "from": "Corphish"
+        }
+      ]
+    },
+    "Cosmoem": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Lunala",
+          "method": "special",
+          "condition": "Level up at Lv. 53 or higher at night",
+          "from": "Cosmoem"
+        },
+        {
+          "to": "Solgaleo",
+          "method": "special",
+          "condition": "Level up at Lv. 53 or higher during the day",
+          "from": "Cosmoem"
+        }
+      ]
+    },
+    "Cosmog": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Cosmoem",
+          "method": "level",
+          "level": 43,
+          "from": "Cosmog"
+        }
+      ]
+    },
+    "Cottonee": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Whimsicott",
+          "method": "special",
+          "condition": "Use a Sun Stone",
+          "from": "Cottonee"
+        }
+      ]
+    },
+    "Cramorant": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Cranidos": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Rampardos",
+          "method": "level",
+          "level": 30,
+          "from": "Cranidos"
+        }
+      ]
+    },
+    "Crawdaunt": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Cresselia": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Croconaw": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Feraligatr",
+          "method": "level",
+          "level": 30,
+          "from": "Croconaw"
+        }
+      ]
+    },
+    "Cutiefly": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Ribombee",
+          "method": "level",
+          "level": 25,
+          "from": "Cutiefly"
+        }
+      ]
+    },
+    "Cyndaquil": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Quilava",
+          "method": "level",
+          "level": 14,
+          "from": "Cyndaquil"
+        }
+      ]
+    },
+    "Darkrai": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Dartrix": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Decidueye",
+          "method": "level",
+          "level": 34,
+          "from": "Dartrix"
+        }
+      ]
+    },
+    "Decidueye": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Delphox": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Deoxys": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Dewgong": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Dewott": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Samurott",
+          "method": "level",
+          "level": 36,
+          "from": "Dewott"
+        }
+      ]
+    },
+    "Dewpider": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Araquanid",
+          "method": "level",
+          "level": 22,
+          "from": "Dewpider"
+        }
+      ]
+    },
+    "Dialga": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Diancie": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Dipplin": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Hydrapple",
+          "method": "special",
+          "condition": "Level up knowing Dragon Cheer (DLC TM)",
+          "from": "Dipplin"
+        }
+      ]
+    },
+    "Dodrio": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Doduo": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Dodrio",
+          "method": "level",
+          "level": 31,
+          "from": "Doduo"
+        }
+      ]
+    },
+    "Drilbur": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Excadrill",
+          "method": "level",
+          "level": 31,
+          "from": "Drilbur"
+        }
+      ]
+    },
+    "Drizzile": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Inteleon",
+          "method": "level",
+          "level": 35,
+          "from": "Drizzile"
+        }
+      ]
+    },
+    "Ducklett": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Swanna",
+          "method": "level",
+          "level": 35,
+          "from": "Ducklett"
+        }
+      ]
+    },
+    "Duosion": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Reuniclus",
+          "method": "level",
+          "level": 41,
+          "from": "Duosion"
+        }
+      ]
+    },
+    "Duraludon": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Archaludon",
+          "method": "special",
+          "condition": "Use a Metal Alloy (DLC item)",
+          "from": "Duraludon"
+        }
+      ]
+    },
+    "Dusclops": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Dusknoir",
+          "method": "special",
+          "condition": "Trade while holding a Reaper Cloth",
+          "from": "Dusclops"
+        }
+      ]
+    },
+    "Dusknoir": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Duskull": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Dusclops",
+          "method": "level",
+          "level": 37,
+          "from": "Duskull"
+        }
+      ]
+    },
+    "Ekans": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Arbok",
+          "method": "level",
+          "level": 22,
+          "from": "Ekans"
+        }
+      ]
+    },
+    "Electabuzz": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Electivire",
+          "method": "special",
+          "condition": "Trade while holding a Electirizer",
+          "from": "Electabuzz"
+        }
+      ]
+    },
+    "Electivire": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Elekid": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Emboar": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Empoleon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Enamorus": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Entei": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Espurr": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Meowstic",
+          "method": "level",
+          "level": 25,
+          "from": "Espurr"
+        }
+      ]
+    },
+    "Eternatus": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Excadrill": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Exeggcute": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Exeggutor",
+          "method": "special",
+          "condition": "Use a Leaf Stone",
+          "from": "Exeggcute"
+        }
+      ]
+    },
+    "Exeggutor": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Feebas": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Milotic",
+          "method": "special",
+          "condition": "Trade while holding a Prism Scale",
+          "from": "Feebas"
+        }
+      ]
+    },
+    "Fennekin": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Braixen",
+          "method": "level",
+          "level": 16,
+          "from": "Fennekin"
+        }
+      ]
+    },
+    "Feraligatr": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Fezandipiti": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Flygon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Froakie": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Frogadier",
+          "method": "level",
+          "level": 16,
+          "from": "Froakie"
+        }
+      ]
+    },
+    "Frogadier": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Greninja",
+          "method": "level",
+          "level": 36,
+          "from": "Frogadier"
+        }
+      ]
+    },
+    "Furret": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Galarian Articuno": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Galarian Meowth": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Perrserker",
+          "method": "level",
+          "level": 28,
+          "from": "Galarian Meowth"
+        }
+      ]
+    },
+    "Galarian Moltres": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Galarian Slowbro": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Galarian Slowking": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Galarian Slowpoke": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Galarian Slowbro",
+          "method": "special",
+          "condition": "Use a Galarica Cuff (DLC item)",
+          "from": "Galarian Slowpoke"
+        },
+        {
+          "to": "Galarian Slowking",
+          "method": "special",
+          "condition": "Use a Galarica Wreath (DLC item)",
+          "from": "Galarian Slowpoke"
+        }
+      ]
+    },
+    "Galarian Weezing": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Galarian Zapdos": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Galvantula": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Geodude": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Graveler",
+          "method": "level",
+          "level": 25,
+          "from": "Geodude"
+        }
+      ]
+    },
+    "Giratina": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Glastrier": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Gligar": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Gliscor",
+          "method": "special",
+          "condition": "Level up at night while holding a Razor Fang",
+          "from": "Gligar"
+        }
+      ]
+    },
+    "Gliscor": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Gloom": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Bellossom",
+          "method": "special",
+          "condition": "Use a Sun Stone",
+          "from": "Gloom"
+        },
+        {
+          "to": "Vileplume",
+          "method": "special",
+          "condition": "Use a Leaf Stone",
+          "from": "Gloom"
+        }
+      ]
+    },
+    "Golem": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Golett": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Golurk",
+          "method": "level",
+          "level": 43,
+          "from": "Golett"
+        }
+      ]
+    },
+    "Golurk": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Gouging Fire": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Granbull": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Graveler": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Golem",
+          "method": "special",
+          "condition": "Trade",
+          "from": "Graveler"
+        }
+      ]
+    },
+    "Greninja": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Grookey": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Thwackey",
+          "method": "level",
+          "level": 16,
+          "from": "Grookey"
+        }
+      ]
+    },
+    "Grotle": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Torterra",
+          "method": "level",
+          "level": 32,
+          "from": "Grotle"
+        }
+      ]
+    },
+    "Groudon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Grovyle": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Sceptile",
+          "method": "level",
+          "level": 36,
+          "from": "Grovyle"
+        }
+      ]
+    },
+    "Grubbin": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Charjabug",
+          "method": "level",
+          "level": 20,
+          "from": "Grubbin"
+        }
+      ]
+    },
+    "Gurdurr": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Conkeldurr",
+          "method": "special",
+          "condition": "Trade",
+          "from": "Gurdurr"
+        }
+      ]
+    },
+    "Hakamo-o": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Kommo-o",
+          "method": "level",
+          "level": 45,
+          "from": "Hakamo-o"
+        }
+      ]
+    },
+    "Heatran": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Hisuian Arcanine": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Avalugg": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Braviary": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Decidueye": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Electrode": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Goodra": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Growlithe": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Hisuian Arcanine",
+          "method": "special",
+          "condition": "Use a Fire Stone",
+          "from": "Hisuian Growlithe"
+        }
+      ]
+    },
+    "Hisuian Lilligant": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Qwilfish": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Overqwil",
+          "method": "special",
+          "condition": "Level up knowing Barb Barrage (version 3.0.0 or later)",
+          "from": "Hisuian Qwilfish"
+        }
+      ]
+    },
+    "Hisuian Samurott": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Sliggoo": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Hisuian Goodra",
+          "method": "special",
+          "condition": "Level up at Lv. 50 or higher during rain",
+          "from": "Hisuian Sliggoo"
+        }
+      ]
+    },
+    "Hisuian Sneasel": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Sneasler",
+          "method": "special",
+          "condition": "Level up during the day while holding a Razor Claw",
+          "from": "Hisuian Sneasel"
+        }
+      ]
+    },
+    "Hisuian Typhlosion": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Voltorb": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Hisuian Electrode",
+          "method": "special",
+          "condition": "Use a Leaf Stone",
+          "from": "Hisuian Voltorb"
+        }
+      ]
+    },
+    "Hisuian Zoroark": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Hisuian Zorua": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Hisuian Zoroark",
+          "method": "level",
+          "level": 30,
+          "from": "Hisuian Zorua"
+        }
+      ]
+    },
+    "Hitmonchan": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Hitmonlee": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Hitmontop": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Ho-Oh": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Hoopa": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Hoothoot": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Noctowl",
+          "method": "level",
+          "level": 20,
+          "from": "Hoothoot"
+        }
+      ]
+    },
+    "Horsea": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Seadra",
+          "method": "level",
+          "level": 32,
+          "from": "Horsea"
+        }
+      ]
+    },
+    "Hydrapple": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Illumise": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Incineroar": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Indeedee": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Infernape": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Inkay": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Malamar",
+          "method": "special",
+          "condition": "Reach Lv. 30 while holding the system upside down",
+          "from": "Inkay"
+        }
+      ]
+    },
+    "Inteleon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Iron Boulder": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Iron Crown": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Iron Leaves": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Ivysaur": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Venusaur",
+          "method": "level",
+          "level": 32,
+          "from": "Ivysaur"
+        }
+      ]
+    },
+    "Jangmo-o": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Hakamo-o",
+          "method": "level",
+          "level": 35,
+          "from": "Jangmo-o"
+        }
+      ]
+    },
+    "Jirachi": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Johtonian Wooper": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Quagsire",
+          "method": "level",
+          "level": 20,
+          "from": "Johtonian Wooper"
+        }
+      ]
+    },
+    "Joltik": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Galvantula",
+          "method": "level",
+          "level": 36,
+          "from": "Joltik"
+        }
+      ]
+    },
+    "Kantonian Articuno": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Kantonian Moltres": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Kantonian Weezing": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Kantonian Zapdos": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Keldeo": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Kingdra": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Kleavor": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Koffing": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Weezing",
+          "method": "level",
+          "level": 35,
+          "from": "Koffing"
+        }
+      ]
+    },
+    "Kommo-o": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Kubfu": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Urshifu",
+          "method": "special",
+          "condition": "Use a Scroll of Darkness or Scroll of Waters",
+          "from": "Kubfu"
+        }
+      ]
+    },
+    "Kyogre": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Kyurem": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Lampent": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Chandelure",
+          "method": "special",
+          "condition": "Use a Dusk Stone",
+          "from": "Lampent"
+        }
+      ]
+    },
+    "Landorus": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Lanturn": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Lapras": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Latias": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Latios": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Leavanny": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Litten": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Torracat",
+          "method": "level",
+          "level": 17,
+          "from": "Litten"
+        }
+      ]
+    },
+    "Litwick": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Lampent",
+          "method": "level",
+          "level": 41,
+          "from": "Litwick"
+        }
+      ]
+    },
+    "Lombre": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Ludicolo",
+          "method": "special",
+          "condition": "Use a Water Stone",
+          "from": "Lombre"
+        }
+      ]
+    },
+    "Lotad": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Lombre",
+          "method": "level",
+          "level": 14,
+          "from": "Lotad"
+        }
+      ]
+    },
+    "Ludicolo": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Lugia": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Lunala": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Magby": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Magcargo": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Magearna": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Magmar": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Magmortar",
+          "method": "special",
+          "condition": "Trade while holding a Magmarizer",
+          "from": "Magmar"
+        }
+      ]
+    },
+    "Magmortar": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Malamar": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Mamoswine": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Manaphy": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Mandibuzz": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Marshtomp": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Swampert",
+          "method": "level",
+          "level": 36,
+          "from": "Marshtomp"
+        }
+      ]
+    },
+    "Meganium": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Meloetta": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Meowstic": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Mesprit": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Metagross": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Metang": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Metagross",
+          "method": "level",
+          "level": 45,
+          "from": "Metang"
+        }
+      ]
+    },
+    "Mew": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Mewtwo": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Mienfoo": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Mienshao",
+          "method": "level",
+          "level": 50,
+          "from": "Mienfoo"
+        }
+      ]
+    },
+    "Mienshao": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Mightyena": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Milcery": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Alcremie",
+          "method": "special",
+          "condition": "Hold a Sweet and spin",
+          "from": "Milcery"
+        }
+      ]
+    },
+    "Milotic": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Minccino": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Cinccino",
+          "method": "special",
+          "condition": "Use a Shiny Stone",
+          "from": "Minccino"
+        }
+      ]
+    },
+    "Minior": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Minun": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Monferno": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Infernape",
+          "method": "level",
+          "level": 36,
+          "from": "Monferno"
+        }
+      ]
+    },
+    "Morpeko": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Mudkip": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Marshtomp",
+          "method": "level",
+          "level": 16,
+          "from": "Mudkip"
+        }
+      ]
+    },
+    "Munchlax": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Snorlax",
+          "method": "special",
+          "condition": "Level up with high friendship",
+          "from": "Munchlax"
+        }
+      ]
+    },
+    "Munkidori": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Necrozma": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Ninetales": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Noctowl": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Nosepass": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Probopass",
+          "method": "special",
+          "condition": "Use a Thunder Stone",
+          "from": "Nosepass"
+        }
+      ]
+    },
+    "Nuzleaf": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Shiftry",
+          "method": "special",
+          "condition": "Use a Leaf Stone",
+          "from": "Nuzleaf"
+        }
+      ]
+    },
+    "Oddish": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Gloom",
+          "method": "level",
+          "level": 21,
+          "from": "Oddish"
+        }
+      ]
+    },
+    "Ogerpon": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Okidogi": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Oshawott": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Dewott",
+          "method": "level",
+          "level": 17,
+          "from": "Oshawott"
+        }
+      ]
+    },
+    "Overqwil": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Palkia": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Pecharunt": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Perrserker": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Phantump": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Trevenant",
+          "method": "special",
+          "condition": "Trade",
+          "from": "Phantump"
+        }
+      ]
+    },
+    "Phione": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Pignite": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Emboar",
+          "method": "level",
+          "level": 36,
+          "from": "Pignite"
+        }
+      ]
+    },
+    "Pikipek": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Trumbeak",
+          "method": "level",
+          "level": 14,
+          "from": "Pikipek"
+        }
+      ]
+    },
+    "Piloswine": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Mamoswine",
+          "method": "special",
+          "condition": "Level up while knowing Ancient Power",
+          "from": "Piloswine"
+        }
+      ]
+    },
+    "Piplup": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Prinplup",
+          "method": "level",
+          "level": 16,
+          "from": "Piplup"
+        }
+      ]
+    },
+    "Plusle": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Politoed": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Poliwag": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Poliwhirl",
+          "method": "level",
+          "level": 25,
+          "from": "Poliwag"
+        }
+      ]
+    },
+    "Poliwhirl": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Politoed",
+          "method": "special",
+          "condition": "Trade while holding a King's Rock",
+          "from": "Poliwhirl"
+        },
+        {
+          "to": "Poliwrath",
+          "method": "special",
+          "condition": "Use a Water Stone",
+          "from": "Poliwhirl"
+        }
+      ]
+    },
+    "Poliwrath": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Poltchageist": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Sinistcha",
+          "method": "special",
+          "condition": "Use an Unremarkable Teacup or Masterpiece Teacup, depending on form (DLC item)",
+          "from": "Poltchageist"
+        }
+      ]
+    },
+    "Poochyena": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Mightyena",
+          "method": "level",
+          "level": 18,
+          "from": "Poochyena"
+        }
+      ]
+    },
+    "Popplio": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Brionne",
+          "method": "level",
+          "level": 17,
+          "from": "Popplio"
+        }
+      ]
+    },
+    "Porygon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Porygon2",
+          "method": "special",
+          "condition": "Trade while holding a Upgrade",
+          "from": "Porygon"
+        }
+      ]
+    },
+    "Porygon-Z": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Porygon2": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Porygon-Z",
+          "method": "special",
+          "condition": "Trade while holding a Dubious Disc",
+          "from": "Porygon2"
+        }
+      ]
+    },
+    "Primarina": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Prinplup": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Empoleon",
+          "method": "level",
+          "level": 36,
+          "from": "Prinplup"
+        }
+      ]
+    },
+    "Probopass": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Quagsire": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Quilava": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Typhlosion",
+          "method": "level",
+          "level": 36,
+          "from": "Quilava"
+        }
+      ]
+    },
+    "Quilladin": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Chesnaught",
+          "method": "level",
+          "level": 36,
+          "from": "Quilladin"
+        }
+      ]
+    },
+    "Raboot": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Cinderace",
+          "method": "level",
+          "level": 35,
+          "from": "Raboot"
+        }
+      ]
+    },
+    "Raging Bolt": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Raikou": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Rampardos": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Rayquaza": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Regice": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Regidrago": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Regieleki": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Regigigas": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Regirock": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Registeel": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Reshiram": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Reuniclus": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Rhydon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Rhyperior",
+          "method": "special",
+          "condition": "Trade while holding a Protector",
+          "from": "Rhydon"
+        }
+      ]
+    },
+    "Rhyhorn": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Rhydon",
+          "method": "level",
+          "level": 42,
+          "from": "Rhyhorn"
+        }
+      ]
+    },
+    "Rhyperior": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Ribombee": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Rillaboom": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Rowlet": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Dartrix",
+          "method": "level",
+          "level": 17,
+          "from": "Rowlet"
+        }
+      ]
+    },
+    "Samurott": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Sandshrew": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Sandslash",
+          "method": "level",
+          "level": 22,
+          "from": "Sandshrew"
+        }
+      ]
+    },
+    "Sandslash": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Sceptile": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Scorbunny": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Raboot",
+          "method": "level",
+          "level": 16,
+          "from": "Scorbunny"
+        }
+      ]
+    },
+    "Scrafty": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Scraggy": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Scrafty",
+          "method": "level",
+          "level": 39,
+          "from": "Scraggy"
+        }
+      ]
+    },
+    "Seadra": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Kingdra",
+          "method": "special",
+          "condition": "Trade while holding a Dragon Scale",
+          "from": "Seadra"
+        }
+      ]
+    },
+    "Seedot": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Nuzleaf",
+          "method": "level",
+          "level": 14,
+          "from": "Seedot"
+        }
+      ]
+    },
+    "Seel": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Dewgong",
+          "method": "level",
+          "level": 34,
+          "from": "Seel"
+        }
+      ]
+    },
+    "Sentret": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Furret",
+          "method": "level",
+          "level": 15,
+          "from": "Sentret"
+        }
+      ]
+    },
+    "Serperior": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Servine": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Serperior",
+          "method": "level",
+          "level": 36,
+          "from": "Servine"
+        }
+      ]
+    },
+    "Sewaddle": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Swadloon",
+          "method": "level",
+          "level": 20,
+          "from": "Sewaddle"
+        }
+      ]
+    },
+    "Shaymin": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Shieldon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Bastiodon",
+          "method": "level",
+          "level": 30,
+          "from": "Shieldon"
+        }
+      ]
+    },
+    "Shiftry": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Sinistcha": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Skarmory": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Slugma": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Magcargo",
+          "method": "level",
+          "level": 38,
+          "from": "Slugma"
+        }
+      ]
+    },
+    "Smeargle": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Sneasler": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Snivy": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Servine",
+          "method": "level",
+          "level": 17,
+          "from": "Snivy"
+        }
+      ]
+    },
+    "Snorlax": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Snubbull": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Granbull",
+          "method": "level",
+          "level": 23,
+          "from": "Snubbull"
+        }
+      ]
+    },
+    "Sobble": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Drizzile",
+          "method": "level",
+          "level": 16,
+          "from": "Sobble"
+        }
+      ]
+    },
+    "Solgaleo": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Solosis": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Duosion",
+          "method": "level",
+          "level": 32,
+          "from": "Solosis"
+        }
+      ]
+    },
+    "Spectrier": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Spinarak": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Ariados",
+          "method": "level",
+          "level": 22,
+          "from": "Spinarak"
+        }
+      ]
+    },
+    "Squirtle": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Wartortle",
+          "method": "level",
+          "level": 16,
+          "from": "Squirtle"
+        }
+      ]
+    },
+    "Suicune": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Swadloon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Leavanny",
+          "method": "special",
+          "condition": "Level up with high friendship",
+          "from": "Swadloon"
+        }
+      ]
+    },
+    "Swampert": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Swanna": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Swinub": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Piloswine",
+          "method": "level",
+          "level": 33,
+          "from": "Swinub"
+        }
+      ]
+    },
+    "Tauros": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Tentacool": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Tentacruel",
+          "method": "level",
+          "level": 30,
+          "from": "Tentacool"
+        }
+      ]
+    },
+    "Tentacruel": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Tepig": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Pignite",
+          "method": "level",
+          "level": 17,
+          "from": "Tepig"
+        }
+      ]
+    },
+    "Terapagos": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Terrakion": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Thundurus": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Thwackey": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Rillaboom",
+          "method": "level",
+          "level": 35,
+          "from": "Thwackey"
+        }
+      ]
+    },
+    "Timburr": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Gurdurr",
+          "method": "level",
+          "level": 25,
+          "from": "Timburr"
+        }
+      ]
+    },
+    "Torchic": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Combusken",
+          "method": "level",
+          "level": 16,
+          "from": "Torchic"
+        }
+      ]
+    },
+    "Tornadus": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Torracat": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Incineroar",
+          "method": "level",
+          "level": 34,
+          "from": "Torracat"
+        }
+      ]
+    },
+    "Torterra": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Totodile": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Croconaw",
+          "method": "level",
+          "level": 18,
+          "from": "Totodile"
+        }
+      ]
+    },
+    "Toucannon": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Trapinch": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Vibrava",
+          "method": "level",
+          "level": 35,
+          "from": "Trapinch"
+        }
+      ]
+    },
+    "Treecko": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Grovyle",
+          "method": "level",
+          "level": 16,
+          "from": "Treecko"
+        }
+      ]
+    },
+    "Trevenant": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Trumbeak": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Toucannon",
+          "method": "level",
+          "level": 28,
+          "from": "Trumbeak"
+        }
+      ]
+    },
+    "Turtwig": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Grotle",
+          "method": "level",
+          "level": 18,
+          "from": "Turtwig"
+        }
+      ]
+    },
+    "Typhlosion": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Tyrogue": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Hitmonchan",
+          "method": "special",
+          "condition": "Reach Lv. 20 with DEF higher than ATK",
+          "from": "Tyrogue"
+        },
+        {
+          "to": "Hitmonlee",
+          "method": "special",
+          "condition": "Reach Lv. 20 with ATK higher than DEF",
+          "from": "Tyrogue"
+        },
+        {
+          "to": "Hitmontop",
+          "method": "special",
+          "condition": "Reach Lv. 20 with ATK equal to DEF",
+          "from": "Tyrogue"
+        }
+      ]
+    },
+    "Ursaluna": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Urshifu": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Uxie": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Venusaur": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Vibrava": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Flygon",
+          "method": "level",
+          "level": 45,
+          "from": "Vibrava"
+        }
+      ]
+    },
+    "Victreebel": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Vikavolt": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Vileplume": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Virizion": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Volbeat": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Volcanion": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Vullaby": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Mandibuzz",
+          "method": "level",
+          "level": 54,
+          "from": "Vullaby"
+        }
+      ]
+    },
+    "Vulpix": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Ninetales",
+          "method": "special",
+          "condition": "Use a Fire Stone",
+          "from": "Vulpix"
+        }
+      ]
+    },
+    "Walking Wake": {
+      "source": "explicit final-stage reference",
+      "evolution_steps": []
+    },
+    "Wartortle": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Blastoise",
+          "method": "level",
+          "level": 36,
+          "from": "Wartortle"
+        }
+      ]
+    },
+    "Weepinbell": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": [
+        {
+          "to": "Victreebel",
+          "method": "special",
+          "condition": "Use a Leaf Stone",
+          "from": "Weepinbell"
+        }
+      ]
+    },
+    "Weezing": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Whimsicott": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Wyrdeer": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Yanma": {
+      "source": "SV-specific override",
+      "evolution_steps": [
+        {
+          "to": "Yanmega",
+          "method": "special",
+          "condition": "Level up knowing Ancient Power",
+          "from": "Yanma"
+        }
+      ]
+    },
+    "Yanmega": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Zacian": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Zamazenta": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Zarude": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Zebstrika": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    },
+    "Zekrom": {
+      "source": "existing evolutions.json (unchanged route)",
+      "evolution_steps": []
+    }
+  }
+}

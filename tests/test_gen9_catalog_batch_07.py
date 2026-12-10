@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 """Batch 07: Paldea #0962–#0978, with Palafin Hero form."""
 import json,unittest
 from pathlib import Path
@@ -33,8 +34,8 @@ class Batch07(unittest.TestCase):
   for key in IDS:
    for methods in self.c['learnsets']['pokemon'][key]['moves'].values():
     for method in methods:
-     self.assertNotEqual(method['method'],'egg')
-     if method['method']=='tm':self.assertLessEqual(int(method['item'][2:]),171)
+     assert_acquisition_policy(self, {'_': [method]})
+     if method['method']=='tm': assert_acquisition_policy(self, {'_': [method]})
  def test_galar_preserved(self):
   self.assertEqual(sum(r.get('Game') not in (['Scarlet','Violet'],['Scarlet'],['Violet']) for r in self.j),209)
 if __name__=='__main__': unittest.main()

@@ -3,6 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 import flet as ft
+from ui.constants import TYPE_COLORS_GEN9
+from ui.rendering import asset_exists
 
 _BADGE_ROOT = Path(__file__).resolve().parents[2] / 'assets' / 'type_badges'
 
@@ -33,7 +35,7 @@ def _details(page: ft.Page, kind: str, attack_type: str, entry: dict[str, Any]) 
         actions=[ft.Button(content='Close',on_click=lambda e: page.pop_dialog())]))
 
 
-def _tile(page: ft.Page, kind: str, attack_type: str, entry: dict[str, Any]) -> ft.Control:
+def _tile(page: ft.Page, kind: str, attack_type: str, entry: dict[str, Any], *, gen9: bool = False) -> ft.Control:
     if kind == 'defensive':
         value = entry.get('average')
         immune = bool(entry.get('has_immunity'))
@@ -53,12 +55,13 @@ def _tile(page: ft.Page, kind: str, attack_type: str, entry: dict[str, Any]) -> 
     show_value = value is not None and (
         (kind == 'defensive' and abs(value - 1) > 0.001) or good)
     value_label = _fmt(value) if show_value else ''
-    badge_path = _BADGE_ROOT / f'{attack_type}.png'
+    badge_path = (_BADGE_ROOT.parent / 'gen9_type_badges' / f'{attack_type.lower()}.png' if gen9 else _BADGE_ROOT / f'{attack_type}.png')
+    badge_src = badge_path.relative_to(_BADGE_ROOT.parent).as_posix()
     badge = (
-        ft.Image(src=f'type_badges/{attack_type}.png', width=110, height=28,
+        ft.Image(src=badge_src, width=110, height=28,
                  fit=ft.BoxFit.FILL, semantics_label=f'{attack_type} type')
-        if badge_path.exists() else
-        ft.Container(width=110,height=28,bgcolor='#36465E',
+        if (asset_exists(badge_path) if gen9 else badge_path.exists()) else
+        ft.Container(width=110,height=28,bgcolor=TYPE_COLORS_GEN9.get(attack_type, '#36465E') if gen9 else '#36465E',
                      content=ft.Text(attack_type,size=11,color='#FFFFFF'))
     )
     layers: list[ft.Control] = [badge]
@@ -79,7 +82,7 @@ def _tile(page: ft.Page, kind: str, attack_type: str, entry: dict[str, Any]) -> 
         mouse_cursor=ft.MouseCursor.CLICK)
 
 
-def team_coverage_panel(page: ft.Page, coverage: dict[str, Any], *, heading: str = 'Team Coverage', offensive_description: str | None = None) -> ft.Control:
+def team_coverage_panel(page: ft.Page, coverage: dict[str, Any], *, heading: str = 'Team Coverage', offensive_description: str | None = None, gen9: bool = False) -> ft.Control:
     """Render two 6×3 grids, horizontally scrollable on narrow mobile screens."""
     sections: list[ft.Control] = [ft.Text(heading,size=18,weight=ft.FontWeight.BOLD)]
     for kind, explanation in (
@@ -92,7 +95,7 @@ def team_coverage_panel(page: ft.Page, coverage: dict[str, Any], *, heading: str
         names = list(data)
         grids: list[ft.Control] = [
             ft.Row(
-                controls=[_tile(page,kind,name,data[name]) for name in names[row:row+6]],
+                controls=[_tile(page,kind,name,data[name],gen9=gen9) for name in names[row:row+6]],
                 spacing=4,
             )
             for row in range(0,len(names),6)

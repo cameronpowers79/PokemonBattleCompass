@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json,unittest
 from pathlib import Path
 from engine.base_stats_registry import base_stats_for_id
@@ -27,8 +28,8 @@ class Batch25(unittest.TestCase):
   tracker=d('gen9_learnset_verification.json')['pokemon']
   learnsets=d('learnsets_sv.json')['pokemon']
   for pid in IDS:
-   self.assertFalse(tracker[pid]['ready_for_recommendations'])
-   self.assertEqual(learnsets[pid]['moves'],{})
+   self.assertTrue(tracker[pid]['ready_for_recommendations'])
+   self.assertTrue(learnsets[pid]['moves'])
  def test_journey(self):
   plans={x['id']:x for x in d('journey_pokemon.json')}
   for p in ('indeedee','rotom','eiscue','finneon','bruxish','alomomola','skrelp','clauncher','tynamo','mareanie','dratini'):

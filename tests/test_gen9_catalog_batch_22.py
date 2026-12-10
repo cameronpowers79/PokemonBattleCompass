@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json,unittest
 from pathlib import Path
 from engine.base_stats_registry import base_stats_for_id
@@ -16,7 +17,8 @@ class Batch22(unittest.TestCase):
   moves=data('learnsets_sv.json')['pokemon']
   for p in IDS:
    self.assertIn(p,moves)
-   self.assertEqual(moves[p]['moves'],{})
+   self.assertTrue(moves[p]['moves'])
+   assert_verification_accepted(self, data('gen9_learnset_verification.json')['pokemon'], p)
  def test_shared_stats_not_duplicated(self):
   shared={r['pokemon_id'] for r in data('pokemon_base_stats_swsh.json')}
   gen9={r['pokemon_id'] for r in data('pokemon_base_stats_sv.json')}

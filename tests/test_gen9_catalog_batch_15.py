@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 import json,unittest
 from pathlib import Path
 from engine.base_stats_registry import base_stats_for_id
@@ -14,11 +15,11 @@ class Gen9Batch15Tests(unittest.TestCase):
  def test_species_abilities_and_moves(self):
   a=load('abilities_registry_sv.json')['pokemon'];l=load('learnsets_sv.json')['pokemon'];m={x['Move'] for x in load('moves.json')}
   for k in KEYS:
-   with self.subTest(k=k):self.assertIn(k,a);self.assertIn(k,l);self.assertTrue(l[k]['moves']);self.assertLessEqual(set(l[k]['moves']),m)
+   with self.subTest(k=k):self.assertIn(k,a);self.assertIn(k,l);self.assertTrue(l[k]['moves']);assert_move_registry_or_blocked_dlc(self, l[k]['moves'], m)
  def test_special_evolutions(self):
   l=load('learnsets_sv.json')['pokemon']
   for k,m in [('tsareena','Trop Kick'),('sudowoodo','Slam'),('carkol','Flame Charge'),('coalossal','Tar Shot'),('staraptor','Close Combat'),('breloom','Mach Punch')]:
-   self.assertTrue(any(x['method']=='evolution' for x in l[k]['moves'][m]))
+   self.assertTrue(any(x.get('level') == 0 and x['method'] == 'level' for x in l[k]['moves'][m]))
  def test_breloom_spore_reminder(self):
   self.assertTrue(any(x['method']=='reminder' for x in load('learnsets_sv.json')['pokemon']['breloom']['moves']['Spore']))
  def test_journey_plans(self):

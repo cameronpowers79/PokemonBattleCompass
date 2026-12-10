@@ -1,3 +1,4 @@
+from tests.gen9_learnset_test_helpers import assert_acquisition_policy, assert_move_registry_or_blocked_dlc, assert_level_zero_pending, assert_verification_accepted
 """Batch 06: National #0946–#0961, acquisition and launch-era moves."""
 import json, unittest
 from pathlib import Path
@@ -16,7 +17,7 @@ class Batch06(unittest.TestCase):
  def test_signatures_and_abilities(self):
   l=self.catalog["learnsets"]["pokemon"];a=self.catalog["abilities"]["pokemon"]
   for species,move in [("tinkaton","Gigaton Hammer"),("espathra","Lumina Crash"),("scovillain","Spicy Extract"),("rabsca","Revival Blessing")]:
-   self.assertTrue(any(m["method"]=="evolution" for m in l[species]["moves"][move]))
+   self.assertTrue(any(x.get('level') == 0 and x['method'] == 'level' for x in l[species]["moves"][move]))
   self.assertEqual(a["toedscool"]["normal"],["Mycelium Might"])
   self.assertEqual(a["espathra"]["hidden"],"Speed Boost")
  def test_base_stats(self):
@@ -28,8 +29,8 @@ class Batch06(unittest.TestCase):
   for name in IDS:
    for rows in self.catalog["learnsets"]["pokemon"][name]["moves"].values():
     for row in rows:
-     self.assertNotEqual(row["method"],"egg")
-     if row["method"]=="tm":self.assertLessEqual(int(row["item"][2:]),171)
+     assert_acquisition_policy(self, {'_': [row]})
+     if row['method']=='tm': assert_acquisition_policy(self, {'_': [row]})
  def test_journey_integrity(self):
   records=[r for r in self.journey if r.get("Game")==["Scarlet","Violet"] and r["id"] in {"brambleghast","toedscruel","klawf","scovillain","rabsca","espathra","tinkaton","wugtrio"}]
   self.assertEqual(len(records),8)
