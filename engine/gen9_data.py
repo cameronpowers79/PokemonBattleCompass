@@ -137,8 +137,9 @@ def validate_sv_catalogs(base_stats: Any, learnsets: Any, abilities: Any, *,
 
 
 def load_sv_catalogs(data_dir: str | Path | None = None, *,
-                     known_moves: set[str] | None = None) -> dict:
-    """Load fully validated Gen IX registries, or fail explicitly."""
+                     known_moves: set[str] | None = None,
+                     include_supplemental: bool = False) -> dict:
+    """Load validated Gen IX registries; optionally merge the transfer catalog."""
     root = Path(data_dir) if data_dir is not None else Path(__file__).resolve().parents[1] / 'data'
     catalogs = {}
     for kind, name in CATALOGS.items():
@@ -160,4 +161,36 @@ def load_sv_catalogs(data_dir: str | Path | None = None, *,
     resolved = {r['pokemon_id']: r for r in shared if r['pokemon_id'] in active}
     resolved.update({r['pokemon_id']: r for r in catalogs['base_stats']})
     catalogs['base_stats'] = [resolved[k] for k in sorted(resolved)]
+    if include_supplemental:
+        extra = load_sv_supplemental(root, known_moves=known_moves)
+        if extra is not None:
+            ids = set(extra['learnsets']['pokemon'])
+            if ids & active:
+                _fail('Supplemental catalog overlaps certified Paldea IDs')
+            catalogs['base_stats'].extend(extra['base_stats'])
+            for kind in ('learnsets', 'abilities'):
+                catalogs[kind]['pokemon'].update(extra[kind]['pokemon'])
     return catalogs
+
+
+def load_sv_supplemental(data_dir: str | Path, *, known_moves: set[str] | None = None) -> dict | None:
+    """Optional single-file supplemental catalog; reject incomplete or unsafe data."""
+    path = Path(data_dir) / 'pokemon_battle_extra_sv.json'
+    if not path.is_file():
+        return None
+    try:
+        extra = json.loads(path.read_text(encoding='utf-8'))
+        if extra.get('schema_version') != 1 or extra.get('game') != 'Scarlet/Violet':
+            _fail('Invalid supplemental catalog version/game')
+        validate_sv_catalogs(extra['base_stats'], extra['learnsets'], extra['abilities'])
+        ids = {row['pokemon_id'] for row in extra['base_stats']}
+        if set(extra['source_ids']) != ids or len(set(extra['source_ids'].values())) != len(ids):
+            _fail('Supplemental source IDs are incomplete or duplicated')
+        if known_moves is not None:
+            for key, row in extra['learnsets']['pokemon'].items():
+                for move, methods in row['moves'].items():
+                    if move not in known_moves and any(m['supported_for_validation'] or m['supported_for_strategy'] for m in methods):
+                        _fail(f'{key}: eligible unknown supplemental move {move}')
+        return extra
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise Gen9DataError(f'Invalid supplemental catalog: {exc}') from exc

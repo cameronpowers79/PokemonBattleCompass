@@ -43,6 +43,7 @@ class ReferenceData(TypedDict):
     pokemon_validation: list[str]
     moves_data: list[dict]
     learnsets_swsh: dict
+    learnsets: dict
     type_chart: dict[str, dict[str, float]]
     evolutions: dict[str, dict]
 @dataclass(frozen=True)
@@ -4402,15 +4403,41 @@ def build_battle_compass_view_model(
 
 
 def load_reference_data(game: str | None = None) -> ReferenceData:
-    """Load Gen VIII references, filtering opponents for the selected Sword/Shield game."""
+    """Load references for one game. SV battle mechanics remain gated by the app shell."""
     from engine.game_support import matches_game, mechanics_for
 
-    if game is not None and mechanics_for(game) != "swsh":
-        raise NotImplementedError("Gen IX reference data and mechanics are not yet available")
+    if game is not None and mechanics_for(game) == "sv":
+        from engine.generation_references import move_references, modeled_items, ability_descriptions
+        from engine.gen9_data import load_sv_catalogs
+        from engine.gen9_team_fields import load_species_types
+        from engine.gen9_evolution_info import load_evolution_families, evolution_steps
+        from engine.data_loader import DATA_DIR
+        moves = move_references(game)
+        catalogs = load_sv_catalogs(include_supplemental=True, known_moves={m['Move'] for m in moves})
+        descriptions = ability_descriptions(game)
+        names = load_species_types(DATA_DIR)
+        families = load_evolution_families(DATA_DIR)
+        evolutions = {name: {'evolutions': [{'into': step['to'], 'display_text': step['display_text']} for step in evolution_steps(families, name)[1]]} for name in names}
+        return {
+            "team_data": [],  # SV must use its saved Journey party, never the bundled Galar sample.
+            "opponents": [r for r in load_json("opponents") if matches_game(r, game)],
+            "items": modeled_items(game),
+            "item_validation": load_json("item_validation_sv"),
+            "ability_rules": load_json("ability_rules"),  # shared mechanics, extended in Phase 3B
+            "abilities": sorted({a for row in catalogs['abilities']['pokemon'].values() for a in [*row['normal'], row.get('hidden')] if a}),
+            "ability_descriptions": [{"Ability": a, "Description": d} for a, d in descriptions.items()],
+            "type_chart": load_json("type_chart"),
+            "pokemon_validation": sorted(names),
+            "moves_data": moves,
+            "learnsets": catalogs['learnsets'],
+            "learnsets_swsh": catalogs['learnsets'],  # legacy consumer key; contents follow selected game
+            "evolutions": evolutions,
+        }
 
     opponents = load_json("opponents")
     if game is not None:
         opponents = [row for row in opponents if matches_game(row, game)]
+    learnsets = load_json("learnsets_swsh")
     return {
         "team_data": load_json("team_data"),
         "opponents": opponents,
@@ -4422,6 +4449,7 @@ def load_reference_data(game: str | None = None) -> ReferenceData:
         "type_chart": load_json("type_chart"),
         "pokemon_validation": load_json("pokemon_validation_swsh"),
         "moves_data": load_json("moves"),
-        "learnsets_swsh": load_json("learnsets_swsh"),
+        "learnsets_swsh": learnsets,
+        "learnsets": learnsets,
         "evolutions": load_json("evolutions"),
     }

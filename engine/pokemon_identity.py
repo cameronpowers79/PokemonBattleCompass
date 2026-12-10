@@ -167,7 +167,10 @@ def resolve_pokemon_id(
     name: object, *, gender: object = None, nature: object = None,
     form: object = None, game: str = "Sword",
 ) -> str | None:
-    """Resolve to a PokéAPI Sword/Shield Pokémon key or unknown (None)."""
+    """Resolve a game-specific canonical Pokémon key or unknown (None)."""
+    if str(game).strip().casefold() in {"scarlet", "violet", "scarlet and violet", "scarlet/violet"}:
+        from engine.gen9_identity import resolve_sv_id
+        return resolve_sv_id(name, gender=gender, nature=nature, form=form)
     base, explicit_region = _parts(name)
     if not base:
         return None

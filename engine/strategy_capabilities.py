@@ -20,7 +20,7 @@ from engine.calculations import (
 )
 
 from engine.mechanics import get_item_speed_multiplier
-from engine.learnsets import supported_strategy_move_names, supported_strategy_move_methods
+from engine.learnsets import supported_strategy_move_names, supported_strategy_move_methods, with_reference_game, reference_game
 from engine.ability_registry import eligible_abilities, ability_eligibility
 from engine.pokemon_identity import resolve_pokemon_id
 from engine.base_stats_registry import role_base_stats
@@ -1099,19 +1099,20 @@ def _recommendation_candidate(
 
 def _potential_ability_options(pokemon: dict) -> tuple[tuple[str, str | None], ...]:
     """Enumerate actual individual Ability builds; unresolved species are conservative."""
+    game = pokemon.get("_reference_game", "Sword")
     pokemon_id = resolve_pokemon_id(
         pokemon.get("Pokemon"), gender=pokemon.get("Gender"),
-        nature=pokemon.get("Nature"), form=pokemon.get("Form"),
+        nature=pokemon.get("Nature"), form=pokemon.get("Form"), game=game,
     )
     if not pokemon_id:
         return ((str(pokemon.get("Ability") or ""), None),)
     try:
-        names = eligible_abilities(pokemon_id)
+        names = eligible_abilities(pokemon_id, game=game)
     except (OSError, ValueError, KeyError):
         names = ()
     if not names:
         return ((str(pokemon.get("Ability") or ""), None),)
-    return tuple((name, ability_eligibility(pokemon_id, name)) for name in names)
+    return tuple((name, ability_eligibility(pokemon_id, name, game=game)) for name in names)
 
 
 def _ability_strategy_bonus(strategy_key: str, ability: str, capabilities: set[str]) -> float:
@@ -1450,9 +1451,10 @@ def recommend_strategy_pokemon_additions(
     for pokemon in candidate_pokemon_data:
         if not isinstance(pokemon, dict) or not pokemon.get("Pokemon"):
             continue
+        pokemon = with_reference_game(pokemon, learnsets_data)
         # Base Sword/Shield story legendaries are not normal team-building targets.
         # They remain supported when manually added to My Team for battle analysis.
-        if str(pokemon.get("Pokemon") or "").strip().casefold() in {
+        if reference_game(learnsets_data) == "Sword" and str(pokemon.get("Pokemon") or "").strip().casefold() in {
             "eternatus", "zacian", "zamazenta"
         }:
             continue
@@ -1461,6 +1463,8 @@ def recommend_strategy_pokemon_additions(
         starter_lines = {"grookey": "Grookey", "thwackey": "Grookey", "rillaboom": "Grookey",
                          "scorbunny": "Scorbunny", "raboot": "Scorbunny", "cinderace": "Scorbunny",
                          "sobble": "Sobble", "drizzile": "Sobble", "inteleon": "Sobble"}
+        if reference_game(learnsets_data) == "Violet":
+            starter_lines = {name: starter for starter, line in (("Sprigatito", ("sprigatito", "floragato", "meowscarada")), ("Fuecoco", ("fuecoco", "crocalor", "skeledirge")), ("Quaxly", ("quaxly", "quaxwell", "quaquaval"))) for name in line}
         species = str(pokemon.get("Pokemon") or "").strip().casefold()
         chosen_starter = str(pokemon.get("_journey_starter") or "").strip()
         if chosen_starter and species in starter_lines and starter_lines[species] != chosen_starter:
@@ -1681,6 +1685,7 @@ def strategy_move_guidance(strategy_key: str, pokemon: dict, moves_data: list[di
     """
     if limit <= 0:
         return ()
+    pokemon = with_reference_game(pokemon, learnsets_data)
     names = set(supported_strategy_move_names(pokemon, learnsets_data, moves_data))
     key = _canonical_strategy_key(strategy_key)
     purposes = list(_STRATEGY_MOVE_PURPOSES.get(key, ()))

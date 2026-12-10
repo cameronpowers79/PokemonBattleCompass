@@ -17,6 +17,7 @@ from __future__ import annotations
 from ui.viewmodels.battle_compass_vm import (
 
     ReferenceData,
+    load_reference_data,
 
 )
 
@@ -93,13 +94,15 @@ class AppState:
 
         storage: StorageBackend,
 
-        reference_data: ReferenceData,
+        reference_data: ReferenceData | None = None,
 
     ) -> None:
 
         self.storage = storage
 
-        self.reference_data = reference_data
+        self._references: dict[str, ReferenceData] = {}
+        if reference_data is not None:
+            self._references["Sword"] = reference_data
 
 
 
@@ -131,6 +134,17 @@ class AppState:
         return game if game in SUPPORTED_GAMES else "Sword"
 
 
+
+    def references_for_game(self, game: str) -> ReferenceData:
+        """Load and cache references by exact game, including pending onboarding."""
+        if game not in self._references:
+            self._references[game] = load_reference_data(game=game)
+        return self._references[game]
+
+    @property
+    def reference_data(self) -> ReferenceData:
+        """References always follow the active Journey, never a pending selection."""
+        return self.references_for_game(self.game)
 
     @property
 
@@ -918,6 +932,7 @@ class AppState:
 
         ):
 
+            self.references_for_game(result.journey.get("game", "Sword"))
             self.journey = result.journey
 
 
@@ -1046,6 +1061,7 @@ class AppState:
 
 
 
+        self.references_for_game(game)
         save_succeeded = await save_journey(
 
             self.storage,
@@ -1176,6 +1192,7 @@ class AppState:
 
 
         imported_journey = deepcopy(journey)
+        self.references_for_game(imported_journey.get("game", "Sword"))
 
 
 

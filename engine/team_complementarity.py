@@ -13,6 +13,7 @@ from typing import Any
 import re
 
 from engine.base_stats_registry import role_base_stats
+from engine.learnsets import with_reference_game
 from engine.coverage_planning import catalog_team_member
 from engine.potential_coverage import evaluate_candidate_coverage
 from engine.strategy_capabilities import StrategyRecommendationCandidate, strategy_move_guidance
@@ -113,7 +114,7 @@ def rank_with_team_coverage(
             abilities = entry.get('abilities')
             if isinstance(abilities, list) and len(abilities) == 1:
                 ability = str(abilities[0])
-        candidate = dict(entry, Ability=ability)
+        candidate = with_reference_game(dict(entry, Ability=ability), learnsets_data)
         # Prevent the absence of strategy eligibility from turning weak glass
         # cannons into defensive recommendations.
         if original_rec is None:

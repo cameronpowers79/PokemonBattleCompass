@@ -33,6 +33,7 @@ from ui.components.item_recommendation_dialogs import ItemRecommendationDialogs
 from ui.components.evolution_dialogs import EvolutionDialogs
 from ui.components.box_tiles import box_tiles, saved_member_location
 from engine.team_coverage import team_coverage
+
 from engine.gen9_evolution_info import (evolution_info, evolution_steps,
                                         load_evolution_families, external_evolution_target)
 from ui.gen9_detail_style import gen9_move_card_color
@@ -137,19 +138,10 @@ class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs)
         self.items_data = app_state.reference_data['items']
         data_dir = ASSETS.parent / 'data'
         self.species_types = load_species_types(data_dir)
-        self.learnsets = json.loads((data_dir / 'learnsets_sv.json').read_text(encoding='utf-8'))['pokemon']
-        ability_catalog = json.loads((data_dir / 'abilities_registry_sv.json').read_text(encoding='utf-8'))['pokemon']
-        self.ability_options = sorted({a for entry in ability_catalog.values()
-            for a in [*entry.get('normal', []), entry.get('hidden')] if a}
-            | {a for a in app_state.reference_data.get('abilities', []) if isinstance(a, str) and a})
+        self.learnsets = app_state.reference_data["learnsets"]["pokemon"]
+        self.ability_options = sorted(app_state.reference_data["abilities"])
         self.move_options = sorted({str(m['Move']) for m in self.moves_data if m.get('Move')})
-        self.ability_descriptions = {r['Ability']: r['Description'] for r in
-            app_state.reference_data.get('ability_descriptions', [])
-            if isinstance(r, dict) and isinstance(r.get('Ability'), str) and isinstance(r.get('Description'), str)}
-        # Do not present known Gen VIII-only descriptions as Gen IX facts.
-        for changed in ('Snow Warning', 'Slush Rush', 'Ice Body', 'Snow Cloak', 'Protean', 'Libero',
-                        'Intrepid Sword', 'Dauntless Shield', 'Transistor', 'Battle Bond', 'Disguise', 'Intimidate'):
-            self.ability_descriptions.pop(changed, None)
+        self.ability_descriptions = {row["Ability"]: row["Description"] for row in app_state.reference_data["ability_descriptions"]}
         self.ability_rules = app_state.reference_data.get('ability_rules', [])
         self.evolution_families = load_evolution_families(data_dir)
         self.item_options = ['None', *json.loads((data_dir / 'item_validation_sv.json').read_text(encoding='utf-8'))]

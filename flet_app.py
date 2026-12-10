@@ -56,7 +56,6 @@ from ui.theme import (
 
 from ui.viewmodels.app_state import AppState
 
-from ui.viewmodels.battle_compass_vm import load_reference_data
 
 from ui.views.about_view import AboutView
 
@@ -212,7 +211,6 @@ async def main(page: ft.Page) -> None:
 
 
 
-    reference_data = load_reference_data()
 
 
 
@@ -264,7 +262,6 @@ async def main(page: ft.Page) -> None:
 
         storage=storage,
 
-        reference_data=reference_data,
 
     )
 

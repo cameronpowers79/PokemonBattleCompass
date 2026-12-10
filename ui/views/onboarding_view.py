@@ -119,7 +119,7 @@ class OnboardingView:
                                   if matches_game(record, self.pending_game)]
         self._planning_item_catalog = [resolve_game_record(record, self.pending_game) for record in self._load_planning_json("journey_items.json")
                                        if matches_game(record, self.pending_game)]
-        self._planning_learnsets = self.app_state.reference_data.get("learnsets_swsh", {})
+        self._planning_learnsets = self.app_state.references_for_game(self.pending_game)["learnsets"]
 
         self.file_picker = ft.FilePicker()
         self.page.services.append(self.file_picker)
@@ -564,6 +564,7 @@ class OnboardingView:
             )
             def choose(event, selected=game):
                 self.pending_game = selected
+                self._planning_learnsets = self.app_state.references_for_game(selected)["learnsets"]
                 from engine.game_support import matches_game, resolve_game_record
                 self._planning_catalog = [resolve_game_record(record, selected) for record in self._load_planning_catalog()
                                           if matches_game(record, selected)]
@@ -649,7 +650,7 @@ class OnboardingView:
             starter_defaults=STARTER_DEFAULTS[
                 starter_name
             ],
-            moves_data=self.app_state.moves_data,
+            moves_data=self.app_state.references_for_game(self.pending_game)["moves_data"],
             on_completed=self._starter_ready,
             game=self.pending_game,
         )
@@ -888,7 +889,7 @@ class OnboardingView:
         automatic_weather = {"drizzle", "drought", "sand stream", "snow warning"}
         for mon, designated_setter in members:
             result = recognize_learnable_pokemon_capabilities(
-                mon, self.app_state.moves_data, self._planning_learnsets)
+                mon, self.app_state.references_for_game(self.pending_game)["moves_data"], self._planning_learnsets)
             if self.pending_strategy == "weather_control":
                 # Access to a weather TM isn't a commitment to actually setting it.
                 # Only an auto-weather Ability or a chosen manual setter counts.
@@ -982,7 +983,7 @@ class OnboardingView:
             on_tap=lambda event, selected=tuple(types): show_type_matchup_dialog(
                 page=self.page,
                 pokemon_types=list(selected),
-                type_chart=self.app_state.reference_data["type_chart"],
+                type_chart=self.app_state.references_for_game(self.pending_game)["type_chart"],
             ),
         )
 
@@ -1089,8 +1090,8 @@ class OnboardingView:
                 ability=str(selection.get('ability') or ''),
                 gender=str(candidate.get('Gender') or ''))
             team.append(member)
-        return team_coverage(team[:6], self.app_state.reference_data['type_chart'],
-                             self.app_state.moves_data)
+        return team_coverage(team[:6], self.app_state.references_for_game(self.pending_game)['type_chart'],
+                             self.app_state.references_for_game(self.pending_game)["moves_data"])
 
     def _onboarding_coverage_panel(self, *, include_moves: bool) -> ft.Control:
         return team_coverage_panel(self.page, self._onboarding_coverage(include_moves=include_moves),
@@ -1106,7 +1107,7 @@ class OnboardingView:
         while len(current) < 4:
             current.append('')
         legal = supported_strategy_move_names(candidate, self._planning_learnsets,
-                                               self.app_state.moves_data)
+                                               self.app_state.references_for_game(self.pending_game)["moves_data"])
         # Keep existing saved choices visible if the catalog is incomplete, but
         # only allow NEW choices from validated base-game learnsets.
         legal_set = set(legal)
@@ -1146,7 +1147,7 @@ class OnboardingView:
                     sources[value] = source_options[0][0]
             update_cover()
         def move_type_badge(name: str) -> ft.Control:
-            move = next((row for row in self.app_state.moves_data
+            move = next((row for row in self.app_state.references_for_game(self.pending_game)["moves_data"]
                          if isinstance(row,dict) and row.get('Move') == name), {})
             move_type = str(move.get('Type') or '').strip()
             if not move_type or not (Path(__file__).resolve().parents[2] / 'assets' / 'type_badges' / f'{move_type}.png').exists():
@@ -1196,7 +1197,7 @@ class OnboardingView:
             if self.pending_strategy == "weather_control":
                 controls.extend(self._weather_planning_controls(capabilities))
             options = recommend_strategy_pokemon_additions(self.pending_strategy, capabilities, self._planning_options(),
-                                                            self.app_state.moves_data, self._planning_learnsets, limit=None,
+                                                            self.app_state.references_for_game(self.pending_game)["moves_data"], self._planning_learnsets, limit=None,
                                                             weather_focus=self.weather_focus if self.pending_strategy == "weather_control" else None,
                                                             weather_intent=self.weather_intent if self.pending_strategy == "weather_control" else None,
                                                             planning_role=("beneficiary" if self.pending_strategy == "screen_control" and any(
@@ -1272,7 +1273,7 @@ class OnboardingView:
         recommended_ability = match.group(1).split(" (")[0].strip() if match else ""
         fit = evaluate_pokemon_fit(
             self.pending_strategy, candidate,
-            self.app_state.moves_data, self._planning_learnsets,
+            self.app_state.references_for_game(self.pending_game)["moves_data"], self._planning_learnsets,
             ability=recommended_ability, role=self._fit_preview_role(),
             weather_focus=self.weather_focus or "",
         )
@@ -1286,7 +1287,7 @@ class OnboardingView:
         candidate = self._planned_candidate({"name": name, "ability": ability})
         fit = evaluate_pokemon_fit(
             self.pending_strategy, candidate,
-            self.app_state.moves_data, self._planning_learnsets,
+            self.app_state.references_for_game(self.pending_game)["moves_data"], self._planning_learnsets,
             ability=ability, role=self._fit_preview_role(),
             weather_focus=self.weather_focus or "",
         )
@@ -1402,11 +1403,11 @@ class OnboardingView:
         if self.pending_strategy == "screen_control":
             planned["_strategy_screen_role"] = selection.get("screen_role")
         return strategy_move_guidance(
-            self.pending_strategy, planned, self.app_state.moves_data,
+            self.pending_strategy, planned, self.app_state.references_for_game(self.pending_game)["moves_data"],
             self._planning_learnsets)
 
     def _onboarding_move_badge(self, move_name: str) -> ft.Control:
-        move = next((row for row in self.app_state.moves_data
+        move = next((row for row in self.app_state.references_for_game(self.pending_game)["moves_data"]
                      if isinstance(row, dict) and row.get("Move") == move_name), {})
         move_type = str(move.get("Type") or "")
         badge_src = None

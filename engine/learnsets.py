@@ -12,18 +12,32 @@ from __future__ import annotations
 from engine.pokemon_identity import resolve_pokemon_id
 
 
-def resolve_learnset_key(pokemon: dict) -> str | None:
-    """Resolve a saved/planned Pokémon to the exact Sword/Shield learnset key."""
+def resolve_learnset_key(pokemon: dict, *, game: str = "Sword") -> str | None:
+    """Resolve a saved/planned Pokémon to the exact game-specific learnset key."""
     return resolve_pokemon_id(
         pokemon.get("Pokemon") or pokemon.get("pokemon") or pokemon.get("name"),
         gender=pokemon.get("Gender") or pokemon.get("gender"),
         nature=pokemon.get("Nature") or pokemon.get("nature"),
         form=pokemon.get("Form") or pokemon.get("form"),
+        game=game,
     )
 
 
+def reference_game(learnsets_data: dict) -> str:
+    """Infer mechanics family from an explicitly tagged reference catalog."""
+    return "Violet" if isinstance(learnsets_data, dict) and learnsets_data.get("game") == "Scarlet/Violet" else "Sword"
+
+
+def with_reference_game(pokemon: dict, learnsets_data: dict) -> dict:
+    """A transient planning record; never mutate a saved party member."""
+    if reference_game(learnsets_data) == "Violet":
+        return dict(pokemon, _reference_game="Violet")
+    return {k: v for k, v in pokemon.items() if k != "_reference_game"}
+
+
 def _learnset_record(pokemon: dict, learnsets_data: dict) -> tuple[str | None, dict | None]:
-    key = resolve_learnset_key(pokemon)
+    game = reference_game(learnsets_data)
+    key = resolve_learnset_key(pokemon, game=game)
     if key is None or not isinstance(learnsets_data, dict):
         return key, None
     records = learnsets_data.get("pokemon")

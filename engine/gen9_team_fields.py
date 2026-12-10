@@ -1,5 +1,6 @@
 """Reference-backed fields for the SV team editor; no battle logic."""
 import json
+from engine.gen9_identity import FORM_IDENTITIES
 from pathlib import Path
 
 FORM_ALIASES = {
@@ -29,6 +30,8 @@ def load_species_types(data_dir: Path):
         extra = json.loads(extra_path.read_text(encoding="utf-8"))["pokemon"]
         for name, row in extra.items():
             result.setdefault(name, tuple(row["types"]))
+    for label, (_, pair, _) in FORM_IDENTITIES.items():
+        result.setdefault(label, pair)
     return result
 
 def canonical_option(value, options):

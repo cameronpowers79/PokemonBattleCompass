@@ -1,6 +1,7 @@
 """Evolution guidance from Paldea families and tracker-only supplemental references."""
 import json
 from engine.gen9_team_fields import FORM_ALIASES
+from engine.gen9_identity import FORM_IDENTITIES
 import re
 
 
@@ -41,6 +42,7 @@ def _requirement(step):
 
 def evolution_steps(families, name, gender=None):
     """Normalize plain level requirements only; never infer special conditions."""
+    name = FORM_IDENTITIES.get(name, (None, None, name))[2]
     name = FORM_ALIASES.get(name, name)
     name = {'Wooper': 'Paldean Wooper', 'Kantonian Meowth': 'Meowth',
             'Kantonian Slowpoke': 'Slowpoke', 'Kantonian Slowbro': 'Slowbro',

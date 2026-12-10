@@ -1,0 +1,30 @@
+{
+  "aliases": {
+    "Forest\u2019s Curse": "Forest's Curse"
+  },
+  "validation_only": [],
+  "validation_and_strategy": [
+    "Tail Glow",
+    "Shelter",
+    "Victory Dance",
+    "Take Heart",
+    "Forest's Curse",
+    "Heart Swap",
+    "Hydro Steam",
+    "Psyblade",
+    "Lunar Blessing"
+  ],
+  "excluded_dlc": [
+    "Burning Bulwark",
+    "Electro Shot",
+    "Fickle Beam",
+    "Ivy Cudgel",
+    "Malignant Chain",
+    "Matcha Gotcha",
+    "Mighty Cleave",
+    "Syrup Bomb",
+    "Tachyon Cutter",
+    "Tera Starstorm",
+    "Thunderclap"
+  ]
+}

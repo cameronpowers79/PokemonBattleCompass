@@ -84,7 +84,6 @@ from ui.viewmodels.battle_compass_vm import (
     MatchupViewModel,
     build_battle_compass_view_model,
     get_effectiveness_label,
-    load_reference_data,
 )
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ASSETS_DIR = PROJECT_ROOT / "assets"
@@ -117,7 +116,7 @@ class BattleCompassView:
         self.on_start_new_journey = on_start_new_journey
         self.on_strategy_updated: Callable[[str], None] | None = None
         self.on_journey_updated: Callable[[], None] | None = None
-        reference_data = load_reference_data(game=app_state.game)
+        reference_data = app_state.reference_data
         self.team_data = (
             team_data
             if team_data is not None
@@ -147,17 +146,21 @@ class BattleCompassView:
             and move.get("Move")
         }
         self.type_chart = reference_data["type_chart"]
-        self.learnsets_data = reference_data.get("learnsets_swsh", {})
+        self.learnsets_data = reference_data["learnsets"]
+        self.starter_options = ["Sprigatito", "Fuecoco", "Quaxly"] if app_state.game in ("Scarlet", "Violet") else STARTER_OPTIONS
         self.strategy_pokemon_catalog = self._load_strategy_json(
             DATA_DIR / "journey_pokemon.json"
         )
         self.strategy_item_catalog = self._load_strategy_json(
             DATA_DIR / "journey_items.json"
         )
+        from engine.game_support import matches_game
+        self.strategy_pokemon_catalog = [r for r in self.strategy_pokemon_catalog if matches_game(r, app_state.game)]
+        self.strategy_item_catalog = [r for r in self.strategy_item_catalog if matches_game(r, app_state.game)]
         self.journey_starter = (
             selected_starter
-            if selected_starter in STARTER_OPTIONS
-            else STARTER_OPTIONS[0]
+            if selected_starter in self.starter_options
+            else self.starter_options[0]
         )
         self.selected_starter = self.journey_starter
         self.pending_starter: str | None = None
@@ -186,7 +189,7 @@ class BattleCompassView:
             label="Your Starter",
             value=self.selected_starter,
             options=self._dropdown_options(
-                STARTER_OPTIONS
+                self.starter_options
             ),
             on_select=self._handle_starter_change,
         )
@@ -1841,7 +1844,7 @@ class BattleCompassView:
         requested_starter = event.control.value
         if (
             requested_starter
-            not in STARTER_OPTIONS
+            not in self.starter_options
         ):
             self._sync_dropdowns()
             self.page.update()
@@ -1980,7 +1983,7 @@ class BattleCompassView:
         self.page.pop_dialog()
         if (
             requested_starter
-            in STARTER_OPTIONS
+            in self.starter_options
         ):
             self._apply_starter_selection(
                 requested_starter

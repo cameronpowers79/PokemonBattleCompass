@@ -16,7 +16,7 @@ from typing import Any
 
 from engine.base_stats_registry import role_base_stats
 from engine.coverage_planning import catalog_team_member
-from engine.learnsets import supported_strategy_move_methods, supported_strategy_move_names
+from engine.learnsets import supported_strategy_move_methods, supported_strategy_move_names, with_reference_game
 from engine.team_coverage import _lookup_moves, _move_type, team_coverage, type_multiplier
 
 
@@ -122,7 +122,7 @@ def evaluate_candidate_coverage(
     if len(protected_moves) > 4:
         raise ValueError("A Pokémon cannot have more than four protected moves")
 
-    mon = dict(candidate)
+    mon = with_reference_game(dict(candidate), learnsets_data)
     mon["Pokemon"] = _name_of(candidate)
     # Journey targets store evolution-form typing in `types` rather than
     # Type1/Type2. Resolve it for STAB tie-breaks without mutating the record.

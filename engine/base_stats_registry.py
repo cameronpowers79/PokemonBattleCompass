@@ -37,10 +37,16 @@ def base_stat_profiles(pokemon: dict) -> tuple[tuple[str, dict[str, int]], ...]:
     at level >=20, and Galarian Darmanitan's Zen Mode requires its HA and
     at most half HP. Do not use multiple states as simultaneous stats.
     """
+    game = pokemon.get('_reference_game', 'Sword')
     pid = resolve_pokemon_id(pokemon.get('Pokemon'), gender=pokemon.get('Gender'),
-                             nature=pokemon.get('Nature'), form=pokemon.get('Form'))
+                             nature=pokemon.get('Nature'), form=pokemon.get('Form'),
+                             game=game)
     if not pid:
         return ()
+    from engine.game_support import mechanics_for
+    if mechanics_for(game) == 'sv':
+        stats = base_stats_for_id(pid, game=game)
+        return ((pid, stats),) if stats is not None else ()
     names = [pid]
     ability = str(pokemon.get('Ability') or '').casefold()
     if pid in {'aegislash-shield', 'aegislash-blade', 'aegislash'}:
@@ -75,13 +81,14 @@ def base_stats_for_id(pokemon_id: str, *, game: str = 'Sword') -> dict[str, int]
     """
     from engine.game_support import mechanics_for
     if mechanics_for(game) == 'sv':
-        path = Path(__file__).resolve().parents[1] / 'data' / 'pokemon_base_stats_sv.json'
-        try:
-            records = json.loads(path.read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            records = []
-        for row in records if isinstance(records, list) else []:
-            if row.get('pokemon_id') == pokemon_id and all(type(row.get(k)) is int for k in _KEYS):
-                return {k: row[k] for k in _KEYS}
+        stats = _sv_stats().get(pokemon_id)
+        return dict(stats) if stats is not None else None
     stats = _rows().get(pokemon_id)
     return dict(stats) if stats is not None else None
+
+
+@lru_cache(maxsize=1)
+def _sv_stats():
+    from engine.gen9_data import load_sv_catalogs
+    catalogs = load_sv_catalogs(_PATH.parent, include_supplemental=True)
+    return {r['pokemon_id']: {k:r[k] for k in _KEYS} for r in catalogs['base_stats']}

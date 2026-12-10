@@ -17,7 +17,9 @@ def matches_game(record: dict, game: str) -> bool:
     if isinstance(available, list):
         return game in available
     if isinstance(available, str):
-        return available == game or (available == SHARED_GAME and game in ("Sword", "Shield"))
+        return (available == game
+                or (available == SHARED_GAME and game in ("Sword", "Shield"))
+                or (available == "Scarlet and Violet" and game in ("Scarlet", "Violet")))
     return False
 
 

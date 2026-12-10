@@ -9,25 +9,11 @@ def identity(record):
 
 
 def matching_learnsets(record, catalog):
-    name, gender, _ = identity(record)
-    # Only game-appropriate original-form aliases; never fall back to Galar.
-    aliases = {'wooper': 'paldean wooper', 'kantonian meowth': 'meowth',
-               'kantonian persian': 'persian', 'kantonian slowpoke': 'slowpoke',
-               'kantonian slowbro': 'slowbro', 'johtonian slowking': 'slowking',
-               'palafin': 'palafin (zero form)', 'gimmighoul': 'gimmighoul (chest form)',
-               'toxtricity': 'toxtricity (amped form)' }
-    if name == 'indeedee':
-        names = {'indeedee male', 'indeedee female'}
-    elif name == 'toxtricity':
-        # Nature can be changed by mints and does not prove a form. Do not
-        # certify a move unless both forms can learn it when unspecified.
-        names = {'toxtricity (amped form)', 'toxtricity (low key form)'}
-    else:
-        names = {aliases.get(name, name)}
-    matches = [v for v in catalog.values() if v['name'].casefold() in names
-               and (not v.get('gender') or not gender or v['gender'].casefold() == gender)]
-    # No optimistic union across ambiguous forms.
-    return matches
+    from engine.gen9_identity import resolve_sv_candidates
+    keys = resolve_sv_candidates(record.get('Pokemon'), gender=record.get('Gender'),
+                                 nature=record.get('Nature'), form=record.get('Form'))
+    # Missing candidate references are unknown, not permission to certify.
+    return [catalog[k] for k in keys] if keys and all(k in catalog for k in keys) else []
 
 
 def move_verified(record, move, catalog):
