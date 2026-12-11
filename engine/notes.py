@@ -1,12 +1,16 @@
+from engine.battle_context import BATTLE_GAME_KEY, context_for_pair
+from engine.status_protection import priority_block_reason, status_block_reason, is_sv
 from engine.mechanics import (
     WEATHER_SETTING_ABILITIES,
-    ability_rule_applies,
     get_ability_multiplier,
     get_applicable_ability_rules,
     get_guaranteed_weather,
     get_type_multiplier,
+    get_battle_types,
+    get_effective_move_type,
     get_weather_damage_multiplier,
     get_weather_defense_stat_multiplier,
+    move_is_wind,
 )
 NOTE_INFO = "info"
 NOTE_OPPORTUNITY = "opportunity"
@@ -155,10 +159,7 @@ def get_damage_ability_notes(
     ability_rules,
     perspective,
 ):
-    defender_types = [
-        defender.get("Type1"),
-        defender.get("Type2"),
-    ]
+    defender_types = get_battle_types(defender)
     type_multiplier = get_type_multiplier(
         move.get("Type"),
         defender_types,
@@ -195,10 +196,7 @@ def get_blocked_move_ability_notes(
 ):
     """Explain damaging moves completely blocked by the defender's Ability."""
     notes = []
-    defender_types = [
-        defender.get("Type1"),
-        defender.get("Type2"),
-    ]
+    defender_types = get_battle_types(defender)
     for move in attacker_moves:
         if (
             move.get("Category") == "Status"
@@ -270,10 +268,7 @@ def get_ability_bypass_note(
     )
     if not bypasses_defender_ability:
         return None
-    defender_types = [
-        defender.get("Type1"),
-        defender.get("Type2"),
-    ]
+    defender_types = get_battle_types(defender)
     type_multiplier = get_type_multiplier(
         move.get("Type"),
         defender_types,
@@ -282,14 +277,11 @@ def get_ability_bypass_note(
     if type_multiplier == 0:
         return None
     would_block_move = any(
-        rule.get("Ability") == defender_ability
-        and rule.get("Effect") == "Immunity"
-        and ability_rule_applies(
-            rule,
-            move,
-            type_multiplier,
+        rule.get("Effect") == "Immunity"
+        for rule in get_applicable_ability_rules(
+            defender, move, ability_rules, type_multiplier,
+            context=context_for_pair(attacker, defender),
         )
-        for rule in ability_rules
     )
     if not would_block_move:
         return None
@@ -442,6 +434,64 @@ def get_tactical_ability_notes(defender, best_move, ability_rules, has_ohko_note
         if built_note:
             notes.append(built_note)
     return notes
+def get_conditional_ability_notes(attacker, defender, attacker_moves, opponent_moves, ability_rules):
+    """Presentation only: never infer a trigger, status, hazard or stat stage."""
+    if not is_sv(attacker, defender):
+        return []
+    notes = []
+    def damaging(moves):
+        return [m for m in moves if m.get("Category") in {"Physical", "Special"}]
+    for holder, other, own_moves, opposing_moves, own in (
+        (attacker, defender, attacker_moves, opponent_moves, True),
+        (defender, attacker, opponent_moves, attacker_moves, False),
+    ):
+        ability = holder.get("Ability")
+        name = holder.get("Nickname") or holder.get("Pokemon") or "The Pokémon"
+        category = NOTE_OPPORTUNITY if own else NOTE_CAUTION
+        prefix = f"{name}'s {ability}"
+        attacks = damaging(opposing_moves)
+        own_attacks = damaging(own_moves)
+        text = None
+        if ability == "Guard Dog" and other.get("Ability") == "Intimidate":
+            text = f"{prefix} reverses Intimidate into a one-stage Attack increase."
+        elif ability == "Toxic Debris" and any(m.get("Category") == "Physical" for m in attacks):
+            text = f"{prefix} may establish Toxic Spikes when hit by physical attacks, potentially poisoning subsequent opponents on entry."
+        elif ability == "Toxic Chain" and own_attacks and not status_block_reason(holder, other, own_attacks[0], "poison", targeted=False, ability_rules=ability_rules):
+            text = f"{prefix} may badly poison the target with a damaging move."
+        elif ability == "Anger Shell" and attacks:
+            text = f"{prefix} can raise Attack, Special Attack and Speed while lowering Defense and Special Defense when an attack reduces its HP to half or below."
+        elif ability == "Electromorphosis" and attacks and any(get_effective_move_type(holder, m) == "Electric" for m in own_attacks):
+            text = f"{prefix} can charge its next Electric attack after taking damage."
+        elif ability == "Wind Power" and any(move_is_wind(m) for m in attacks) and any(get_effective_move_type(holder, m) == "Electric" for m in own_attacks):
+            text = f"{prefix} can charge its next Electric attack if hit by a wind move."
+        elif ability == "Wind Rider" and any(move_is_wind(m) for m in opposing_moves):
+            if any(any(r.get("Ability") == ability and r.get("Effect") == "Immunity"
+                       for r in get_applicable_ability_rules(holder, m, ability_rules, 1, other))
+                   for m in opposing_moves if move_is_wind(m)):
+                text = f"{prefix} can raise Attack when it blocks a wind move."
+        elif ability in {"Thermal Exchange", "Well-Baked Body"}:
+            fire = [m for m in attacks if get_effective_move_type(other, m) == "Fire"]
+            if ability == "Well-Baked Body":
+                fire = [m for m in fire if any(r.get("Ability") == ability and r.get("Effect") == "Immunity" for r in get_applicable_ability_rules(holder, dict(m, Type="Fire"), ability_rules, 1, other))]
+            if fire:
+                stat = "Attack" if ability == "Thermal Exchange" else "Defense"
+                text = f"{prefix} can raise {stat} in response to a qualifying Fire attack."
+        elif ability == "Supreme Overlord" and own_attacks:
+            text = f"{prefix} may increase damage based on previously defeated allies."
+        if text:
+            notes.append(note(category, text))
+    return notes
+
+
+def get_opportunist_setup_note(attacker, defender, setup_move):
+    """Warn only for the actual selected setup move, without copying stages."""
+    if (not is_sv(attacker, defender) or defender.get("Ability") != "Opportunist"
+            or setup_move.get("StageChangeTarget") != "User"
+            or not any((setup_move.get(key) or 0) > 0 for key in
+                       ("AtkStageChange", "DefStageChange", "SpAStageChange", "SpDStageChange", "SpeStageChange"))):
+        return None
+    return note(NOTE_CAUTION, f"{defender.get('Pokemon') or 'The opponent'}'s Opportunist can copy the stat increases from {setup_move.get('Move')}; copied boosts are not modeled.")
+
 # ---------- Tactical item notes ----------
 
 
@@ -588,6 +638,8 @@ def get_move_type_list(pokemon):
     for slot in range(1, 5):
         move_name = pokemon.get(f"Move{slot}")
         move_type = pokemon.get(f"Move{slot}Type")
+        if pokemon.get(BATTLE_GAME_KEY) in ("Scarlet", "Violet"):
+            move_type = get_effective_move_type(pokemon, {"Move": move_name, "Type": move_type, "Category": pokemon.get(f"Move{slot}Category")})
         move_power = pokemon.get(f"Move{slot}Power")
         move_category = pokemon.get(f"Move{slot}Category")
         if not move_name or not move_type:
@@ -618,10 +670,7 @@ def get_immune_and_resisted_types(
     ability_rules,
     opponent_moves=None,
 ):
-    pokemon_types = [
-        pokemon.get("Type1"),
-        pokemon.get("Type2"),
-    ]
+    pokemon_types = get_battle_types(pokemon)
     immune_types = []
     resisted_types = []
     moves = (
@@ -649,6 +698,8 @@ def get_immune_and_resisted_types(
             * ability_multiplier
         )
         if final_multiplier == 0:
+            if type_multiplier != 0 and priority_block_reason(opponent, pokemon, move, ability_rules=ability_rules):
+                continue  # individual moves, not the entire type
             immune_types.append(move_type)
         elif 0 < final_multiplier < 1:
             resisted_types.append(move_type)
@@ -664,10 +715,7 @@ def has_ability_immunity(
     ability_rules,
     opponent_moves=None,
 ):
-    pokemon_types = [
-        pokemon.get("Type1"),
-        pokemon.get("Type2"),
-    ]
+    pokemon_types = get_battle_types(pokemon)
     moves = (
         opponent_moves
         if opponent_moves is not None
@@ -698,7 +746,7 @@ def has_ability_immunity(
 
 
 def has_type_immunity(pokemon, opponent):
-    pokemon_types = [pokemon.get("Type1"), pokemon.get("Type2")]
+    pokemon_types = get_battle_types(pokemon)
     for move in get_move_type_list(opponent):
         if get_type_multiplier(move["Type"], pokemon_types) == 0:
             return True
@@ -944,6 +992,16 @@ def build_battle_notes(
             ability_rules=ability_rules,
         )
     )
+    if is_sv(attacker, defender):
+        for move in attacker_moves:
+            name = str(move.get("Move") or "")
+            effect = move.get("StatusEffect") or ({"Leech Seed": "seed", "Yawn": "sleep", "Confuse Ray": "confusion", "Salt Cure": "salt cure", "Baneful Bunker": "poison"}.get(name))
+            if not effect and name not in {"Strength Sap", "Screech", "Taunt", "Encore"}:
+                continue
+            reason = status_block_reason(attacker, defender, move, effect, targeted=name not in {"Toxic Spikes", "Baneful Bunker"}, ability_rules=ability_rules)
+            if reason:
+                scope = "secondary effect" if move.get("Category") != "Status" else "effect" if name == "Baneful Bunker" else "effect on this target" if name == "Toxic Spikes" else "setup"
+                notes.append(note(NOTE_CAUTION, f"{name} {scope}: {reason}"))
     if worst_move:
         notes.extend(
             get_damage_ability_notes(
@@ -987,6 +1045,9 @@ def build_battle_notes(
             has_ohko_note
         )
     )
+    notes.extend(get_conditional_ability_notes(
+        attacker, defender, attacker_moves, opponent_moves, ability_rules,
+    ))
     notes.extend(
         get_tactical_item_notes(
             attacker,
@@ -1094,6 +1155,27 @@ def build_durability_reason(
     ability_rules,
     opponent_moves=None,
 ):
+    # Wind Rider blocks individual wind moves, not every attack of their types.
+    # Avoid describing (for example) Heat Wave immunity as Fire immunity.
+    if is_sv(opponent, pokemon) and pokemon.get("Ability") in {"Armor Tail", "Dazzling", "Queenly Majesty"}:
+        moves = opponent_moves if opponent_moves is not None else get_move_type_list(opponent)
+        blocked = [m.get("Move") for m in moves if m.get("Category") in {"Physical", "Special"} and priority_block_reason(opponent, pokemon, m, ability_rules=ability_rules)]
+        if blocked:
+            return f"{pokemon.get('Pokemon') or 'This Pokémon'}'s {pokemon['Ability']} blocks {unique_text_list(blocked)}"
+    if (context_for_pair(opponent, pokemon).mechanics_family == "sv"
+            and pokemon.get("Ability") == "Wind Rider"):
+        moves = opponent_moves if opponent_moves is not None else get_move_type_list(opponent)
+        blocked = []
+        for move in moves:
+            if move.get("Category") not in {"Physical", "Special"} or not move_is_wind(move):
+                continue
+            effectiveness = get_type_multiplier(move.get("Type"), get_battle_types(pokemon))
+            if effectiveness > 0 and get_ability_multiplier(
+                    pokemon, move, ability_rules, effectiveness, opponent) == 0:
+                blocked.append(move.get("Move"))
+        if blocked:
+            name = pokemon.get("Pokemon") or "This Pokémon"
+            return f"{name}'s Wind Rider blocks {unique_text_list(blocked)}"
     immune_types, resisted_types = get_immune_and_resisted_types(
         pokemon,
         opponent,

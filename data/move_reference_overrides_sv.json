@@ -1,0 +1,41 @@
+{
+  "Ally Switch": {
+    "Priority": 2
+  },
+  "Avalanche": {
+    "Priority": -4
+  },
+  "Circle Throw": {
+    "Priority": -6
+  },
+  "Counter": {
+    "Priority": -5
+  },
+  "Dragon Tail": {
+    "Priority": -6
+  },
+  "Mirror Coat": {
+    "Priority": -5
+  },
+  "Rage Powder": {
+    "Priority": 2
+  },
+  "Roar": {
+    "Priority": -6
+  },
+  "Spiky Shield": {
+    "Priority": 4
+  },
+  "Teleport": {
+    "Priority": -6
+  },
+  "Whirlwind": {
+    "Priority": -6
+  },
+  "Chilly Reception": {
+    "Priority": -6
+  },
+  "Beak Blast": {
+    "Priority": -3
+  }
+}

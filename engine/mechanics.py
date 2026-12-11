@@ -1,4 +1,5 @@
 from engine.data_loader import load_json
+from engine.battle_context import is_tera_active, context_for_pair
 
 
 ABILITY_BYPASS_NAMES = {
@@ -87,10 +88,13 @@ def get_active_tera_type(pokemon, context=None, *, attacker=False):
 
     A Tera Type alone does not imply an activated Terastallization.
     """
-    if context is None or context.mechanics_family != "sv":
+    if context is None:
+        active = is_tera_active(pokemon)
+    elif context.mechanics_family != "sv":
         return None
-    active = (context.attacker_terastallized if attacker
-              else context.defender_terastallized)
+    else:
+        active = (context.attacker_terastallized if attacker
+                  else context.defender_terastallized)
     if not active:
         return None
     tera_type = str(pokemon.get("TeraType") or "").strip()
@@ -138,6 +142,55 @@ def get_effective_pokemon_types(pokemon, *, context=None, attacker=False):
     ]
 
 
+def get_battle_types(pokemon):
+    """Active defensive types in a snapshot; otherwise preserve stored typing."""
+    if is_tera_active(pokemon):
+        return get_effective_pokemon_types(pokemon)
+    return [pokemon.get("Type1"), pokemon.get("Type2")]
+
+
+# Scarlet/Violet move classes (not the broader Legends Z-A slicing list).
+_SLICING_MOVES = frozenset("cut|razor leaf|slash|fury cutter|air cutter|aerial ace|leaf blade|night slash|air slash|x-scissor|psycho cut|cross poison|sacred sword|razor shell|secret sword|solar blade|behemoth blade|stone axe|ceaseless edge|population bomb|kowtow cleave|psyblade|bitter blade|aqua cutter|mighty cleave|tachyon cutter".split("|"))
+_WIND_MOVES = frozenset("gust|whirlwind|blizzard|aeroblast|icy wind|twister|heat wave|air cutter|hurricane|petal blizzard|fairy wind|springtide storm|bleakwind storm|wildbolt storm|sandsear storm".split("|"))
+
+
+def move_is_slicing(move):
+    return str(move.get("Move") or "").strip().casefold() in _SLICING_MOVES
+
+
+def move_is_wind(move):
+    return str(move.get("Move") or "").strip().casefold() in _WIND_MOVES
+
+
+def galvanize_applies(attacker, move, context=None):
+    context = context_for_pair(attacker, {}, context)
+    return (context.mechanics_family == "sv"
+            and str(attacker.get("Ability") or "").strip().casefold() == "galvanize"
+            and move.get("Category") in {"Physical", "Special"}
+            and move.get("Type") == "Normal"
+            and not (str(move.get("Move") or "").casefold() == "tera blast"
+                     and get_active_tera_type(attacker, context, attacker=True)))
+
+
+_SV_DEFENSIVE_RULES = (
+    {"Ability": "Earth Eater", "Effect": "Immunity", "TargetType": "Ground", "Modifier": 0},
+    {"Ability": "Well-Baked Body", "Effect": "Immunity", "TargetType": "Fire", "Modifier": 0},
+    {"Ability": "Wind Rider", "Effect": "Immunity", "TargetType": "Wind", "Modifier": 0},
+    {"Ability": "Purifying Salt", "Effect": "Reduction", "TargetType": "Ghost", "Modifier": 0.5},
+)
+_RUIN_STATS = {"sword of ruin": "DEF", "beads of ruin": "SPD",
+               "tablets of ruin": "ATK", "vessel of ruin": "SPA"}
+
+
+def get_ruin_stat_multiplier(pokemon, other, stat, context=None):
+    """Continuous field effects; not stat stages or bypassable hit effects."""
+    if context_for_pair(pokemon, other, context).mechanics_family != "sv":
+        return 1.0
+    own = str(pokemon.get("Ability") or "").strip().casefold()
+    opposing = str(other.get("Ability") or "").strip().casefold()
+    return 0.75 if own != opposing and _RUIN_STATS.get(opposing) == stat else 1.0
+
+
 def get_effective_move_type(attacker, move, *, context=None):
     """Return a move's deterministic active type for this attacker."""
 
@@ -149,7 +202,10 @@ def get_effective_move_type(attacker, move, *, context=None):
     ).strip().casefold()
 
     if move_name == "tera blast":
-        return get_active_tera_type(attacker, context, attacker=True) or "Normal"
+        active = get_active_tera_type(attacker, context, attacker=True)
+        if active:
+            return active
+        return "Electric" if galvanize_applies(attacker, dict(move, Type="Normal"), context) else "Normal"
 
     if move_name == "multi-attack":
         memory_type = get_silvally_memory_type(
@@ -158,7 +214,7 @@ def get_effective_move_type(attacker, move, *, context=None):
         if memory_type:
             return memory_type
 
-    return move.get("Type")
+    return "Electric" if galvanize_applies(attacker, move, context) else move.get("Type")
 
 
 def get_guaranteed_weather(attacker, defender):
@@ -209,6 +265,7 @@ def get_weather_defense_stat_multiplier(
     defender,
     move,
     weather,
+    *, context=None,
 ):
     """Return deterministic weather's modifier to the targeted defense."""
 
@@ -217,7 +274,7 @@ def get_weather_defense_stat_multiplier(
 
     defender_types = set(
         get_effective_pokemon_types(
-            defender
+            defender, context=context
         )
     )
 
@@ -681,6 +738,8 @@ def ability_rule_applies(
     move_category = move.get("Category")
 
     if effect == "Immunity":
+        if target_type == "Wind" and move_is_wind(move):
+            return True
         if target_type == move_type:
             return True
 
@@ -747,6 +806,7 @@ def get_applicable_ability_rules(
     ability_rules,
     effectiveness=1,
     attacker=None,
+    *, context=None,
 ):
     """Return defensive Ability rules that apply to this specific move."""
 
@@ -763,9 +823,15 @@ def get_applicable_ability_rules(
     ):
         return []
 
+    rules = ability_rules
+    if context_for_pair(attacker or {}, defender, context).mechanics_family == "sv":
+        from engine.status_protection import priority_block_reason
+        if attacker and move.get("Category") != "Status" and priority_block_reason(attacker, defender, move, context, ability_rules):
+            return [{"Ability": ability_name, "Effect": "Immunity", "Modifier": 0}]
+        rules = (*ability_rules, *_SV_DEFENSIVE_RULES)
     return [
         rule
-        for rule in ability_rules
+        for rule in rules
         if (
             rule.get("Ability") == ability_name
             and rule.get("Effect")
@@ -789,6 +855,7 @@ def get_ability_multiplier(
     ability_rules,
     effectiveness=1,
     attacker=None,
+    *, context=None,
 ):
     multiplier = 1
 
@@ -798,6 +865,7 @@ def get_ability_multiplier(
         ability_rules,
         effectiveness,
         attacker,
+        context=context,
     ):
         modifier = rule.get(
             "Modifier",
@@ -843,6 +911,7 @@ def get_attack_reduction_multiplier(
     defender,
     move,
     ability_rules,
+    *, context=None,
 ):
     defender_ability = defender.get("Ability")
 
@@ -857,10 +926,11 @@ def get_attack_reduction_multiplier(
             continue
 
         if rule.get("TargetType") == move.get("Category"):
-            return rule.get(
-                "Modifier",
-                1,
-            )
+            if (defender_ability == "Intimidate"
+                    and attacker.get("Ability") == "Guard Dog"
+                    and context_for_pair(attacker, defender, context).mechanics_family == "sv"):
+                return 1 if move.get("DamageMethod") in {"UseDEF", "TargetATK"} else 1.5
+            return rule.get("Modifier", 1)
 
     return 1
 
@@ -884,8 +954,8 @@ _PULSE_MOVES = {
 }
 
 
-def get_direct_ability_power_multiplier(attacker, move):
-    """Deterministic Gen VIII power modifiers when the relevant move is used.
+def get_direct_ability_power_multiplier(attacker, move, *, context=None):
+    """Deterministic generation-aware power modifiers for the relevant move.
 
     These are conditional on an equipped Ability, not species eligibility. Effects
     needing prior triggers (Flash Fire), doubles allies, or uncertain battle state
@@ -909,10 +979,18 @@ def get_direct_ability_power_multiplier(attacker, move):
         return 1.5
     if ability == "punk rock" and move_is_sound_based(move):
         return 1.3
-    if ability == "dragon's maw" and mtype == "Dragon":
+    sv = context_for_pair(attacker, {}, context).mechanics_family == "sv"
+    # The Gen IX PokéAPI catalog uses a typographic apostrophe.
+    if (ability == "dragon's maw" or (sv and ability == "dragon’s maw")) and mtype == "Dragon":
         return 1.5
     if ability == "transistor" and mtype == "Electric":
+        return 1.3 if sv else 1.5
+    if sv and ability == "sharpness" and move_is_slicing(move):
         return 1.5
+    if sv and ability == "rocky payload" and mtype == "Rock":
+        return 1.5
+    if sv and ability == "galvanize" and (move.get("_galvanized") or galvanize_applies(attacker, move, context)):
+        return 1.2
     if ability == "water bubble" and mtype == "Water":
         return 2.0
     return 1.0
@@ -922,8 +1000,9 @@ def get_move_power_multiplier(
     attacker,
     move,
     ability_rules,
+    *, context=None,
 ):
-    direct_multiplier = get_direct_ability_power_multiplier(attacker, move)
+    direct_multiplier = get_direct_ability_power_multiplier(attacker, move, context=context)
     ability_name = attacker.get("Ability")
 
     if not ability_name:

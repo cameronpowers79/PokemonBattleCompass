@@ -1,7 +1,7 @@
 """Validated, immutable game-mechanics identity for battle calculations.
 
-Milestone 0.2: transport only. Generation-specific effects (Tera, Snow, etc.)
-are intentionally NOT activated by selecting an SV context yet.
+Selecting SV alone does not activate Terastallization. Pair contexts identify
+each participant explicitly; live battle snapshots carry transient flags.
 """
 from __future__ import annotations
 
@@ -45,3 +45,30 @@ def resolve_battle_context(context: BattleContext | None = None) -> BattleContex
     if not isinstance(context, BattleContext):
         raise TypeError("context must be a BattleContext or None")
     return context
+
+
+# These keys exist only on short-lived battle snapshots, never on owned Pokémon
+# or on the source opponent catalog. Copies made by setup/strategy projections
+# retain the flags, so even deeply nested incoming/outgoing calls can resolve
+# the correct participant roles without mutable global context.
+BATTLE_GAME_KEY = "_battle_game"
+BATTLE_TERA_KEY = "_battle_terastallized"
+
+
+def context_for_pair(attacker, defender, context=None):
+    """Resolve explicit context first, otherwise derive it from battle snapshots."""
+    if context is not None:
+        return resolve_battle_context(context)
+    game = attacker.get(BATTLE_GAME_KEY) or defender.get(BATTLE_GAME_KEY)
+    if not game:
+        return BattleContext()
+    return BattleContext(
+        game,
+        attacker_terastallized=attacker.get(BATTLE_TERA_KEY) is True,
+        defender_terastallized=defender.get(BATTLE_TERA_KEY) is True,
+    )
+
+
+def is_tera_active(pokemon):
+    return (isinstance(pokemon, dict) and pokemon.get(BATTLE_GAME_KEY) in ("Scarlet", "Violet")
+            and pokemon.get(BATTLE_TERA_KEY) is True)

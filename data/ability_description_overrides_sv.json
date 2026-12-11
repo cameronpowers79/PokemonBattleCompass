@@ -1,0 +1,270 @@
+[
+  {
+    "Ability": "Adaptability",
+    "Description": "Increases the same-type attack bonus; when Terastallized, applies to the Tera type only."
+  },
+  {
+    "Ability": "Anger Shell",
+    "Description": "Once an attack reduces HP to half or less, raises Attack, Special Attack and Speed by one stage and lowers both defenses by one stage."
+  },
+  {
+    "Ability": "Armor Tail",
+    "Description": "Blocks opposing increased-priority moves directed at the holder or its allies."
+  },
+  {
+    "Ability": "Battle Bond",
+    "Description": "Once per battle, knocking out an opponent with a damaging move raises Attack, Special Attack and Speed by one stage."
+  },
+  {
+    "Ability": "Beads of Ruin",
+    "Description": "Reduces the Special Defense of other Pokémon on the field by 25%."
+  },
+  {
+    "Ability": "Comatose",
+    "Description": "Acts as though asleep without actually falling asleep; prevents other major status conditions."
+  },
+  {
+    "Ability": "Commander",
+    "Description": "In doubles, Tatsugiri enters an allied Dondozo’s mouth and raises Dondozo’s five non-HP stats by two stages."
+  },
+  {
+    "Ability": "Costar",
+    "Description": "Copies an ally’s stat stages upon entering battle."
+  },
+  {
+    "Ability": "Cud Chew",
+    "Description": "After consuming a Berry, repeats its effect at the end of the following turn."
+  },
+  {
+    "Ability": "Dancer",
+    "Description": "Copies dance moves used by other Pokémon immediately after they are used."
+  },
+  {
+    "Ability": "Dauntless Shield",
+    "Description": "Raises Defense one stage on the first entry into battle only."
+  },
+  {
+    "Ability": "Dazzling",
+    "Description": "Blocks opposing increased-priority moves directed at the holder or its allies."
+  },
+  {
+    "Ability": "Disguise",
+    "Description": "Blocks damage from the first damaging hit, then costs one eighth of maximum HP and changes Mimikyu to Busted Form."
+  },
+  {
+    "Ability": "Dragon's Maw",
+    "Description": "Increases Dragon-type move power by 50%."
+  },
+  {
+    "Ability": "Dragon’s Maw",
+    "Description": "Increases Dragon-type move power by 50%."
+  },
+  {
+    "Ability": "Earth Eater",
+    "Description": "Ground-type moves heal the holder by one quarter of its maximum HP instead of damaging it."
+  },
+  {
+    "Ability": "Electromorphosis",
+    "Description": "Being hit charges the holder, doubling the power of its next Electric-type attack."
+  },
+  {
+    "Ability": "Galvanize",
+    "Description": "Changes Normal-type moves to Electric and increases their power by 20%."
+  },
+  {
+    "Ability": "Good as Gold",
+    "Description": "Grants immunity to status-category moves directed at the holder by other Pokémon, with certain exceptions."
+  },
+  {
+    "Ability": "Grass Pelt",
+    "Description": "Raises Defense by 50% on Grassy Terrain."
+  },
+  {
+    "Ability": "Guard Dog",
+    "Description": "Prevents forced switching by opposing moves and items, but not voluntary switching or the holder’s own moves or items. Intimidate raises Attack by one stage instead of lowering it."
+  },
+  {
+    "Ability": "Hadron Engine",
+    "Description": "Creates Electric Terrain on entry and boosts Special Attack by approximately one third while that terrain is active."
+  },
+  {
+    "Ability": "Hospitality",
+    "Description": "On entry, restores one quarter of an ally’s maximum HP."
+  },
+  {
+    "Ability": "Ice Body",
+    "Description": "Restores one sixteenth of maximum HP at the end of each turn in snow."
+  },
+  {
+    "Ability": "Ice Face",
+    "Description": "Blocks one physical hit while the ice face is intact; the face regenerates when snow begins or when Eiscue enters battle in snow."
+  },
+  {
+    "Ability": "Illuminate",
+    "Description": "Prevents accuracy reductions and ignores the target’s evasion stat stages."
+  },
+  {
+    "Ability": "Intimidate",
+    "Description": "Lowers opposing Pokémon’s Attack by one stage on entry, unless blocked or reversed by an Ability or other effect."
+  },
+  {
+    "Ability": "Intrepid Sword",
+    "Description": "Raises Attack one stage on the first entry into battle only."
+  },
+  {
+    "Ability": "Libero",
+    "Description": "Changes the holder to the type of its selected move once per switch-in; cannot change a Terastallized holder’s type."
+  },
+  {
+    "Ability": "Lingering Aroma",
+    "Description": "An attacker making contact has its Ability replaced by Lingering Aroma, subject to Ability restrictions."
+  },
+  {
+    "Ability": "Magma Armor",
+    "Description": "Prevents freezing."
+  },
+  {
+    "Ability": "Multitype",
+    "Description": "Changes Arceus’s type to match its held Plate."
+  },
+  {
+    "Ability": "Mycelium Might",
+    "Description": "Status moves act last within their priority bracket but ignore the target’s Ability."
+  },
+  {
+    "Ability": "Opportunist",
+    "Description": "Copies stat increases gained by opponents."
+  },
+  {
+    "Ability": "Orichalcum Pulse",
+    "Description": "Creates harsh sunlight on entry and boosts Attack by approximately one third in sunlight."
+  },
+  {
+    "Ability": "Poison Heal",
+    "Description": "Restores one eighth of maximum HP each turn when poisoned instead of taking poison damage."
+  },
+  {
+    "Ability": "Poison Puppeteer",
+    "Description": "Targets poisoned by Pecharunt’s moves also become confused."
+  },
+  {
+    "Ability": "Power of Alchemy",
+    "Description": "Copies a fainted ally’s Ability, subject to Ability restrictions."
+  },
+  {
+    "Ability": "Protean",
+    "Description": "Changes the holder to the type of its selected move once per switch-in; cannot change a Terastallized holder’s type."
+  },
+  {
+    "Ability": "Protosynthesis",
+    "Description": "In sunlight or after consuming Booster Energy, boosts the highest non-HP stat by 30%, or Speed by 50%."
+  },
+  {
+    "Ability": "Pure Power",
+    "Description": "Doubles Attack."
+  },
+  {
+    "Ability": "Purifying Salt",
+    "Description": "Prevents major status conditions and halves incoming Ghost-type damage."
+  },
+  {
+    "Ability": "Quark Drive",
+    "Description": "On Electric Terrain or after consuming Booster Energy, boosts the highest non-HP stat by 30%, or Speed by 50%."
+  },
+  {
+    "Ability": "Rocky Payload",
+    "Description": "Increases Rock-type move power by 50%."
+  },
+  {
+    "Ability": "Seed Sower",
+    "Description": "Creates Grassy Terrain when the holder is hit by an attack."
+  },
+  {
+    "Ability": "Sharpness",
+    "Description": "Increases slicing move power by 50%."
+  },
+  {
+    "Ability": "Shields Down",
+    "Description": "Minior changes from Meteor to Core Form at half HP or less; Meteor Form prevents major status conditions."
+  },
+  {
+    "Ability": "Slush Rush",
+    "Description": "Doubles Speed in snow."
+  },
+  {
+    "Ability": "Sniper",
+    "Description": "Increases critical-hit damage by 50%; a standard critical hit therefore deals 2.25 times normal damage."
+  },
+  {
+    "Ability": "Snow Cloak",
+    "Description": "Increases evasion in snow by reducing incoming move accuracy to 80%."
+  },
+  {
+    "Ability": "Snow Warning",
+    "Description": "Starts snow for five turns on entry, or eight with Icy Rock."
+  },
+  {
+    "Ability": "Supersweet Syrup",
+    "Description": "On first entry into battle, lowers opposing Pokémon’s evasion by one stage."
+  },
+  {
+    "Ability": "Supreme Overlord",
+    "Description": "Increases damaging move power by 10% per previously fainted ally, up to 50%."
+  },
+  {
+    "Ability": "Sword of Ruin",
+    "Description": "Reduces the Defense of other Pokémon on the field by 25%."
+  },
+  {
+    "Ability": "Synchronize",
+    "Description": "When another Pokémon inflicts burn, paralysis or poison on the holder, attempts to inflict the same condition on that Pokémon."
+  },
+  {
+    "Ability": "Tablets of Ruin",
+    "Description": "Reduces the Attack of other Pokémon on the field by 25%."
+  },
+  {
+    "Ability": "Tera Shift",
+    "Description": "Terapagos changes into Terastal Form on entry."
+  },
+  {
+    "Ability": "Thermal Exchange",
+    "Description": "Prevents burns and raises Attack by one stage when hit by a Fire-type attack."
+  },
+  {
+    "Ability": "Toxic Boost",
+    "Description": "Increases physical move power by 50% while poisoned."
+  },
+  {
+    "Ability": "Toxic Chain",
+    "Description": "Damaging moves have a 30% chance to badly poison the target."
+  },
+  {
+    "Ability": "Toxic Debris",
+    "Description": "Places a layer of Toxic Spikes on the opposing side when hit by a physical attack."
+  },
+  {
+    "Ability": "Transistor",
+    "Description": "Increases Electric-type move power by 30%."
+  },
+  {
+    "Ability": "Vessel of Ruin",
+    "Description": "Reduces the Special Attack of other Pokémon on the field by 25%."
+  },
+  {
+    "Ability": "Well-Baked Body",
+    "Description": "Grants Fire immunity and raises Defense by two stages when hit by a Fire-type move."
+  },
+  {
+    "Ability": "Wind Power",
+    "Description": "Charges the holder when hit by a wind move or when Tailwind begins on its side."
+  },
+  {
+    "Ability": "Wind Rider",
+    "Description": "Grants immunity to wind moves and raises Attack when hit by one or when Tailwind begins on its side."
+  },
+  {
+    "Ability": "Zero to Hero",
+    "Description": "Palafin changes to Hero Form after switching out of battle."
+  }
+]

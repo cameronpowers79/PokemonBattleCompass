@@ -1,0 +1,2 @@
+# Generation reference dependency recovery
+Install over Phase 3B.3a. Restores the revised Phase 3A.10 runtime reference dependencies, using the current Phase 3A.11 supplemental move policy. Includes the original revised generation-reference regression tests. No Journey, assets, opponent data, shared moves, imported supplemental catalog, or 3B mechanics overwritten. No importer rerun required. Extract into project root, preserving paths.

@@ -28,6 +28,9 @@ from engine.strategy_capabilities import (
     project_poisoned_followup,
 )
 from ui.constants import NOTE_ICONS
+from engine.mechanics import get_battle_types
+from engine.status_protection import status_block_reason, is_sv, mycelium_last
+from engine.tera_selection import battle_snapshot, eligible_tera
 from ui.viewmodels.recommendation_explanations import build_recommendation_why
 
 
@@ -153,6 +156,10 @@ class BattleCompassViewModel:
     strategy_fallback_reason: str | None = None
     direct_recommendation_name: str | None = None
     direct_fallback_move_name: str | None = None
+    terastallized_member_id: str | None = None
+    tera_opportunity_member_id: str | None = None
+    tera_opportunity_note: BattleNoteViewModel | None = None
+    tera_eligible_member_ids: tuple[str, ...] = ()
 
 
 def get_matchup_strength(ratio: float, is_immune: bool = False) -> tuple[str, int]:
@@ -194,10 +201,7 @@ def _steel_direct_fallback_reason(
     matchup_results: list[dict],
 ) -> str | None:
     """Explain why Steel matchups may favor direct offense over attrition."""
-    opponent_types = {
-        str(opponent.get("Type1") or ""),
-        str(opponent.get("Type2") or ""),
-    }
+    opponent_types = set(get_battle_types(opponent))
     if "Steel" not in opponent_types:
         return None
     candidates: list[dict] = []
@@ -459,7 +463,7 @@ def _screen_two_turn_survival(setter, opponent, first_screen, moves_data, items,
     second = []
     for move in moves:
         enemy_priority = float(move.get("Priority") or 0)
-        casts_first = screen_priority > enemy_priority or (screen_priority == enemy_priority and own_speed >= enemy_speed)
+        casts_first = screen_priority > enemy_priority or (screen_priority == enemy_priority and own_speed >= enemy_speed and not mycelium_last(setter, opponent, {"Category": "Status"}))
         first_hit = _screen_damage_max(opponent, setter, move,
                                         {first_screen} if casts_first else set(), items, ability_rules)
         second_hit = _screen_damage_max(opponent, setter, move, {first_screen}, items, ability_rules)
@@ -526,7 +530,7 @@ def _screen_order(setter, opponent, available, moves_data, items, ability_rules)
         for move in damaging:
             enemy_priority = float(move.get("Priority") or 0)
             acts_first = (our_priority > enemy_priority or
-                          our_priority == enemy_priority and our_speed >= foe_speed)
+                          our_priority == enemy_priority and our_speed >= foe_speed and not mycelium_last(setter, opponent, {"Category": "Status"}))
             unshielded = _screen_damage_max(opponent, setter, move, set(), items, ability_rules)
             shielded = _screen_damage_max(opponent, setter, move, {screen} if acts_first else set(), items, ability_rules)
             if unshielded is None or shielded is None:
@@ -837,9 +841,11 @@ _STATUS_MOVES = {
 }
 
 
-def _status_applicable(opponent: dict, move_name: str, status: str) -> bool:
+def _status_applicable(opponent: dict, move_name: str, status: str, attacker=None, move=None) -> bool:
     """Conservative checks for known immunities; unknown interactions fall back."""
-    types = {str(opponent.get("Type1") or ""), str(opponent.get("Type2") or "")}
+    if is_sv(attacker or {}, opponent):
+        return not status_block_reason(attacker or {}, opponent, move or {"Move": move_name, "Category": "Status"}, status)
+    types = set(get_battle_types(opponent))
     ability = str(opponent.get("Ability") or "").casefold().strip()
     if ability in {"magic bounce", "good as gold", "comatose", "purifying salt"}:
         return False
@@ -887,7 +893,7 @@ def _status_payoff(team_data, opponent, moves_data, items, ability_rules, status
     return max(options, key=lambda row: row[0]) if options else None
 
 
-def _status_speed_analysis(setter, opponent, status, items):
+def _status_speed_analysis(setter, opponent, status, items, move=None):
     """Compare actual equipped Speed against modeled opposing Speed.
 
     Only deterministic entry weather is assumed; manually-set rain and
@@ -907,6 +913,8 @@ def _status_speed_analysis(setter, opponent, status, items):
     if required_weather and weather == required_weather:
         enemy *= 2
     uncertain = bool(required_weather and weather is None)
+    if mycelium_last(setter, opponent, move or {"Category": "Status"}):
+        return 0, "Mycelium Might acts last within its priority bracket when using status moves; paralysis does not give this status move a turn-order advantage. "
     if own <= 0 or enemy <= 0 or status != "paralysis":
         return 0, ""
     after = enemy * 0.5
@@ -947,15 +955,17 @@ def _status_control_battle_plan(team_data, opponent, matchups, moves_data, items
         for move in get_moves(member, moves_data):
             move_name = str(move.get("Move") or "")
             status = _STATUS_MOVES.get(move_name)
-            if not status or not _status_applicable(opponent, move_name, status):
+            if move_name == "Nuzzle" and is_sv(member, opponent):
+                status = "paralysis"
+            if not status or not _status_applicable(opponent, move_name, status, member, move):
                 continue
             accuracy = float(move.get("Accuracy") or 0)
             if accuracy <= 0:
                 accuracy = 100 if move_name in {"Glare", "Spore"} else 0
             if accuracy < 70:
                 continue
-            priority = str(member.get("Ability") or "").casefold() == "prankster"
-            if priority and "Dark" in {opponent.get("Type1"), opponent.get("Type2")}:
+            priority = str(member.get("Ability") or "").casefold() == "prankster" and move.get("Category") == "Status"
+            if priority and "Dark" in set(get_battle_types(opponent)):
                 continue
             ratio = float(result.get("Ratio") or 0)
             if ratio < 0.75 and not priority:
@@ -963,7 +973,7 @@ def _status_control_battle_plan(team_data, opponent, matchups, moves_data, items
             # Status control retains value even when Hex cannot affect this target.
             # Burn is especially helpful versus physical threats, independently
             # of any projected status-amplified attack.
-            speed_flip, speed_note = _status_speed_analysis(member, opponent, status, items)
+            speed_flip, speed_note = _status_speed_analysis(member, opponent, status, items, move)
             control_value = (3 if status == "burn" and physical_threat else
                              2 if status == "paralysis" else 1)
             pivot = any(member.get(f"Move{i}") in {"U-turn", "Volt Switch", "Parting Shot", "Flip Turn"}
@@ -1034,7 +1044,7 @@ def _status_control_battle_plan(team_data, opponent, matchups, moves_data, items
                 payoff = None
     name = pokemon_display_name(setter)
     ratio = float(result.get("Ratio") or 0)
-    priority = str(setter.get("Ability") or "").casefold() == "prankster"
+    priority = str(setter.get("Ability") or "").casefold() == "prankster" and move_name != "Nuzzle"
     if (ratio >= 1.5 and accuracy >= 85) or (priority and ratio >= 0.8 and accuracy >= 85):
         fit, rank = "Strong", 3
     elif ratio >= 0.9:
@@ -1503,7 +1513,7 @@ def _setup_offense_battle_plan(team_data, opponent, matchups, moves_data, items,
             priority = int(float(setup.get("Priority") or 0))
             if str(member.get("Ability") or "").casefold() == "prankster":
                 priority += 1
-            acts_first = priority > 0 or (priority == 0 and own_speed >= opponent_speed and not uncertain_weather)
+            acts_first = priority > 0 or (priority == 0 and own_speed >= opponent_speed and not uncertain_weather and not mycelium_last(member, opponent, setup))
             risk_ratio = float(worst_max) / hp
             # Unsafe two-turn setup is not justified by a hypothetical payoff.
             if risk_ratio > 0.70 and not acts_first:
@@ -1715,7 +1725,7 @@ def _contact_punishment_plan(team_data, opponent, matchups, moves_data, items, a
     # override an otherwise sound Iron Defense line.
     if contact_share < 1.0:
         return None
-    target_types = {str(opponent.get("Type1") or ""), str(opponent.get("Type2") or "")}
+    target_types = set(get_battle_types(opponent))
     target_ability = str(opponent.get("Ability") or "").casefold()
     candidates = []
     for member in team_data:
@@ -1746,8 +1756,11 @@ def _contact_punishment_plan(team_data, opponent, matchups, moves_data, items, a
             if guard == "Baneful Bunker":
                 # Unlike direct Toxic, Baneful Bunker's contact poisoning is not
                 # modeled as Corrosion bypassing type immunity.
-                if (target_types & {"Poison", "Steel"}
-                    or target_ability in {"immunity", "pastel veil", "comatose", "purifying salt"}):
+                if is_sv(member, opponent):
+                    if status_block_reason(member, opponent, lookup.get(guard, {"Move": guard, "Category": "Status"}), "poison", targeted=False, ability_rules=ability_rules):
+                        continue
+                elif (target_types & {"Poison", "Steel"}
+                      or target_ability in {"immunity", "pastel veil", "comatose", "purifying salt"}):
                     continue
                 payoff = None
                 venoshock = lookup.get("Venoshock") if "Venoshock" in equipped else None
@@ -1883,9 +1896,7 @@ def _defensive_setup_boosts(move, member):
         return None
     if str(move.get("ActivationCondition") or "Always") != "Always":
         return None
-    if str(move.get("Move") or "") == "Curse" and "Ghost" in {
-        str(member.get("Type1") or ""), str(member.get("Type2") or "")
-    }:
+    if str(move.get("Move") or "") == "Curse" and "Ghost" in set(get_battle_types(member)):
         return None
     defense = int(move.get("DefStageChange") or 0)
     special = int(move.get("SpDStageChange") or 0)
@@ -2344,9 +2355,9 @@ def _defensive_attrition_counterattack(team_data, opponent, matchups, moves_data
             str(member.get("Ability") or "") in {"Iron Barbs", "Rough Skin"}
             or str(member.get("Item") or member.get("HeldItem") or "") == "Rocky Helmet"
         )
-        can_seed = "Leech Seed" in equipped and "Grass" not in {
-            str(opponent.get("Type1") or ""), str(opponent.get("Type2") or "")
-        }
+        can_seed = "Leech Seed" in equipped and "Grass" not in set(get_battle_types(opponent)) and not status_block_reason(member, opponent, {"Move": "Leech Seed", "Category": "Status"}, "seed")
+        if status_block_reason(member, opponent, {"Move": "Strength Sap", "Category": "Status"}):
+            recovery_moves.discard("Strength Sap")
         # The contact-protection route remains evaluated separately; don't
         # count plain Protect/Detect as a persistent attrition mechanism here.
         has_sustain_or_chip = bool(equipped & recovery_moves) or can_seed or contact_chip
@@ -2625,7 +2636,7 @@ def _unmodeled_weather_notes(member: dict, weather: str | None) -> list[BattleNo
         return []
     ability = str(member.get("Ability") or "").strip()
     name = pokemon_display_name(member)
-    types = {str(member.get(key) or "").title() for key in ("Type1", "Type2")}
+    types = {str(value or "").title() for value in get_battle_types(member)}
     notes: list[BattleNoteViewModel] = []
 
     def add(category: str, message: str) -> None:
@@ -2974,7 +2985,7 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
             flip = bool(before_speed <= opponent_speed < after_speed)
             # A nominal STAB attack alone isn't enough: weather must deliver a
             # real payoff in damage, Speed, or sand-based defense.
-            sand_wall = weather == 'Sandstorm' and 'Rock' in {beneficiary.get('Type1'), beneficiary.get('Type2')}
+            sand_wall = weather == 'Sandstorm' and 'Rock' in set(get_battle_types(beneficiary))
             benefit = max(projected - normal, 0.0) / max(normal, 1.0)
             # An automatic setter can still be the best immediate attacker even
             # when weather improves accuracy or team utility rather than raw
@@ -3594,7 +3605,7 @@ def _weather_conditional_ohko_notes(member, opponent, move, weather, items, abil
 
 
 
-def build_battle_compass_view_model(
+def _build_battle_compass_view_model(
     *,
     team_data: list[dict],
     opponent: dict,
@@ -3980,7 +3991,7 @@ def build_battle_compass_view_model(
                                if isinstance(row, dict)
                                and str(row.get("Slot") or "") in {"1", "1.0"}), None)
                 if leader is not None:
-                    lead_model = build_battle_compass_view_model(
+                    lead_model = _build_battle_compass_view_model(
                         team_data=team_data, opponent=leader, items=items,
                         ability_rules=ability_rules, moves_data=moves_data,
                         team_strategy="weather_control", battle_roster=battle_roster,
@@ -4297,6 +4308,13 @@ def build_battle_compass_view_model(
             recommendation = replace(
                 recommendation, battle_notes=[*recommendation.battle_notes,
                                               *(n for n in extra_notes if n.text not in existing_text)])
+    if recommendation is not None and selected_strategy_plan is not None:
+        from engine.notes import get_opportunist_setup_note
+        setup = move_lookup.get(selected_strategy_plan.lead_move, {})
+        warning = get_opportunist_setup_note(recommendation.pokemon, opponent, setup)
+        if warning and warning['text'] not in {n.text for n in recommendation.battle_notes}:
+            recommendation = replace(recommendation, battle_notes=[
+                *recommendation.battle_notes, *_build_note_view_models([warning])])
     # One shared, presentation-only explanation path for every strategy.
     # Selection, Move Scores, tactical sequencing and fallbacks above remain
     # unchanged. Strongest Matchup retains its already-polished engine prose.
@@ -4401,6 +4419,120 @@ def build_battle_compass_view_model(
                        if r.get("MemberID") == recommended_pokemon.get("MemberID")), None)),
     )
 
+
+
+def _tera_note_text(row, baseline, previous):
+    """Require a concrete tactical improvement, not just a bigger damage number."""
+    if row is None:
+        return None
+    def notes(matchup):
+        return {n.text for n in matchup.battle_notes} if matchup else set()
+    ohko = {"Likely OHKO", "Likely Survival OHKO"}
+    danger = {"Likely Incoming OHKO", "Possible Incoming OHKO"}
+    now, before, original_best = notes(row), notes(previous), notes(baseline)
+    if now & danger and "Likely OHKO" not in now:
+        return None
+    # A secure, first-turn knockout does not need an extra Tera suggestion.
+    if "Likely OHKO" in original_best:
+        return None
+    if now & ohko and not (before & ohko) and not (original_best & ohko):
+        return "creates a likely one-hit knockout"
+    if row.is_immune and (previous is None or not previous.is_immune) and (baseline is None or not baseline.is_immune):
+        return "eliminates the opponent's damaging options"
+    if previous and before & danger and not now & danger and (baseline is None or original_best & danger):
+        return "removes the projected knockout threat"
+    # Do not spend the mechanic on an already-secure immediate knockout.
+    if original_best & ohko:
+        return None
+    if previous and baseline:
+        if (row.incoming_worst_score <= previous.incoming_worst_score * 0.7
+                and row.incoming_worst_score <= baseline.incoming_worst_score * 0.7
+                and row.ratio >= baseline.ratio):
+            return f"reduces incoming damage from {row.worst_move.get('Move') or 'the opponent'}"
+        if (row.ratio >= max(1.0, baseline.ratio * 1.25, previous.ratio * 1.25)
+                and row.best_move_score >= previous.best_move_score * 1.2
+                and row.incoming_worst_score <= max(previous.incoming_worst_score, baseline.incoming_worst_score)):
+            return f"improves the matchup with {row.best_move.get('Move') or 'its attack'}"
+    if baseline is None and row.best_move_score > 0:
+        return "provides a usable damaging option"
+    return None
+
+
+def build_battle_compass_view_model(
+    *, team_data: list[dict], opponent: dict, items: list[dict],
+    ability_rules: list[dict], moves_data: list[dict],
+    team_strategy: str = "strongest_matchup", battle_roster: list[dict] | None = None,
+    current_weather: str | None = None, game: str = "Sword",
+    terastallized_member_id: str | None = None,
+) -> BattleCompassViewModel:
+    """Evaluate one battle with a single optional player Tera selection.
+
+    Hypothetical evaluations use the same strategy pipeline as the natural
+    recommendation, and never replace it until the player selects a member.
+    """
+    from engine.game_support import mechanics_for
+    if mechanics_for(game) != "sv":
+        return _build_battle_compass_view_model(
+            team_data=team_data, opponent=opponent, items=items,
+            ability_rules=ability_rules, moves_data=moves_data,
+            team_strategy=team_strategy, battle_roster=battle_roster,
+            current_weather=current_weather)
+    eligible = tuple(p["MemberID"] for p in team_data if eligible_tera(p))
+    active_id = terastallized_member_id if terastallized_member_id in eligible else None
+    foe = battle_snapshot(opponent, game, active=bool(opponent.get("TeraType")))
+    roster = ([battle_snapshot(p, game, active=bool(p.get("TeraType"))) for p in battle_roster]
+              if battle_roster is not None else None)
+
+    def evaluate(member_id):
+        party = [battle_snapshot(p, game, active=bool(member_id and p.get("MemberID") == member_id))
+                 for p in team_data]
+        return _build_battle_compass_view_model(
+            team_data=party, opponent=foe, items=items, ability_rules=ability_rules,
+            moves_data=moves_data, team_strategy=team_strategy, battle_roster=roster,
+            current_weather=current_weather)
+
+    model = replace(evaluate(active_id), terastallized_member_id=active_id,
+                    tera_eligible_member_ids=eligible)
+    if active_id:
+        return model
+    previous_rows = {m.pokemon.get("MemberID"): m for m in model.all_matchups}
+    candidates = []
+    for member in team_data:
+        if not eligible_tera(member):
+            continue
+        member_id = member["MemberID"]
+        projected = evaluate(member_id)
+        row = projected.recommendation
+        if not row or row.pokemon.get("MemberID") != member_id:
+            continue
+        reason = _tera_note_text(row, model.recommendation, previous_rows.get(member_id))
+        if reason is None:
+            # Strategy-specific safe setup is a meaningful change only if the
+            # same planner previously could not select a viable plan.
+            plan = projected.selected_strategy_plan
+            before = model.selected_strategy_plan
+            if (plan and plan.strategy_branch == "setup_offense" and
+                    plan.fit_rank > (before.fit_rank if before else 0) and
+                    plan.setup_followup_likely_ohko and
+                    not any("Incoming OHKO" in n.text for n in row.battle_notes)):
+                reason = "enables a safer setup with a likely knockout follow-up"
+        if reason:
+            candidates.append((row, member, reason))
+    if not candidates:
+        return model
+    def priority(candidate):
+        row, _, _ = candidate
+        likely = any(n.text in {"Likely OHKO", "Likely Survival OHKO"} for n in row.battle_notes)
+        return (likely, row.is_immune, row.ratio, row.best_move_score)
+    row, member, reason = max(candidates, key=priority)
+    text = (f"Terastallizing {pokemon_display_name(member)} into {member['TeraType']} {reason}. "
+            "Select its Terastallization control in Full Analysis to evaluate this option.")
+    note = BattleNoteViewModel(icon=NOTE_ICONS.get("opportunity", "•"), text=text, category="opportunity")
+    recommendation = model.recommendation
+    if recommendation:
+        recommendation = replace(recommendation, battle_notes=[*recommendation.battle_notes, note])
+    return replace(model, recommendation=recommendation,
+                   tera_opportunity_member_id=member["MemberID"], tera_opportunity_note=note)
 
 def load_reference_data(game: str | None = None) -> ReferenceData:
     """Load references for one game. SV battle mechanics remain gated by the app shell."""

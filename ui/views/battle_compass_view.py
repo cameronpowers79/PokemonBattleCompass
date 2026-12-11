@@ -113,6 +113,8 @@ class BattleCompassView:
     ) -> None:
         self.page = page
         self.app_state = app_state
+        from engine.tera_selection import BattleTeraSelection
+        self.tera_selection = BattleTeraSelection()
         self.on_start_new_journey = on_start_new_journey
         self.on_strategy_updated: Callable[[str], None] | None = None
         self.on_journey_updated: Callable[[], None] | None = None
@@ -2076,6 +2078,10 @@ class BattleCompassView:
             self._reset_current_weather()
         if self.current_weather not in (None, "None") and self.current_weather not in self._available_team_weather():
             self.current_weather = None
+        selected_foe = self._selected_opponent()
+        self.tera_selection.sync(self.app_state.game, self.selected_trainer,
+                                 self.selected_battle, self.team_data,
+                                 battle_order=selected_foe.get("BattleOrder") if selected_foe else None)
         def calculate():
             return build_battle_compass_view_model(
                 team_data=self.team_data, opponent=self._selected_opponent(),
@@ -2083,6 +2089,8 @@ class BattleCompassView:
                 moves_data=self.moves_data, team_strategy=self.app_state.team_strategy,
                 battle_roster=self.battle_opponents,
                 current_weather=self.current_weather,
+                game=self.app_state.game,
+                terastallized_member_id=self.tera_selection.member_id,
             )
         # Rendering a recommendation must never mutate player-reported weather.
         # Browsing opponents or returning to Not specified is deterministic.

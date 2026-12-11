@@ -19,9 +19,13 @@ from engine.mechanics import (
     get_effective_pokemon_types,
     get_effective_move_type,
     get_active_tera_type,
+    get_battle_types,
+    galvanize_applies,
+    get_ruin_stat_multiplier,
 )
-from engine.battle_context import BattleContext, resolve_battle_context
+from engine.battle_context import BattleContext, context_for_pair, BATTLE_GAME_KEY, resolve_battle_context
 from engine.notes import build_notes, build_battle_notes, build_why_explanation
+from engine.status_protection import status_block_reason, is_sv
 
 
 def is_opponent_record(pokemon):
@@ -40,7 +44,12 @@ def approximate_hp(base_hp, level, iv=CONSERVATIVE_OPPONENT_IV):
 
 
 def get_stat(pokemon, stat_name, opponent_iv_override=None):
-    if is_opponent_record(pokemon):
+    """Resolve actual player/boss stats or estimate ordinary opponent stats.
+
+    FixedStats bypasses level and IV estimation; HPMultiplier applies only
+    to estimated opponent HP, never to the species base stat or player HP.
+    """
+    if is_opponent_record(pokemon) and pokemon.get("FixedStats") is not True:
         iv = (
             CONSERVATIVE_OPPONENT_IV
             if opponent_iv_override is None
@@ -51,7 +60,7 @@ def get_stat(pokemon, stat_name, opponent_iv_override=None):
                 pokemon[stat_name],
                 pokemon["Level"],
                 iv,
-            )
+            ) * pokemon.get("HPMultiplier", 1)
         return approximate_stat(
             pokemon[stat_name],
             pokemon["Level"],
@@ -97,7 +106,18 @@ def resolve_move_for_matchup(
     context: BattleContext | None = None,
 ):
     """Return a matchup-specific move copy for deterministic custom rules."""
+    context = context_for_pair(attacker, defender, context)
     resolved = dict(move)
+    # A move can be resolved repeatedly by the VM and calculation helpers.
+    # Keep its original type so conversion stays idempotent and reversible.
+    if "_galvanize_original_type" in resolved:
+        resolved["Type"] = resolved.pop("_galvanize_original_type")
+    resolved.pop("_galvanized", None)
+    if str(resolved.get("Move") or "").casefold() == "tera blast":
+        resolved["Type"] = get_active_tera_type(attacker, context, attacker=True) or "Normal"
+    if galvanize_applies(attacker, resolved, context):
+        resolved["_galvanize_original_type"] = resolved["Type"]
+        resolved["_galvanized"] = True
     damage_method = move.get("DamageMethod")
     effective_move_type = get_effective_move_type(
         attacker,
@@ -178,32 +198,40 @@ def get_relevant_attack_stat(
     opponent_iv_override=None,
     target=None,
     target_opponent_iv_override=None,
+    *, context=None,
 ):
     damage_method = move.get("DamageMethod")
+    owner, iv = attacker, opponent_iv_override
     if damage_method == "UseDEF":
-        return get_stat(attacker, "DEF", opponent_iv_override)
-    if damage_method == "TargetATK" and target is not None:
-        return get_stat(
-            target,
-            "ATK",
-            target_opponent_iv_override,
-        )
-    if move.get("Category") == "Physical":
-        return get_stat(attacker, "ATK", opponent_iv_override)
-    if move.get("Category") == "Special":
-        return get_stat(attacker, "SPA", opponent_iv_override)
-    return 0
+        stat = "DEF"
+    elif damage_method == "TargetATK" and target is not None:
+        owner, iv = target, target_opponent_iv_override
+        stat = "ATK"
+    elif move.get("Category") == "Physical":
+        stat = "ATK"
+    elif move.get("Category") == "Special":
+        stat = "SPA"
+    else:
+        return 0
+    # Body Press and Foul Play borrow a raw stat (and its stages), but
+    # damage still uses the move user's Attack modifiers. In particular,
+    # Sword of Ruin does not reduce Body Press's offensive stat, and Wo-Chien
+    # does not reduce its own Foul Play via Tablets of Ruin.
+    modifier_stat = "ATK" if damage_method in {"UseDEF", "TargetATK"} else stat
+    return get_stat(owner, stat, iv) * get_ruin_stat_multiplier(
+        attacker, target or {}, modifier_stat, context,
+    )
 
 
-def get_relevant_defense_stat(defender, move, opponent_iv_override=None):
+def get_relevant_defense_stat(defender, move, opponent_iv_override=None, *, attacker=None, context=None):
     damage_method = move.get("DamageMethod")
-    if damage_method == "TargetDEFasSPD":
-        return get_stat(defender, "DEF", opponent_iv_override)
-    if move.get("Category") == "Physical":
-        return get_stat(defender, "DEF", opponent_iv_override)
-    if move.get("Category") == "Special":
-        return get_stat(defender, "SPD", opponent_iv_override)
-    return 1
+    if damage_method == "TargetDEFasSPD" or move.get("Category") == "Physical":
+        stat = "DEF"
+    elif move.get("Category") == "Special":
+        stat = "SPD"
+    else:
+        return 1
+    return get_stat(defender, stat, opponent_iv_override) * get_ruin_stat_multiplier(defender, attacker or {}, stat, context)
 
 
 def get_effective_move_power(
@@ -213,6 +241,7 @@ def get_effective_move_power(
     items=None,
     attacker_opponent_iv_override=None,
     defender_opponent_iv_override=None,
+    *, context=None,
 ):
     """Return the modeled base power for the current matchup.
     Most moves use the stored Power value directly. Damage methods that can
@@ -285,7 +314,10 @@ def get_effective_move_power(
             return 120
         return 150
     try:
-        return float(move.get("Power") or 0)
+        power = float(move.get("Power") or 0)
+        if is_sv(attacker, defender, context) and defender.get("Ability") == "Comatose" and move.get("Move") in {"Hex", "Wake-Up Slap"}:
+            return power * 2
+        return power
     except (TypeError, ValueError):
         return 0
 
@@ -338,6 +370,7 @@ def fixed_damage_can_hit(
     move,
     items=None,
     ability_rules=None,
+    *, context=None,
 ):
     """Return whether a deterministic fixed-damage move can affect the target.
     Fixed-damage moves ignore resistance/weakness multipliers for their damage
@@ -348,7 +381,7 @@ def fixed_damage_can_hit(
     if ability_rules is None:
         ability_rules = []
     defender_types = get_effective_pokemon_types(
-        defender
+        defender, context=context_for_pair(attacker, defender, context)
     )
     type_multiplier = get_move_type_multiplier(
         move,
@@ -362,6 +395,7 @@ def fixed_damage_can_hit(
         ability_rules,
         type_multiplier,
         attacker,
+        context=context,
     )
     if ability_multiplier == 0:
         return False
@@ -404,6 +438,8 @@ def _weather_resolved_move(attacker, defender, move, weather_override):
     weather_type = {'Sun': 'Fire', 'Rain': 'Water', 'Sandstorm': 'Rock', 'Hail': 'Ice'}[weather]
     result = dict(move)
     result['Type'] = weather_type
+    result.pop('_galvanized', None)
+    result.pop('_galvanize_original_type', None)
     result['Power'] = 100
     return result
 
@@ -434,7 +470,7 @@ def calculate_move_score(
     *,
     context: BattleContext | None = None,
 ):
-    context = resolve_battle_context(context)
+    context = context_for_pair(attacker, defender, context)
     move = resolve_move_for_matchup(
         attacker,
         defender,
@@ -459,6 +495,7 @@ def calculate_move_score(
             move,
             items,
             ability_rules,
+            context=context,
         ):
             return 0
         return fixed_damage_to_move_score(
@@ -470,6 +507,7 @@ def calculate_move_score(
         defender,
         move,
         items,
+        context=context,
     )
     if effective_power <= 0:
         return 0
@@ -490,6 +528,7 @@ def calculate_move_score(
         ability_rules,
         effectiveness,
         attacker,
+        context=context,
     )
     effectiveness *= ability_multiplier
     stab = get_stab_multiplier(
@@ -508,6 +547,7 @@ def calculate_move_score(
         attacker,
         move,
         ability_rules,
+        context=context,
     )
     effective_power, power_multiplier = apply_tera_power_floor(
         attacker, move, effective_power, power_multiplier, context,
@@ -530,6 +570,7 @@ def calculate_move_score(
         attacker,
         move,
         target=defender,
+        context=context,
     )
     attack_stat *= get_attack_stat_multiplier(
         attacker,
@@ -546,10 +587,12 @@ def calculate_move_score(
             defender,
             move,
             ability_rules,
+            context=context,
         )
     defense_stat = get_relevant_defense_stat(
         defender,
         move,
+        attacker=attacker, context=context,
     )
     defense_stat *= get_item_defense_stat_multiplier(
         defender,
@@ -559,7 +602,7 @@ def calculate_move_score(
     defense_stat *= get_weather_defense_stat_multiplier(
         defender,
         move,
-        weather,
+        weather, context=context,
     )
     hits = move.get("Hits", 1)
     try:
@@ -598,7 +641,7 @@ def calculate_damage_range(
     then applies the Gen VIII random damage range. It intentionally assumes
     the defender's currently modeled, unboosted defensive stat.
     """
-    context = resolve_battle_context(context)
+    context = context_for_pair(attacker, defender, context)
     move = resolve_move_for_matchup(
         attacker,
         defender,
@@ -625,6 +668,7 @@ def calculate_damage_range(
             move,
             items,
             ability_rules,
+            context=context,
         ):
             return 0, 0
         return fixed_damage, fixed_damage
@@ -635,6 +679,7 @@ def calculate_damage_range(
         items,
         attacker_opponent_iv_override,
         defender_opponent_iv_override,
+        context=context,
     )
     if effective_power <= 0:
         return None, None
@@ -655,6 +700,7 @@ def calculate_damage_range(
         ability_rules,
         effectiveness,
         attacker,
+        context=context,
     )
     if effectiveness == 0:
         return 0, 0
@@ -674,6 +720,7 @@ def calculate_damage_range(
         attacker,
         move,
         ability_rules,
+        context=context,
     )
     effective_power, power_multiplier = apply_tera_power_floor(
         attacker, move, effective_power, power_multiplier, context,
@@ -698,6 +745,7 @@ def calculate_damage_range(
         attacker_opponent_iv_override,
         target=defender,
         target_opponent_iv_override=defender_opponent_iv_override,
+        context=context,
     )
     attack_stat *= get_attack_stat_multiplier(
         attacker,
@@ -711,12 +759,14 @@ def calculate_damage_range(
             defender,
             move,
             ability_rules,
+            context=context,
         )
     defense_stat = max(
         get_relevant_defense_stat(
             defender,
             move,
             defender_opponent_iv_override,
+            attacker=attacker, context=context,
         )
         * get_item_defense_stat_multiplier(
             defender,
@@ -726,7 +776,7 @@ def calculate_damage_range(
         * get_weather_defense_stat_multiplier(
             defender,
             move,
-            weather,
+            weather, context=context,
         ),
         1,
     )
@@ -808,6 +858,11 @@ def get_moves(pokemon, moves_data=None):
             "ActivationPowerMultiplier": move_info.get("ActivationPowerMultiplier", 1),
             "MechanicsTags": move_info.get("MechanicsTags", []),
         })
+    if pokemon.get(BATTLE_GAME_KEY) in ("Scarlet", "Violet"):
+        # No terrain tracking: conditional Grassy Glide priority is inactive.
+        moves = [dict(m, Priority=0) if m["Move"] == "Grassy Glide" else m for m in moves]
+        moves = [resolve_move_for_matchup(pokemon, pokemon, m)
+                 if m["Move"] == "Tera Blast" or galvanize_applies(pokemon, m) else m for m in moves]
     return moves
 
 
@@ -883,7 +938,7 @@ def get_best_move(
     *,
     context: BattleContext | None = None,
 ):
-    context = resolve_battle_context(context)
+    context = context_for_pair(attacker, defender, context)
     best_move = None
     best_score = 0
     for move in get_moves(
@@ -906,7 +961,8 @@ def get_best_move(
 
 
 def get_worst_incoming_move(opponent, defender, items, ability_rules=None, moves_data=None, weather_override=None, *, context: BattleContext | None = None):
-    context = resolve_battle_context(context)
+    # Historical explicit context is oriented player -> opponent.
+    context = context_for_pair(defender, opponent, context)
     worst_move = None
     worst_score = -1
     for move in get_moves(opponent, moves_data):
@@ -935,7 +991,7 @@ def calculate_matchup_ratio(
     *,
     context: BattleContext | None = None,
 ):
-    context = resolve_battle_context(context)
+    context = context_for_pair(attacker, defender, context)
     best_move, best_score = get_best_move(
         attacker,
         defender,
@@ -1097,11 +1153,15 @@ def _opponent_burn_threat(opponent, moves_data=None):
     return next((move.get("Move") for move in get_moves(opponent, moves_data) if str(move.get("StatusEffect") or "").casefold() == "burn"), None)
 
 
-def _physical_burn_risk(pokemon, move):
+def _physical_burn_risk(pokemon, move, opponent=None, moves_data=None):
     if not move or str(move.get("Category") or "") != "Physical":
         return False
-    if "Fire" in {pokemon.get("Type1"), pokemon.get("Type2")}:
+    if "Fire" in get_battle_types(pokemon):
         return False
+    if opponent is not None and is_sv(opponent, pokemon):
+        return pokemon.get("Ability") != "Guts" and any(
+            str(m.get("StatusEffect") or "").casefold() == "burn" and not status_block_reason(opponent, pokemon, m, "burn")
+            for m in get_moves(opponent, moves_data))
     return str(pokemon.get("Ability") or "").strip().casefold() not in {"guts", "water veil", "water bubble", "comatose"}
 
 
@@ -1116,7 +1176,7 @@ def find_best_team_member(
     *,
     context: BattleContext | None = None,
 ):
-    context = resolve_battle_context(context)
+    explicit_context = resolve_battle_context(context) if context is not None else None
     all_results = []
     opponent_hp = get_stat(opponent, "HP")
     opponent_spe = get_stat(opponent, "SPE")
@@ -1127,6 +1187,7 @@ def find_best_team_member(
         else opponent_hp
     )
     for pokemon in team:
+        context = context_for_pair(pokemon, opponent, explicit_context)
         member_weather = (weather_by_member.get(pokemon.get("MemberID"), weather_override)
                           if weather_by_member is not None else weather_override)
         (
@@ -1207,7 +1268,7 @@ def find_best_team_member(
     burn_move = _opponent_burn_threat(opponent, moves_data)
 
     def recommendation_ratio(result):
-        burn_penalty = 0.72 if burn_move and not result["likely_ohko"] and _physical_burn_risk(result["pokemon"], result["best_move"]) else 1.0
+        burn_penalty = 0.72 if burn_move and not result["likely_ohko"] and _physical_burn_risk(result["pokemon"], result["best_move"], opponent, moves_data) else 1.0
         return result["ratio"] * burn_penalty
     ratio_result = max(all_results, key=lambda result: (recommendation_ratio(result), result["ratio"]))
     qualifying_ohko_results = [
@@ -1240,7 +1301,7 @@ def find_best_team_member(
         ability_rules,
         opponent_moves=opponent_moves,
     )
-    if burn_move and ratio_result is not raw_ratio_result and _physical_burn_risk(raw_ratio_result["pokemon"], raw_ratio_result["best_move"]):
+    if burn_move and ratio_result is not raw_ratio_result and _physical_burn_risk(raw_ratio_result["pokemon"], raw_ratio_result["best_move"], opponent, moves_data):
         selected_name = ratio_result["pokemon"].get("Pokemon", "This Pokémon")
         passed_name = raw_ratio_result["pokemon"].get("Pokemon", "the raw ratio leader")
         ratio_why = f"{ratio_why.rstrip('.')}. {opponent.get('Pokemon', 'The opponent')} knows {burn_move}, so {passed_name}'s physical offense is devalued by burn risk; {selected_name} avoids that physical-damage penalty."
@@ -1288,7 +1349,9 @@ def calculate_offensive_multiplier(
     move,
     items=None,
     ability_rules=None,
+    *, context=None,
 ):
+    context = context_for_pair(attacker, defender, context)
     if items is None:
         items = []
     if ability_rules is None:
@@ -1297,9 +1360,10 @@ def calculate_offensive_multiplier(
         attacker,
         defender,
         move,
+        context=context,
     )
     defender_types = get_effective_pokemon_types(
-        defender
+        defender, context=context
     )
     type_multiplier = get_move_type_multiplier(
         move,
@@ -1311,6 +1375,7 @@ def calculate_offensive_multiplier(
         ability_rules,
         type_multiplier,
         attacker,
+        context=context,
     )
     item_multiplier = get_item_immunity_multiplier(
         defender,
@@ -1330,7 +1395,9 @@ def calculate_incoming_multiplier(
     move,
     items=None,
     ability_rules=None,
+    *, context=None,
 ):
+    context = context_for_pair(opponent, defender, context)
     if items is None:
         items = []
     if ability_rules is None:
@@ -1339,9 +1406,10 @@ def calculate_incoming_multiplier(
         opponent,
         defender,
         move,
+        context=context,
     )
     defender_types = get_effective_pokemon_types(
-        defender
+        defender, context=context
     )
     type_multiplier = get_move_type_multiplier(
         move,
@@ -1353,6 +1421,7 @@ def calculate_incoming_multiplier(
         ability_rules,
         type_multiplier,
         opponent,
+        context=context,
     )
     item_multiplier = get_item_immunity_multiplier(
         defender,
@@ -1367,9 +1436,12 @@ def calculate_incoming_multiplier(
 
 
 def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data=None, *, weather_override=None, context: BattleContext | None = None):
-    context = resolve_battle_context(context)
+    explicit_context = resolve_battle_context(context) if context is not None else None
     results = []
     team_status_effects = get_team_status_effects(team, moves_data)
+    if any(is_sv(member, opponent, explicit_context) for member in team):
+        team_status_effects = {m["StatusEffect"] for member in team for m in get_moves(member, moves_data)
+                               if m.get("StatusEffect") and not status_block_reason(member, opponent, m, m["StatusEffect"], targeted=m.get("Move") != "Toxic Spikes", context=explicit_context)}
     opponent_moves = get_moves(opponent, moves_data)
     dmax_note = get_opponent_dmax_note(opponent)
     opponent_hp = get_stat(opponent, "HP")
@@ -1381,6 +1453,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
         else opponent_hp
     )
     for pokemon in team:
+        context = context_for_pair(pokemon, opponent, explicit_context)
         best_move, best_score, worst_move, worst_score, ratio = calculate_matchup_ratio(
             pokemon,
             opponent,
@@ -1429,6 +1502,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             opponent,
             best_move,
             items,
+            context=context,
         )
         item_damage_multiplier = (
             get_item_damage_multiplier(
@@ -1575,7 +1649,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
         incoming_type_multiplier = get_move_type_multiplier(
             worst_move,
             get_effective_pokemon_types(
-                pokemon
+                pokemon, context=context.reversed()
             ),
         )
         incoming_multiplier = calculate_incoming_multiplier(
@@ -1584,11 +1658,12 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             worst_move,
             items,
             ability_rules,
+            context=context.reversed(),
         )
         offensive_type_multiplier = get_move_type_multiplier(
             best_move,
             get_effective_pokemon_types(
-                opponent
+                opponent, context=context
             ),
         )
         offensive_multiplier = calculate_offensive_multiplier(
@@ -1597,6 +1672,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             best_move,
             items,
             ability_rules,
+            context=context,
         )
         results.append({
             "Pokemon": pokemon["Pokemon"],

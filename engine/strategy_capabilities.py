@@ -19,7 +19,8 @@ from engine.calculations import (
     get_move_type_multiplier,
 )
 
-from engine.mechanics import get_item_speed_multiplier
+from engine.mechanics import get_item_speed_multiplier, get_battle_types
+from engine.status_protection import status_block_reason, is_sv, mycelium_last
 from engine.learnsets import supported_strategy_move_names, supported_strategy_move_methods, with_reference_game, reference_game
 from engine.ability_registry import eligible_abilities, ability_eligibility
 from engine.pokemon_identity import resolve_pokemon_id
@@ -2088,7 +2089,7 @@ def _note_texts(matchup_result: dict) -> set[str]:
 def _pokemon_types(pokemon: dict) -> set[str]:
     return {
         value
-        for value in (str(pokemon.get("Type1") or ""), str(pokemon.get("Type2") or ""))
+        for value in get_battle_types(pokemon)
         if value
     }
 
@@ -2105,7 +2106,9 @@ def _is_grounded(pokemon: dict) -> bool:
 
 def _poison_block_reason(opponent: dict, has_corrosion: bool) -> str | None:
     ability = str(opponent.get("Ability") or "").strip().casefold()
-    if ability in _POISON_IMMUNE_ABILITIES:
+    if opponent.get("StatusImmune") is True:
+        return "This opponent is immune to negative status conditions."
+    if ability in _POISON_IMMUNE_ABILITIES or (is_sv({}, opponent) and ability == "purifying salt"):
         return f"{opponent.get('Ability')} prevents poison."
     if _pokemon_types(opponent).intersection({"Poison", "Steel"}) and not has_corrosion:
         return "The target's typing blocks poison from this Pokémon."
@@ -2118,7 +2121,7 @@ def _toxic_spikes_can_poison(opponent: dict) -> bool:
     if _pokemon_types(opponent).intersection({"Poison", "Steel"}):
         return False
     ability = str(opponent.get("Ability") or "").strip().casefold()
-    return ability not in _POISON_IMMUNE_ABILITIES
+    return ability not in _POISON_IMMUNE_ABILITIES and not opponent.get("StatusImmune") and not (is_sv({}, opponent) and ability == "purifying salt")
 
 
 def _toxic_spikes_clears(opponent: dict) -> bool:
@@ -2404,15 +2407,17 @@ def _direct_poison_sources(team_data: list[dict], opponent: dict, move_lookup: d
     for pokemon in team_data:
         capability = recognize_pokemon_capabilities(pokemon, move_lookup)
         keys = set(capability.capability_keys)
-        if _poison_block_reason(opponent, "CORROSION" in keys):
+        if not is_sv(pokemon, opponent) and _poison_block_reason(opponent, "CORROSION" in keys):
             continue
         direct_moves: list[tuple[int, str]] = []
         for move_name in _move_names(pokemon):
             move = move_lookup.get(move_name, {})
             if str(move.get("StatusEffect") or "").casefold() == "poison" and str(move.get("Category") or "") == "Status":
+                if status_block_reason(pokemon, opponent, move, "poison"):
+                    continue
                 reliability = 3 if move_name == "Toxic" else 2
                 direct_moves.append((reliability, move_name))
-        if "STATUS_POISON_CONTACT" in keys and contact_available:
+        if "STATUS_POISON_CONTACT" in keys and contact_available and not status_block_reason(pokemon, opponent, {"Move": "Baneful Bunker", "Category": "Status"}, "poison", targeted=False):
             direct_moves.append((1, "Baneful Bunker"))
         if direct_moves:
             reliability, method = max(direct_moves, key=lambda row: row[0])
@@ -2472,7 +2477,10 @@ def _can_open_toxic_then_spikes(
     """Return whether Toxic can safely secure a turn-two Toxic Spikes setup."""
     if "STATUS_POISON_RELIABLE" not in keys or "STATUS_POISON_TEAM_SETUP" not in keys:
         return False
-    if _poison_block_reason(opponent, "CORROSION" in keys) is not None:
+    if is_sv(pokemon, opponent):
+        if status_block_reason(pokemon, opponent, move_lookup.get("Toxic", {"Move": "Toxic", "Category": "Status"}), "poison") or mycelium_last(pokemon, opponent, {"Category": "Status"}):
+            return False
+    elif _poison_block_reason(opponent, "CORROSION" in keys) is not None:
         return False
     if not _moves_before(pokemon, opponent, items):
         return False
@@ -2541,6 +2549,8 @@ def _lead_plan_replan_context(lead: dict | None, lead_plan: PoisonAttritionPlanR
     return f"The confirmed-lead recommendation against {lead_name} did not establish persistent Toxic Spikes. This matchup is being re-evaluated under the selected Poison strategy."
 
 def _conditional_poison_move_score(pokemon: dict, opponent: dict, move: dict, items: list[dict], ability_rules: list[dict]) -> float:
+    if opponent.get("StatusImmune") is True or (is_sv(pokemon, opponent) and opponent.get("Ability") == "Comatose"):
+        return float(calculate_move_score(pokemon, opponent, move, items, ability_rules) or 0)
     modeled_move = dict(move)
     condition = str(modeled_move.get("ActivationCondition") or "Always")
     multiplier = float(modeled_move.get("ActivationPowerMultiplier") or 1.0)
@@ -2656,6 +2666,8 @@ def _best_setup_denial(team_data: list[dict], opponent: dict, move_lookup: dict[
             move = move_lookup.get(move_name, {})
             if "StatReset" not in _mechanics_tags(move):
                 continue
+            if move.get("Category") == "Status" and status_block_reason(pokemon, opponent, move):
+                continue
             if str(move.get("Category") or "") in {"Physical", "Special"} and get_move_type_multiplier(move, defender_types) == 0:
                 continue
             candidates.append(((safety, ratio), name, move_name))
@@ -2695,7 +2707,7 @@ def _opponent_burn_move(opponent: dict, move_lookup: dict[str, dict]) -> str | N
     return None
 
 
-def _physical_burn_risk(pokemon: dict, move_name: str | None, move_lookup: dict[str, dict]) -> bool:
+def _physical_burn_risk(pokemon: dict, move_name: str | None, move_lookup: dict[str, dict], opponent=None) -> bool:
     if not move_name:
         return False
     move = move_lookup.get(move_name, {})
@@ -2704,6 +2716,8 @@ def _physical_burn_risk(pokemon: dict, move_name: str | None, move_lookup: dict[
     if "Fire" in _pokemon_types(pokemon):
         return False
     ability = str(pokemon.get("Ability") or "").strip().casefold()
+    if opponent is not None and is_sv(opponent, pokemon):
+        return ability != "guts" and any(str(m.get("StatusEffect") or "").casefold() == "burn" and not status_block_reason(opponent, pokemon, m, "burn") for m in (move_lookup.get(n, {}) for n in _move_names(opponent)))
     return ability not in {"guts", "water veil", "water bubble", "comatose"}
 
 
@@ -2768,10 +2782,17 @@ def _attrition_profile(pokemon: dict, opponent: dict, matchup: dict, move_lookup
     draining_moves: list[str] = []
     control_moves: list[str] = []
     scored: list[tuple[float, str]] = []
+    def contact_payoff(move_name):
+        if not contact_available or move_name not in {"Baneful Bunker", "Obstruct"}:
+            return False
+        return not (move_name == "Baneful Bunker" and is_sv(pokemon, opponent)
+                    and status_block_reason(pokemon, opponent, move_lookup.get(move_name, {}), "poison", targeted=False))
     for move_name in _move_names(pokemon):
         move = move_lookup.get(move_name, {})
         tags = _mechanics_tags(move)
         score = 0.0
+        if move.get("Category") == "Status" and ("StatReset" in tags or _negative_target_stage_control(move) or move_name in {"Leech Seed", "Strength Sap"}) and status_block_reason(pokemon, opponent, move):
+            continue
         if "StatReset" in tags:
             denial_moves.append(move_name)
             score = 9.0 if setup_threat else 2.0
@@ -2780,7 +2801,7 @@ def _attrition_profile(pokemon: dict, opponent: dict, matchup: dict, move_lookup
             score = max(score, 6.0 if move_name == "Rest" else 8.0)
         if "Protection" in tags:
             protection_moves.append(move_name)
-            contact_bonus = 1.0 if contact_available and move_name in {"Baneful Bunker", "Obstruct"} else 0.0
+            contact_bonus = 1.0 if contact_payoff(move_name) else 0.0
             score = max(score, 6.5 + contact_bonus)
         if "Screen" in tags:
             screen_moves.append(move_name)
@@ -2820,7 +2841,7 @@ def _attrition_profile(pokemon: dict, opponent: dict, matchup: dict, move_lookup
     description = f"{_member_label(pokemon)} can anchor attrition with {best_move}"
     if features:
         description += ", backed by " + ", ".join(features)
-    if best_move in {"Baneful Bunker", "Obstruct"} and contact_available:
+    if contact_payoff(best_move):
         description += "; the opponent has at least one contact move, so the move's contact punishment is live"
     description += "."
     return best_move, value, description
@@ -2852,7 +2873,7 @@ def _best_followup(team_data: list[dict], opponent: dict, move_lookup: dict[str,
                 uses_poison = False
                 conditional_score = float(matchup.get("Best MoveScore") or 0.0)
                 move_name = str(matchup.get("Best Move") or "") or move_name
-            burn_penalty = 0.72 if burn_move and _physical_burn_risk(pokemon, move_name, move_lookup) and not _likely_direct_ohko(matchup) else 1.0
+            burn_penalty = 0.72 if burn_move and _physical_burn_risk(pokemon, move_name, move_lookup, opponent) and not _likely_direct_ohko(matchup) else 1.0
             switch_factor = 1.0 if not current_pokemon_name or key == current_pokemon_name else 0.80
             adjusted_score = conditional_score * burn_penalty * switch_factor
             depth = _strategic_depth(keys, strategy_branch)
@@ -2879,6 +2900,8 @@ def project_poisoned_followup(team_data: list[dict], opponent: dict, moves_data:
     ability_rules = ability_rules or []
     move_lookup = {move["Move"]: move for move in moves_data if isinstance(move, dict) and isinstance(move.get("Move"), str) and move.get("Move")}
     matchup_lookup: dict[str, dict] = {str(result.get("MemberID") or result.get("Pokemon")): result for result in matchup_results if isinstance(result, dict) and result.get("Pokemon")}
+    if opponent.get("StatusImmune") is True or (is_sv({}, opponent) and not _direct_poison_sources(team_data, opponent, move_lookup) and _poison_block_reason(opponent, any(p.get("Ability") == "Corrosion" for p in team_data))):
+        return "", None, None
     name, move, score, _ = _best_followup(team_data, opponent, move_lookup, matchup_lookup, items, ability_rules, strategy_branch, True, current_pokemon_name=current_pokemon_name)
     return name, move, score
 
@@ -2939,7 +2962,7 @@ def describe_poison_attrition_fallback(team_data: list[dict], opponent: dict, mo
     raw_sources = _direct_poison_sources(team_data, opponent, move_lookup)
     target_name = str(opponent.get("Pokemon") or "this opponent")
     global_block = _poison_block_reason(opponent, has_corrosion=any(str(p.get("Ability") or "").strip().casefold() == "corrosion" for p in team_data))
-    if global_block:
+    if global_block and not (is_sv({}, opponent) and raw_sources):
         return f"Poison is blocked against {target_name}: {global_block} Battle Compass is deviating to the strongest direct matchup."
     if raw_sources:
         unsafe: list[str] = []
@@ -3076,7 +3099,7 @@ def evaluate_poison_attrition_plans(team_data: list[dict], opponent: dict, moves
                     comparison = _offensive_pressure_comparison_text(team_data, opponent, move_lookup, matchup_lookup, items, ability_rules)
                     if comparison:
                         reason += f" {comparison}"
-                    if burn_move and _physical_burn_risk(pokemon, move_name, move_lookup):
+                    if burn_move and _physical_burn_risk(pokemon, move_name, move_lookup, opponent):
                         reason += f" {opponent.get('Pokemon') or 'The opponent'} knows {burn_move}, so this physical continuation carries burn risk and is devalued relative to comparable special offense."
                 payoff_context = _conditional_payoff_context(move_name, opponent, move_lookup) if participates else None
                 if payoff_context:
@@ -3289,7 +3312,7 @@ def evaluate_poison_attrition_plans(team_data: list[dict], opponent: dict, moves
                         if comparison:
                             reason += f" {comparison}"
                         follow_pokemon = pokemon_lookup.get(follow_key, {})
-                        if burn_move and _physical_burn_risk(follow_pokemon, follow_move, move_lookup):
+                        if burn_move and _physical_burn_risk(follow_pokemon, follow_move, move_lookup, opponent):
                             reason += f" {opponent.get('Pokemon') or 'The opponent'} knows {burn_move}; a physical continuation can be weakened by burn, so comparable special pressure is preferred when available."
                     corrosion_callout = _corrosion_only_callout(provider_key, opponent, pokemon_lookup, raw_direct_sources)
                     if corrosion_callout:

@@ -186,6 +186,21 @@ def load_sv_supplemental(data_dir: str | Path, *, known_moves: set[str] | None =
         ids = {row['pokemon_id'] for row in extra['base_stats']}
         if set(extra['source_ids']) != ids or len(set(extra['source_ids'].values())) != len(ids):
             _fail('Supplemental source IDs are incomplete or duplicated')
+        policy_path = Path(data_dir) / 'supplemental_move_policy_sv.json'
+        if policy_path.is_file() and known_moves is not None:
+            policy = json.loads(policy_path.read_text(encoding='utf-8'))
+            for row in extra['learnsets']['pokemon'].values():
+                moves = row['moves']
+                for alias, canonical in policy['aliases'].items():
+                    if alias in moves and canonical in known_moves:
+                        moves.setdefault(canonical, []).extend(moves.pop(alias))
+                for name, methods in moves.items():
+                    for method in methods:
+                        if name in known_moves and method.get('reference_block') == 'missing_move_registry' and method.get('availability') == 'base_game' and method['method'] != 'egg':
+                            if name in policy['validation_and_strategy'] or name in policy['validation_only']:
+                                method['supported_for_validation'] = True
+                                method['supported_for_strategy'] = name in policy['validation_and_strategy']
+                                method.pop('reference_block')
         if known_moves is not None:
             for key, row in extra['learnsets']['pokemon'].items():
                 for move, methods in row['moves'].items():
