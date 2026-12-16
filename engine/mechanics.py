@@ -1,4 +1,5 @@
 from engine.data_loader import load_json
+from engine.battle_reference_cache import reference_type_chart
 from engine.battle_context import is_tera_active, context_for_pair
 
 
@@ -168,6 +169,7 @@ def galvanize_applies(attacker, move, context=None):
             and str(attacker.get("Ability") or "").strip().casefold() == "galvanize"
             and move.get("Category") in {"Physical", "Special"}
             and move.get("Type") == "Normal"
+            and str(move.get("Move") or "").casefold() != "revelation dance"
             and not (str(move.get("Move") or "").casefold() == "tera blast"
                      and get_active_tera_type(attacker, context, attacker=True)))
 
@@ -207,6 +209,17 @@ def get_effective_move_type(attacker, move, *, context=None):
             return active
         return "Electric" if galvanize_applies(attacker, dict(move, Type="Normal"), context) else "Normal"
 
+    if context_for_pair(attacker, {}, context).mechanics_family == "sv":
+        if move_name == "revelation dance":
+            return get_active_tera_type(attacker, context, attacker=True) or attacker.get("Type1") or attacker.get("Type2") or "Normal"
+        if move_name == "raging bull":
+            name = str(attacker.get("Pokemon") or "").casefold()
+            if "tauros" in name:
+                for breed, move_type in (("blaze", "Fire"), ("aqua", "Water"), ("combat", "Fighting")):
+                    if breed in name:
+                        return move_type
+            return "Electric" if galvanize_applies(attacker, dict(move, Type="Normal"), context) else "Normal"
+
     if move_name == "multi-attack":
         memory_type = get_silvally_memory_type(
             attacker
@@ -217,7 +230,18 @@ def get_effective_move_type(attacker, move, *, context=None):
     return "Electric" if galvanize_applies(attacker, move, context) else move.get("Type")
 
 
-def get_guaranteed_weather(attacker, defender):
+def entry_weather(pokemon, *, context=None):
+    """Resolve entry weather using the battle generation, not a global flag."""
+    sv = context_for_pair(pokemon, {}, context).mechanics_family == "sv"
+    ability = pokemon.get("Ability")
+    if sv and ability == "Orichalcum Pulse":
+        return "Sun"
+    if sv and ability == "Snow Warning":
+        return "Snow"
+    return WEATHER_SETTING_ABILITIES.get(ability)
+
+
+def get_guaranteed_weather(attacker, defender, *, context=None):
     """Return deterministic entry weather established by the matchup.
 
     If both Pokémon set the same weather, that weather is guaranteed. If only
@@ -226,12 +250,9 @@ def get_guaranteed_weather(attacker, defender):
     unknown.
     """
 
-    attacker_weather = WEATHER_SETTING_ABILITIES.get(
-        attacker.get("Ability")
-    )
-    defender_weather = WEATHER_SETTING_ABILITIES.get(
-        defender.get("Ability")
-    )
+    context = context_for_pair(attacker, defender, context)
+    attacker_weather = entry_weather(attacker, context=context)
+    defender_weather = entry_weather(defender, context=context)
 
     if attacker_weather and defender_weather:
         if attacker_weather == defender_weather:
@@ -241,15 +262,22 @@ def get_guaranteed_weather(attacker, defender):
     return attacker_weather or defender_weather
 
 
-def get_weather_damage_multiplier(move, weather):
+def get_weather_damage_multiplier(move, weather, *, context=None):
     """Return deterministic weather's direct damage modifier."""
 
     move_type = move.get("Type")
+    if (context is not None and context.mechanics_family == "sv"
+            and weather in {"Rain", "Snow", "Sandstorm"}
+            and move.get("Move") in {"Solar Beam", "Solar Blade"}):
+        return 0.5
 
     if weather == "Sun":
         if move_type == "Fire":
             return 1.5
         if move_type == "Water":
+            if (move.get("Move") == "Hydro Steam" and context is not None
+                    and context.mechanics_family == "sv"):
+                return 1.5
             return 0.5
 
     if weather == "Rain":
@@ -269,16 +297,16 @@ def get_weather_defense_stat_multiplier(
 ):
     """Return deterministic weather's modifier to the targeted defense."""
 
-    if weather != "Sandstorm":
-        return 1
-
     defender_types = set(
         get_effective_pokemon_types(
             defender, context=context
         )
     )
 
-    if "Rock" not in defender_types:
+    if weather == "Snow" and context_for_pair({}, defender, context).mechanics_family == "sv":
+        return 1.5 if "Ice" in defender_types and (move.get("Category") == "Physical"
+                        or move.get("DamageMethod") == "TargetDEFasSPD") else 1
+    if weather != "Sandstorm" or "Rock" not in defender_types:
         return 1
 
     # In Sword/Shield, sandstorm raises Rock-type Special Defense by 50%.
@@ -298,7 +326,7 @@ def load_type_chart():
 
 
 def get_type_multiplier(attack_type, defender_types):
-    type_chart = load_type_chart()
+    type_chart = reference_type_chart(load_type_chart)
     multiplier = 1
 
     for defender_type in defender_types:
@@ -825,6 +853,7 @@ def get_applicable_ability_rules(
 
     rules = ability_rules
     if context_for_pair(attacker or {}, defender, context).mechanics_family == "sv":
+        move = resolve_item_contact(attacker or {}, move, context=context_for_pair(attacker or {}, defender, context))
         from engine.status_protection import priority_block_reason
         if attacker and move.get("Category") != "Status" and priority_block_reason(attacker, defender, move, context, ability_rules):
             return [{"Ability": ability_name, "Effect": "Immunity", "Modifier": 0}]
@@ -948,6 +977,118 @@ _PUNCH_MOVES = {
     "sky uppercut", "thunder punch", "bullet punch", "plasma fists",
     "double iron bash",
 }
+_SV_PUNCH_MOVES = _PUNCH_MOVES | {
+    "ice hammer", "wicked blow", "surging strikes", "headlong rush",
+    "jet punch", "rage fist",
+}
+_VARIABLE_TWO_TO_FIVE_MOVES = frozenset({
+    "arm thrust", "barrage", "bone rush", "bullet seed", "comet punch",
+    "double slap", "fury attack", "fury swipes", "icicle spear", "pin missile",
+    "rock blast", "scale shot", "spike cannon", "tail slap", "water shuriken",
+})
+
+
+def move_is_punching(move, *, sv=True):
+    names = _SV_PUNCH_MOVES if sv else _PUNCH_MOVES
+    return (move.get("Category") == "Physical"
+            and str(move.get("Move") or "").strip().casefold() in names)
+
+
+def move_has_variable_two_to_five_hits(move):
+    return (move.get("Category") in {"Physical", "Special"}
+            and str(move.get("Move") or "").strip().casefold() in _VARIABLE_TWO_TO_FIVE_MOVES)
+
+
+def resolve_item_contact(attacker, move, *, context=None):
+    """Return a temporary copy when a glove changes actual move contact."""
+    sv = context_for_pair(attacker, {}, context).mechanics_family == "sv"
+    applies = sv and attacker.get("Held Item") == "Punching Glove" and move_is_punching(move)
+    if applies:
+        # Preserve original metadata when evaluating the same move with no
+        # item for an item comparison; repeated resolution is idempotent.
+        return dict(move, MakesContact=False,
+                    _glove_original_contact=move.get("_glove_original_contact", move.get("MakesContact")))
+    if "_glove_original_contact" in move:
+        result = dict(move)
+        result["MakesContact"] = result.pop("_glove_original_contact")
+        return result
+    return move
+
+
+def get_item_power_multiplier(attacker, move, items, *, context=None):
+    """Punching Glove boosts base power (before Tera's minimum-power rule)."""
+    if context_for_pair(attacker, {}, context).mechanics_family != "sv" or not move_is_punching(move):
+        return 1.0
+    item = get_item_record(attacker.get("Held Item"), items or [])
+    if item and item.get("EffectType") == "PowerMultiplier" and item.get("Condition") == "PunchingMove":
+        return float(item.get("Multiplier", 1))
+    return 1.0
+
+
+def accuracy_dependent_strikes(attacker, move, defender=None):
+    """(Power factor, probability of reaching strike | first strike lands).
+
+    Initial accuracy remains informational, as elsewhere in the Compass.
+    No Guard and Skill Link remove continuation checks. Loaded Dice's special
+    interactions are deliberately deferred; ordinary 2–5 hits are separate.
+    """
+    name = move.get("Move")
+    if name not in {"Triple Kick", "Triple Axel", "Population Bomb"}:
+        return ()
+    count = 10 if name == "Population Bomb" else 3
+    try:
+        accuracy = max(0.0, min(1.0, float(move.get("Accuracy") or 90) / 100))
+    except (TypeError, ValueError):
+        accuracy = 0.9
+    if attacker.get("Ability") in {"Skill Link", "No Guard"} or (defender or {}).get("Ability") == "No Guard":
+        accuracy = 1.0
+    return tuple((1 if name == "Population Bomb" else i + 1, accuracy ** i) for i in range(count))
+
+
+def multistrike_navigation_text(move, *, gen9=False):
+    """Shared wording across move dialogs, including partial models."""
+    name = move.get("Move")
+    if move_has_variable_two_to_five_hits(move):
+        modifier = "Skill Link or Loaded Dice" if gen9 else "Skill Link"
+        return f"Hits 2–5 times; the Compass normally assumes 3 hits (adjusted for {modifier})."
+    if name in {"Triple Kick", "Triple Axel", "Population Bomb"}:
+        limit = 10 if name == "Population Bomb" else 3
+        text = f"Up to {limit} strikes; estimates assume the first connects and account for later accuracy checks."
+        if gen9:
+            text += " Loaded Dice's special interaction is not modeled."
+        return text
+    if name == "Beat Up":
+        return "Party-dependent strikes and power are not modeled."
+    return None
+
+
+def modeled_hit_count(attacker, move, items=None, *, context=None):
+    """Use the agreed average, not a full probability distribution."""
+    if move_has_variable_two_to_five_hits(move):
+        # Skill Link is already the maximum and cannot benefit from Dice.
+        if attacker.get("Ability") == "Skill Link":
+            return 5.0
+        if (context_for_pair(attacker, {}, context).mechanics_family == "sv"
+                and attacker.get("Held Item") == "Loaded Dice" and get_item_record("Loaded Dice", items or [])):
+            return 4.5
+        return 3.0
+    strikes = accuracy_dependent_strikes(attacker, move)
+    if strikes:
+        return sum(weight for _, weight in strikes)
+    try:
+        hits = float(move.get("Hits", 1))
+        return hits if hits > 0 else 1.0
+    except (TypeError, ValueError):
+        return 1.0
+
+
+def get_item_hit_multiplier(attacker, move, items, *, context=None):
+    """Attribute the hit-count increase for UI score breakdowns only."""
+    actual = modeled_hit_count(attacker, move, items, context=context)
+    baseline = modeled_hit_count(dict(attacker, **{"Held Item": None}), move, items, context=context)
+    return actual / baseline
+
+
 _PULSE_MOVES = {
     "aura sphere", "dark pulse", "dragon pulse", "heal pulse",
     "origin pulse", "terrain pulse", "water pulse",
@@ -967,11 +1108,12 @@ def get_direct_ability_power_multiplier(attacker, move, *, context=None):
     mtype = str(move.get("Type") or "")
     if category not in {"Physical", "Special"}:
         return 1.0
-    if ability == "tough claws" and move_makes_contact(move):
+    sv = context_for_pair(attacker, {}, context).mechanics_family == "sv"
+    if ability == "tough claws" and move_makes_contact(resolve_item_contact(attacker, move, context=context)):
         return 1.3
     if ability == "strong jaw" and name in _BITE_MOVES:
         return 1.5
-    if ability == "iron fist" and name in _PUNCH_MOVES:
+    if ability == "iron fist" and (name in _PUNCH_MOVES or (sv and move_is_punching(move))):
         return 1.2
     if ability == "mega launcher" and name in _PULSE_MOVES and name != "heal pulse":
         return 1.5
@@ -979,7 +1121,6 @@ def get_direct_ability_power_multiplier(attacker, move, *, context=None):
         return 1.5
     if ability == "punk rock" and move_is_sound_based(move):
         return 1.3
-    sv = context_for_pair(attacker, {}, context).mechanics_family == "sv"
     # The Gen IX PokéAPI catalog uses a typographic apostrophe.
     if (ability == "dragon's maw" or (sv and ability == "dragon’s maw")) and mtype == "Dragon":
         return 1.5

@@ -10450,7 +10450,8 @@
     "Ability": "Punk Rock",
     "AbilityNotes": "Verified - Trainer specific",
     "Game": "Scarlet and Violet",
-    "TeraType": "Ghost"
+    "TeraType": "Ghost",
+    "Form": "Low Key"
   },
   {
     "Trainer": "Ryme",
@@ -10655,7 +10656,8 @@
     "Ability": "Punk Rock",
     "AbilityNotes": "Verified - Trainer specific",
     "Game": "Scarlet and Violet",
-    "TeraType": "Ghost"
+    "TeraType": "Ghost",
+    "Form": "Low Key"
   },
   {
     "Trainer": "Tulip",
@@ -11935,7 +11937,8 @@
     "Ability": "Sand Rush",
     "AbilityNotes": "Verified - Trainer specific",
     "Game": "Scarlet and Violet",
-    "TeraType": null
+    "TeraType": null,
+    "Form": "Midday"
   },
   {
     "Trainer": "Nemona",
@@ -12184,7 +12187,8 @@
     "Ability": "Sand Rush",
     "AbilityNotes": "Verified - Trainer specific",
     "Game": "Scarlet and Violet",
-    "TeraType": null
+    "TeraType": null,
+    "Form": "Midday"
   },
   {
     "Trainer": "Nemona",
@@ -12433,7 +12437,8 @@
     "Ability": "Sand Rush",
     "AbilityNotes": "Verified - Trainer specific",
     "Game": "Scarlet and Violet",
-    "TeraType": null
+    "TeraType": null,
+    "Form": "Midday"
   },
   {
     "Trainer": "Nemona",
@@ -18372,7 +18377,8 @@
     "Ability": "Sand Rush",
     "AbilityNotes": "Verified - Trainer specific",
     "Game": "Scarlet and Violet",
-    "TeraType": null
+    "TeraType": null,
+    "Form": "Midday"
   },
   {
     "Trainer": "Nemona",
@@ -20024,7 +20030,8 @@
     "Ability": "Sap Sipper",
     "AbilityNotes": "Verified - Trainer specific",
     "Game": "Scarlet and Violet",
-    "TeraType": null
+    "TeraType": null,
+    "Form": "Autumn"
   },
   {
     "Trainer": "Miriam",
@@ -20926,7 +20933,8 @@
     "Ability": "Keen Eye",
     "AbilityNotes": "Verified - Trainer specific",
     "Game": "Scarlet and Violet",
-    "TeraType": null
+    "TeraType": null,
+    "Form": "Midday"
   },
   {
     "Trainer": "Tyme",

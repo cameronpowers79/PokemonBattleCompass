@@ -3,6 +3,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 from engine.game_support import mechanics_for
+from engine.mechanics import move_has_variable_two_to_five_hits
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 
@@ -20,6 +21,11 @@ def move_references(game, moves=None, *, data_dir=DATA):
             row.update(overrides.get(row['Move'], {}))
         existing = {row['Move'] for row in rows}
         rows.extend(row for row in _read('move_reference_additions_sv', data_dir) if row['Move'] not in existing)
+    for row in rows:
+        if move_has_variable_two_to_five_hits(row):
+            row.update(MinHits=2, MaxHits=5)
+        elif row["Move"] in {"Triple Axel", "Triple Kick", "Population Bomb"}:
+            row.update(MinHits=1, MaxHits=10 if row["Move"] == "Population Bomb" else 3)
     return rows
 
 
@@ -38,4 +44,7 @@ def modeled_items(game, items=None, *, data_dir=DATA):
     if family == 'sv':
         allowed = {str(name).casefold() for name in _read('item_validation_sv', data_dir)} | {'none'}
         rows = [row for row in rows if row['Item'].casefold() in allowed]
+        existing = {row['Item'].casefold() for row in rows}
+        rows.extend(row for row in _read('item_reference_additions_sv', data_dir)
+                    if row['Item'].casefold() in allowed - existing)
     return rows

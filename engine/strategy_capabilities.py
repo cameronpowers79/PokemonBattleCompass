@@ -16,10 +16,10 @@ from engine.calculations import (
     evaluate_team_matchups,
     get_moves,
     get_stat,
-    get_move_type_multiplier,
+    get_move_type_multiplier, incoming_damage_profile,
 )
 
-from engine.mechanics import get_item_speed_multiplier, get_battle_types
+from engine.mechanics import get_item_speed_multiplier, get_battle_types, resolve_item_contact
 from engine.status_protection import status_block_reason, is_sv, mycelium_last
 from engine.learnsets import supported_strategy_move_names, supported_strategy_move_methods, with_reference_game, reference_game
 from engine.ability_registry import eligible_abilities, ability_eligibility
@@ -73,10 +73,12 @@ CAPABILITY_LABELS: dict[str, str] = {
     "WEATHER_SET_SUN": "Sun Setter",
     "WEATHER_SET_SAND": "Sand Setter",
     "WEATHER_SET_HAIL": "Hail Setter",
+    "WEATHER_SET_SNOW": "Snow Setter",
     "WEATHER_BENEFIT_RAIN": "Rain Beneficiary",
     "WEATHER_BENEFIT_SUN": "Sun Beneficiary",
     "WEATHER_BENEFIT_SAND": "Sand Beneficiary",
     "WEATHER_BENEFIT_HAIL": "Hail Beneficiary",
+    "WEATHER_BENEFIT_SNOW": "Snow Beneficiary",
 
     # Defensive Attrition.
     "BODY_PRESS": "Defense-to-Damage",
@@ -294,13 +296,20 @@ def _base_speed_value(pokemon: dict) -> float | None:
     return None
 
 
-def _weather_setter_from_move(move_name: str, move: dict) -> str | None:
+def _sv_weather_reference(pokemon):
+    return (pokemon.get("_reference_game") in {"Scarlet", "Violet"}
+            or pokemon.get("_battle_game") in {"Scarlet", "Violet"})
+
+
+def _weather_setter_from_move(move_name: str, move: dict, *, sv=False) -> str | None:
     by_name = {
         "Rain Dance": "RAIN",
         "Sunny Day": "SUN",
         "Sandstorm": "SAND",
-        "Hail": "HAIL",
+        "Snowscape" if sv else "Hail": "SNOW" if sv else "HAIL",
     }
+    if move_name in {"Snowscape", "Hail"} and move_name not in by_name:
+        return None
     if move_name in by_name:
         return by_name[move_name]
     weather = str(move.get("Weather") or move.get("WeatherEffect") or "").casefold()
@@ -311,20 +320,22 @@ def _weather_setter_from_move(move_name: str, move: dict) -> str | None:
     if "sand" in weather:
         return "SAND"
     if "hail" in weather or "snow" in weather:
-        return "HAIL"
+        return "SNOW" if sv else "HAIL"
     return None
 
 
-def _weather_setter_from_ability(ability: str) -> str | None:
+def _weather_setter_from_ability(ability: str, *, sv=False) -> str | None:
+    if sv and ability == "orichalcum pulse":
+        return "SUN"
     return {
         "drizzle": "RAIN",
         "drought": "SUN",
         "sand stream": "SAND",
-        "snow warning": "HAIL",
+        "snow warning": "SNOW" if sv else "HAIL",
     }.get(ability)
 
 
-def _weather_benefits_from_ability(ability: str) -> set[str]:
+def _weather_benefits_from_ability(ability: str, *, sv=False) -> set[str]:
     mapping = {
         "swift swim": {"RAIN"},
         "rain dish": {"RAIN"},
@@ -340,10 +351,16 @@ def _weather_benefits_from_ability(ability: str) -> set[str]:
         "ice body": {"HAIL"},
         "snow cloak": {"HAIL"},
     }
-    return set(mapping.get(ability, set()))
+    if sv and ability in {"protosynthesis", "orichalcum pulse"}:
+        return {"SUN"}
+    benefits = set(mapping.get(ability, set()))
+    if sv and "HAIL" in benefits:
+        benefits.remove("HAIL")
+        benefits.add("SNOW")
+    return benefits
 
 
-def _weather_benefits_from_move(move_name: str, move: dict) -> set[str]:
+def _weather_benefits_from_move(move_name: str, move: dict, *, sv=False) -> set[str]:
     benefits: set[str] = set()
     category = str(move.get("Category") or "")
     move_type = str(move.get("Type") or "")
@@ -358,7 +375,11 @@ def _weather_benefits_from_move(move_name: str, move: dict) -> set[str]:
     if move_name in {"Solar Beam", "Solar Blade"}:
         benefits.add("SUN")
     if move_name == "Blizzard":
-        benefits.add("HAIL")
+        benefits.add("SNOW" if sv else "HAIL")
+    if sv and move_name == "Hydro Steam":
+        benefits.add("SUN")
+    if sv and move_name == "Weather Ball":
+        benefits.update({"SUN", "RAIN", "SAND", "SNOW"})
     return benefits
 
 
@@ -376,10 +397,13 @@ def _recognize_capability_keys(
     has_offensive_setup_special = False
 
     ability = str(pokemon.get("Ability") or "").strip().casefold()
-    weather_from_ability = _weather_setter_from_ability(ability)
+    sv = _sv_weather_reference(pokemon)
+    weather_from_ability = _weather_setter_from_ability(ability, sv=sv)
     if weather_from_ability:
         capability_keys.add(f"WEATHER_SET_{weather_from_ability}")
-    weather_benefits.update(_weather_benefits_from_ability(ability))
+    weather_benefits.update(_weather_benefits_from_ability(ability, sv=sv))
+    if sv and "Ice" in get_battle_types(pokemon):
+        weather_benefits.add("SNOW")
 
     for move_name in move_names:
         move = move_lookup.get(move_name, {})
@@ -462,10 +486,10 @@ def _recognize_capability_keys(
                 capability_keys.add("STATUS_EXPLOIT_ANY_DAMAGE")
 
         # Weather setup and beneficiaries.
-        weather = _weather_setter_from_move(move_name, move)
+        weather = _weather_setter_from_move(move_name, move, sv=sv)
         if weather:
             capability_keys.add(f"WEATHER_SET_{weather}")
-        weather_benefits.update(_weather_benefits_from_move(move_name, move))
+        weather_benefits.update(_weather_benefits_from_move(move_name, move, sv=sv))
 
         # Defensive attrition pressure.
         if move_name == "Body Press":
@@ -553,6 +577,7 @@ def recognize_learnable_pokemon_capabilities(
         and isinstance(move.get("Move"), str)
         and move.get("Move")
     }
+    pokemon = with_reference_game(pokemon, learnsets_data)
     candidate_names = supported_strategy_move_names(
         pokemon,
         learnsets_data,
@@ -587,6 +612,7 @@ def recognize_team_learnable_capabilities(
 def recognize_team_capabilities(
     team_data: list[dict],
     moves_data: list[dict],
+    *, game=None,
 ) -> list[StrategicCapabilityResult]:
     """Recognize equipped-move strategic tools across the saved party."""
     move_lookup = {
@@ -597,7 +623,7 @@ def recognize_team_capabilities(
         and move.get("Move")
     }
     return [
-        recognize_pokemon_capabilities(pokemon, move_lookup)
+        recognize_pokemon_capabilities(dict(pokemon, _reference_game=game) if game else pokemon, move_lookup)
         for pokemon in team_data
         if isinstance(pokemon, dict) and pokemon.get("Pokemon")
     ]
@@ -674,7 +700,7 @@ def _matched_weather_roles(
     """Return whether distinct teammates provide matched weather setup and payoff."""
     matched: list[str] = []
     contributing: list[str] = []
-    for weather in ("RAIN", "SUN", "SAND", "HAIL"):
+    for weather in ("RAIN", "SUN", "SAND", "HAIL", "SNOW"):
         setter = f"WEATHER_SET_{weather}"
         beneficiary = f"WEATHER_BENEFIT_{weather}"
         setters = [result for result in capability_results if setter in result.capability_keys]
@@ -843,11 +869,11 @@ def evaluate_strategy_viability(
     elif key == "weather_control":
         matched, weather_names, special_contributors = _matched_weather_roles(capability_results)
         required = [
-            ("weather setter", {"WEATHER_SET_RAIN", "WEATHER_SET_SUN", "WEATHER_SET_SAND", "WEATHER_SET_HAIL"}),
+            ("weather setter", {"WEATHER_SET_RAIN", "WEATHER_SET_SUN", "WEATHER_SET_SAND", "WEATHER_SET_HAIL", "WEATHER_SET_SNOW"}),
             ("matched weather beneficiary", set()),
         ]
         supports = [
-            ("multiple weather benefits", {"WEATHER_BENEFIT_RAIN", "WEATHER_BENEFIT_SUN", "WEATHER_BENEFIT_SAND", "WEATHER_BENEFIT_HAIL"}),
+            ("multiple weather benefits", {"WEATHER_BENEFIT_RAIN", "WEATHER_BENEFIT_SUN", "WEATHER_BENEFIT_SAND", "WEATHER_BENEFIT_HAIL", "WEATHER_BENEFIT_SNOW"}),
         ]
         # The second required role is intentionally handled as a matched pair rather
         # than allowing (for example) Drizzle + Chlorophyll to count as coherent.
@@ -1173,7 +1199,7 @@ def _prankster_status_bonus(strategy_key: str, pokemon: dict, learnsets_data: di
     key = _canonical_strategy_key(strategy_key)
     categories = {
         "screen_control": {"Reflect", "Light Screen"},
-        "weather_control": {"Rain Dance", "Sunny Day", "Sandstorm", "Hail"},
+        "weather_control": {"Rain Dance", "Sunny Day", "Sandstorm", "Hail", "Snowscape"},
         "poison_offensive_pressure": {"Toxic", "Poison Gas"},
         "poison_attrition": {"Toxic", "Poison Gas"},
     }
@@ -1335,13 +1361,14 @@ def _weighted_role_quality(strategy_key: str, pokemon: dict, names: set[str], ca
 
 
 # Intent-specific planning: score the assigned job rather than unrelated tools.
-_WEATHER_AUTO = {"SUN": "drought", "RAIN": "drizzle", "SAND": "sand stream", "HAIL": "snow warning"}
-_WEATHER_MOVE = {"SUN": "Sunny Day", "RAIN": "Rain Dance", "SAND": "Sandstorm", "HAIL": "Hail"}
+_WEATHER_AUTO = {"SUN": "drought", "RAIN": "drizzle", "SAND": "sand stream", "HAIL": "snow warning", "SNOW": "snow warning"}
+_WEATHER_MOVE = {"SUN": "Sunny Day", "RAIN": "Rain Dance", "SAND": "Sandstorm", "HAIL": "Hail", "SNOW": "Snowscape"}
 _WEATHER_BENEFIT_ABILITIES = {
     "SUN": {"chlorophyll", "solar power", "flower gift"},
     "RAIN": {"swift swim", "rain dish", "dry skin", "hydration"},
     "SAND": {"sand rush", "sand force", "sand veil"},
     "HAIL": {"slush rush", "snow cloak", "ice body"},
+    "SNOW": {"slush rush", "snow cloak", "ice body"},
 }
 
 def _planning_types(build):
@@ -1358,7 +1385,10 @@ def _planning_types(build):
 
 def _weather_intent_fit(build, names, focus, intent, lookup):
     ability = str(build.get("Ability") or "").casefold()
-    actual_weather = _weather_setter_from_ability(ability)
+    sv = _sv_weather_reference(build)
+    if (sv and focus == "HAIL") or (not sv and focus == "SNOW"):
+        return None
+    actual_weather = _weather_setter_from_ability(ability, sv=sv)
     stats = role_base_stats(build, "offense") or {}
     attack = max(stats.get("ATK", 0), stats.get("SPA", 0))
     has_move = _WEATHER_MOVE[focus] in names
@@ -1375,7 +1405,7 @@ def _weather_intent_fit(build, names, focus, intent, lookup):
         return None
     perks = []
     value = 0.0
-    if ability in _WEATHER_BENEFIT_ABILITIES[focus]:
+    if ability in _WEATHER_BENEFIT_ABILITIES[focus] or (sv and focus == "SUN" and ability in {"protosynthesis", "orichalcum pulse"}):
         value += 480.0
         perks.append(f"{build['Ability']} activates in {focus.title()}")
     # An attack is a weather beneficiary only if weather actually benefits it.
@@ -1393,9 +1423,18 @@ def _weather_intent_fit(build, names, focus, intent, lookup):
         if focus == "SUN" and names.intersection({"Solar Beam", "Solar Blade"}):
             value += 130.0
             perks.append("Solar Beam/Solar Blade avoids its charge turn in sun")
-    if focus == "HAIL" and "Blizzard" in names:
+    if focus in {"HAIL", "SNOW"} and "Blizzard" in names:
         value += 170.0
-        perks.append("Blizzard gains perfect accuracy in hail")
+        perks.append(f"Blizzard gains perfect accuracy in {focus.lower()}")
+    if sv and focus == "SNOW" and "ice" in types:
+        value += 165.0
+        perks.append("Ice typing gains a Defense boost in snow")
+    if sv and focus == "SUN" and "Hydro Steam" in names:
+        value += 220.0
+        perks.append("Hydro Steam gains a damage boost in sun")
+    if sv and "Weather Ball" in names:
+        value += 130.0
+        perks.append(f"Weather Ball changes type and doubles power in {focus.lower()}")
     if focus == "SAND" and "rock" in types:
         value += 165.0
         perks.append("Rock typing gains a Special Defense boost in sandstorm")
@@ -1422,7 +1461,7 @@ _EXPANSION_ROLE_KEYS = {
     "screen_control": {"DUAL_SCREEN", "PRIORITY_SCREEN", "SCREEN"},
     "setup_offense": {"PHYSICAL_SETUP", "SPECIAL_SETUP", "SPEED_SETUP", "SPEED_BOOST", "SETUP_FACILITATION"},
     "status_control_punish": {"STATUS_ANY_RELIABLE", "STATUS_EXPLOIT_DAMAGE", "STATUS_EXPLOIT_ANY_DAMAGE"},
-    "weather_control": {f"WEATHER_{role}_{w}" for role in ("SET", "BENEFIT") for w in ("SUN", "RAIN", "SAND", "HAIL")},
+    "weather_control": {f"WEATHER_{role}_{w}" for role in ("SET", "BENEFIT") for w in ("SUN", "RAIN", "SAND", "HAIL", "SNOW")},
     "defensive_attrition": {"RELIABLE_RECOVERY", "REGENERATOR_SUSTAIN", "PROTECTION", "CONTACT_PUNISHMENT", "PASSIVE_CHIP", "BODY_PRESS", "DEFENSE_SETUP"},
 }
 
@@ -1500,7 +1539,7 @@ def recommend_strategy_pokemon_additions(
                 if defense_debug and str(build.get("Pokemon") or "").casefold() == "corviknight":
                     defense_exclusions.append(f"Ability {ability}: no eligible attrition capability; recognized={sorted(caps)}")
                 continue
-            if active_key == "weather_control" and focus in {"SUN", "RAIN", "SAND", "HAIL"}:
+            if active_key == "weather_control" and focus in {"SUN", "RAIN", "SAND", "HAIL", "SNOW"}:
                 setter = f"WEATHER_SET_{focus}" in caps
                 beneficiary = f"WEATHER_BENEFIT_{focus}" in caps
                 if intent == "setter" and not setter:
@@ -1526,7 +1565,7 @@ def recommend_strategy_pokemon_additions(
             if before.viability == "Strong":
                 new_keys = caps - set().union(*(set(x.capability_keys) for x in current_capability_results)) if current_capability_results else caps
                 quality += min(len(new_keys & _EXPANSION_ROLE_KEYS.get(active_key, set())), 4) * 18
-            if active_key == "weather_control" and focus in {"SUN", "RAIN", "SAND", "HAIL"} and specific_fit is None:
+            if active_key == "weather_control" and focus in {"SUN", "RAIN", "SAND", "HAIL", "SNOW"} and specific_fit is None:
                 if f"WEATHER_SET_{focus}" in caps and intent == "setter":
                     quality += 160
                 if f"WEATHER_BENEFIT_{focus}" in caps and intent == "beneficiary":
@@ -1542,7 +1581,7 @@ def recommend_strategy_pokemon_additions(
             label = (f" Recommended Ability: {ability}" + (" (Hidden Ability; acquisition must be verified)" if eligibility == "hidden" else " (normal Ability)" if eligibility == "normal" else " (saved Ability)") + ".") if ability else ""
             if before.viability == "Strong":
                 rec = replace(rec, summary=f"Add {display_name}: expands your established {_STRATEGY_LABELS.get(active_key, 'strategy')} plan with another contributing teammate. " + f"Resulting readiness remains {after.viability}.")
-            if active_key == "weather_control" and focus in {"SUN", "RAIN", "SAND", "HAIL"}:
+            if active_key == "weather_control" and focus in {"SUN", "RAIN", "SAND", "HAIL", "SNOW"}:
                 label += f" Selected package: {focus.title()}."
             if specific_fit is not None:
                 role_label = "weather beneficiary" if active_key == "weather_control" and intent == "beneficiary" else (
@@ -1854,8 +1893,8 @@ def strategy_move_guidance(strategy_key: str, pokemon: dict, moves_data: list[di
         weather = str(pokemon.get("_strategy_weather_focus") or "").upper()
         role = str(pokemon.get("_strategy_weather_role") or "")
         ability = str(pokemon.get("Ability") or "").casefold()
-        automatic = _weather_setter_from_ability(ability)
-        setters = {"RAIN": "Rain Dance", "SUN": "Sunny Day", "SAND": "Sandstorm", "HAIL": "Hail"}
+        automatic = _weather_setter_from_ability(ability, sv=_sv_weather_reference(pokemon))
+        setters = {"RAIN": "Rain Dance", "SUN": "Sunny Day", "SAND": "Sandstorm", "HAIL": "Hail", "SNOW": "Snowscape"}
         if role == "setter":
             purposes = [] if automatic == weather else [(setters[weather], f"Core — establishes {weather.lower()} for teammates")] if weather in setters else purposes
         elif role == "beneficiary" and weather:
@@ -1865,9 +1904,14 @@ def strategy_move_guidance(strategy_key: str, pokemon: dict, moves_data: list[di
                 "RAIN": (("Thunder", "Rain gives Thunder perfect accuracy"), ("Hurricane", "Rain gives Hurricane perfect accuracy")),
                 "SUN": (("Solar Beam", "Sun allows Solar Beam without charging"), ("Solar Blade", "Sun allows Solar Blade without charging")),
                 "HAIL": (("Blizzard", "Hail gives Blizzard perfect accuracy"),),
+                "SNOW": (("Blizzard", "Snow gives Blizzard perfect accuracy"),),
                 "SAND": (),
             }
             purposes.extend((name, f"Support — {reason}") for name, reason in special.get(weather, ()))
+            if _sv_weather_reference(pokemon):
+                if weather == "SUN":
+                    purposes.append(("Hydro Steam", "Payoff — sun boosts Hydro Steam"))
+                purposes.append(("Weather Ball", "Payoff — changes type and doubles power in weather"))
             # Fire/Water attacks receive a direct weather boost; suggest a couple
             # of their actual modeled STAB options rather than arbitrary moves.
             boosted_type = {"SUN": "Fire", "RAIN": "Water"}.get(weather)
@@ -1884,6 +1928,8 @@ def strategy_move_guidance(strategy_key: str, pokemon: dict, moves_data: list[di
             # An Ability-only beneficiary may need no specific move.
         else:
             purposes = list(_STRATEGY_MOVE_PURPOSES["weather_control"])
+            if _sv_weather_reference(pokemon):
+                purposes = [("Snowscape", "Core option — sets snow") if n == "Hail" else (n, r) for n, r in purposes]
     output = []
     for name, purpose in purposes:
         if name not in names:
@@ -1944,6 +1990,7 @@ def recommend_strategy_move_changes(
         for move in moves_data
         if isinstance(move, dict) and isinstance(move.get("Move"), str) and move.get("Move")
     }
+    team_data = [with_reference_game(p, learnsets_data) for p in team_data if isinstance(p, dict)]
     current_results = recognize_team_capabilities(team_data, moves_data)
     before = evaluate_strategy_viability(strategy_key, current_results)
     if before.viability == "Strong":
@@ -2018,6 +2065,7 @@ def evaluate_strategy_recommendations(
     at least one *single* supported Pokémon addition or *single* supported move change
     reaches Viable or Strong. This is the gate intended for future near-readiness UI.
     """
+    team_data = [with_reference_game(p, learnsets_data) for p in team_data if isinstance(p, dict)]
     current_results = recognize_team_capabilities(team_data, moves_data)
     current = evaluate_strategy_viability(strategy_key, current_results, team_data=team_data)
 
@@ -2066,7 +2114,7 @@ def _opponent_has_contact_move(opponent: dict, move_lookup: dict[str, dict]) -> 
         move_name = opponent.get(f"Move{slot}")
         if not isinstance(move_name, str) or not move_name:
             continue
-        if bool(move_lookup.get(move_name, {}).get("MakesContact")):
+        if bool(resolve_item_contact(opponent, move_lookup.get(move_name, {})).get("MakesContact")):
             return True
     return False
 
@@ -2161,7 +2209,7 @@ def _safe_super_effective_direct_option(matchup_results: list[dict]) -> dict | N
         multiplier = float(result.get("Best Move Type Multiplier") or 0.0)
         ratio = float(result.get("Ratio") or 0.0)
         notes = _note_texts(result)
-        if multiplier <= 1:
+        if multiplier <= 1 or result.get("Unmodeled Incoming Damage"):
             continue
         if ratio < 1:
             continue
@@ -2188,6 +2236,8 @@ def _can_damage_steel_target(matchup: dict) -> bool:
 
 
 def _safety_score(matchup: dict, keys: set[str]) -> float:
+    if matchup.get("Unmodeled Incoming Damage"):
+        return -3.0  # No verified safe opening; not a damage estimate.
     multiplier = float(matchup.get("Incoming Type Multiplier") or 0.0)
     incoming_score = float(matchup.get("Incoming Worst Score") or 0.0)
     if incoming_score == 0:
@@ -2267,7 +2317,7 @@ def _opener_safety_profile(
     keys: set[str],
 ) -> tuple[float, set[str], float, dict | None, float]:
     """Evaluate incoming danger against the specific recommended opening action."""
-    opener_move = move_lookup.get(opener_move_name, {})
+    opener_move = resolve_item_contact(pokemon, move_lookup.get(opener_move_name, {}))
     if not opener_move:
         matchup_notes: set[str] = set()
         return 0.0, matchup_notes, 0.0, None, 0.0
@@ -2292,6 +2342,9 @@ def _opener_safety_profile(
         if score > worst_score:
             worst_score = score
             worst_move = move
+    _, unknown = incoming_damage_profile(opponent, pokemon, legal_responses, items, ability_rules)
+    if unknown:
+        return -3.0, {"Unmodeled Incoming Damage"}, worst_score, worst_move or unknown[0], 0.0
     if worst_move is None:
         return _safety_from_values(0.0, 0.0, keys), set(), 0.0, None, 0.0
     incoming_multiplier = float(

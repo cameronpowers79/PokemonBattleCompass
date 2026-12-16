@@ -38,7 +38,7 @@ def check_refs(game, refs):
     assert len(refs['learnsets']['pokemon']) == (794 if sv else 750)
     assert refs['learnsets'] is refs['learnsets_swsh']
     assert len(refs['moves_data']) == (830 if sv else 822)
-    assert len(refs['items']) == (34 if sv else 39)
+    assert len(refs['items']) == (36 if sv else 39)
     assert ('Hydro Steam' in {m['Move'] for m in refs['moves_data']}) == sv
     assert ('Rose Incense' in {m['Item'] for m in refs['items']}) != sv
     if sv:

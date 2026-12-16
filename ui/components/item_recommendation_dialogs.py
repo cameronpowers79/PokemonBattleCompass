@@ -667,6 +667,7 @@ class ItemRecommendationDialogs:
             pokemon=recommendation_record,
             moves_data=self.moves_data,
             items_data=items_data,
+            gen9=self.app_state.game in {"Scarlet", "Violet"},
         )
 
         current_item_name = str(

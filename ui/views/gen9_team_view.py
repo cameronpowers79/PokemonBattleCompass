@@ -33,6 +33,8 @@ from ui.components.item_recommendation_dialogs import ItemRecommendationDialogs
 from ui.components.evolution_dialogs import EvolutionDialogs
 from ui.components.box_tiles import box_tiles, saved_member_location
 from engine.team_coverage import team_coverage
+from engine.mechanics import get_effective_move_type
+from engine.battle_context import BattleContext
 
 from engine.gen9_evolution_info import (evolution_info, evolution_steps,
                                         load_evolution_families, external_evolution_target)
@@ -65,40 +67,10 @@ NATURE_OPTIONS = (
 )
 
 
-def artwork_path(name: str, *, gender: str | None = None, nature: str | None = None, held_item: str | None = None) -> Path | None:
-    """Prefer Gen IX HOME artwork; reuse established Gen VIII form-aware lookup.
-
-    Never ask Gen VIII's identity resolver to validate a newly introduced species.
-    """
-    from ui.rendering import slugify_pokemon_name
-    if not name.strip():
-        return None
-    slug = slugify_pokemon_name(name.strip())
-    regional_prefixes = {'galarian': 'galar', 'alolan': 'alola', 'hisuian': 'hisui', 'paldean': 'paldea', 'kantonian': '', 'johtonian': '', 'hoennian': '', 'unovan': ''}
-    first, _, rest = name.strip().partition(' ')
-    if first.casefold() in regional_prefixes and rest:
-        suffix = regional_prefixes[first.casefold()]
-        slug = slugify_pokemon_name(rest) + (f'-{suffix}' if suffix else '')
-    if name.strip().casefold() == 'wooper':
-        slug = 'wooper-paldea'
-    candidate = GEN9_ART / f'{slug}-texture.png'
-    if asset_exists(candidate):
-        return candidate
-    # Explicit regions must never fall back to a different regional form.
-    if first.casefold() in regional_prefixes or name.strip().casefold() == 'wooper':
-        for suffix in ('-texture', ''):
-            candidate = SPRITE_DIR / f'{slug}{suffix}.png'
-            if asset_exists(candidate):
-                return candidate
-        return None
-    # Bare SV Weezing and Meowth refer to their original forms, not Galar.
-    fallback_name = {'weezing': 'Kantonian Weezing', 'meowth': 'Kantonian Meowth',
-                     'slowpoke': 'Kantonian Slowpoke', 'slowbro': 'Kantonian Slowbro',
-                     'slowking': 'Johtonian Slowking'}.get(name.strip().casefold(), name)
-    if first.casefold() in {'hisuian', 'paldean'}:
-        return None  # never show an unrelated Gen VIII form
-    return get_sprite_path(fallback_name, gender=gender, nature=nature,
-                           held_item=held_item, use_texture=True)
+def artwork_path(name: str, *, gender: str | None = None, nature: str | None = None, held_item: str | None = None, form: str | None = None) -> Path | None:
+    from ui.gen9_battle_art import resolve_artwork
+    return resolve_artwork(name, gender=gender, nature=nature, held_item=held_item,
+                           form=form, gen9_root=GEN9_ART, gen8_root=SPRITE_DIR, exists=asset_exists)
 
 
 class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs):
@@ -416,7 +388,7 @@ class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs)
 
     def _image(self,row:dict,size:int=128) -> ft.Control:
         name=str(row.get('Pokemon') or '')
-        path=artwork_path(name, gender=row.get('Gender'),nature=row.get('Nature'), held_item=row.get('Held Item'))
+        path=artwork_path(name, gender=row.get('Gender'),nature=row.get('Nature'), held_item=row.get('Held Item'), form=row.get('Form'))
         if path is None:
             return ft.Container(content=ft.Text('?',size=35,color=TEXT_MUTED),
                 width=size,height=size,alignment=ft.Alignment.CENTER,bgcolor=SURFACE)
@@ -728,6 +700,8 @@ class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs)
         for key in MOVE_KEYS:
             name = str(row.get(key) or '').strip()
             move = self.move_lookup.get(name.casefold())
+            if move and move.get('Move') in {'Raging Bull', 'Revelation Dance'}:
+                move = dict(move, Type=get_effective_move_type(row, move, context=BattleContext(self.app_state.game)))
             move_type = move.get('Type') if move else None
             elements = [ft.Text(name or 'Empty move slot', size=16,
                                 weight=ft.FontWeight.BOLD,

@@ -4234,7 +4234,10 @@ class MyTeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs):
             move.get("Hits")
         )
 
-        if hits is not None and hits > 1:
+        from engine.mechanics import multistrike_navigation_text
+        if (hit_text := multistrike_navigation_text(move)):
+            aids.append(hit_text)
+        elif hits is not None and hits > 1:
             hit_count = self._format_number(
                 hits
             )

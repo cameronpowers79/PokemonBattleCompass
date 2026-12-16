@@ -26,27 +26,32 @@ def test_move_reference_overrides_do_not_mutate_shared_records():
     raw = read('moves')
     sv = {r['Move']: r for r in move_references('Violet', raw)}
     assert sv == {r['Move']: r for r in move_references('Scarlet', raw)}
-    assert move_references('Sword', raw) == raw == read('moves')
-    assert move_references('Shield', raw) == raw
+    # Shared multistrike range metadata is derived for both families;
+    # the raw registry must remain identical and all other fields preserved.
+    sword = move_references('Sword', raw)
+    assert sword == move_references('Shield', raw)
+    assert raw == read('moves')
+    assert [{k: v for k, v in r.items() if k not in {'MinHits', 'MaxHits'}} for r in sword] == raw
     expected = read('move_reference_overrides_sv')
-    for r in raw:
-        assert sv[r['Move']] == {**r, **expected.get(r['Move'], {})}
+    for r, projected in zip(raw, sword):
+        assert sv[r['Move']] == {**projected, **expected.get(r['Move'], {})}
     assert sv['Counter']['Priority'] == -5
     assert sv['Chilly Reception']['Priority'] == -6
     assert sv['Ruination']['Power'] == sv['Comeuppance']['Power'] == 0
     assert [sv[n]['Power'] for n in ('Grassy Glide', 'Glacial Lance', 'Wicked Blow')] == [55, 120, 75]
 
 
-def test_sv_item_filter_excludes_unavailable_items_without_enabling_unmodeled_items():
+def test_sv_item_filter_excludes_unavailable_items_and_includes_only_modeled_additions():
     raw = read('items')
     allowed = set(read('item_validation_sv')) | {'None'}
     for game in ('Scarlet', 'Violet'):
         rows = modeled_items(game, raw)
-        assert rows == [r for r in raw if r['Item'] in allowed]
+        assert rows == [r for r in raw if r['Item'] in allowed] + read('item_reference_additions_sv')
         assert {r['Item'] for r in raw} - {r['Item'] for r in rows} == {
             'Odd Incense', 'Rock Incense', 'Rose Incense', 'Sea Incense', 'Wave Incense'}
         assert 'Eviolite' in {r['Item'] for r in rows}
-        assert not {'Loaded Dice', 'Punching Glove', 'Booster Energy'} & {r['Item'] for r in rows}
+        assert {'Loaded Dice', 'Punching Glove'} <= {r['Item'] for r in rows}
+        assert 'Booster Energy' not in {r['Item'] for r in rows}
     assert modeled_items('Sword', raw) == modeled_items('Shield', raw) == raw == read('items')
 
 

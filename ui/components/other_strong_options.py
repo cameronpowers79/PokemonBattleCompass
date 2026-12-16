@@ -246,7 +246,7 @@ class OtherStrongOptions(ft.Container):
                         height=58,
                         fit=ft.BoxFit.CONTAIN,
                         semantics_label=option.pokemon_name,
-                    ),
+                    ) if option.sprite_src else ft.Container(width=58, height=58),
                     ft.Column(
                         controls=cast(
                             list[ft.Control],

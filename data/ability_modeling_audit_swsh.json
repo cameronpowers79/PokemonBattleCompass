@@ -974,8 +974,11 @@
     },
     {
       "ability": "Skill Link",
-      "coverage": "not established by audited direct/rule paths",
-      "evidence": []
+      "coverage": "modeled multistrike count and continuation checks",
+      "evidence": [
+        "engine/mechanics.py: modeled_hit_count, accuracy_dependent_strikes",
+        "engine/calculations.py: Move Score and damage range"
+      ]
     },
     {
       "ability": "Slow Start",

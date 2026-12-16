@@ -24,12 +24,13 @@ from ui.components.other_strong_options import (
 )
 from ui.components.recommendation_card import RecommendationCard
 from engine.base_stats_registry import base_stat_profiles
+from engine.battle_context import BattleContext
 from engine.mechanics import (
+    entry_weather, get_active_tera_type,
     get_effective_pokemon_types, get_direct_ability_power_multiplier,
-    get_item_damage_multiplier, get_item_attack_stat_multiplier,
-    get_type_multiplier,
 )
-from engine.calculations import calculate_move_score, get_effective_move_power, get_weather_ability_power_multiplier
+from engine.calculations import (calculate_move_score, get_weather_ability_power_multiplier,
+    resolve_scored_move, move_item_score_multiplier, get_move_type_multiplier)
 from engine.learnsets import supported_strategy_move_methods, supported_strategy_move_names
 from engine.coverage_planning import catalog_team_member
 from engine.team_coverage import team_coverage
@@ -118,6 +119,7 @@ class BattleCompassView:
         self.on_start_new_journey = on_start_new_journey
         self.on_strategy_updated: Callable[[str], None] | None = None
         self.on_journey_updated: Callable[[], None] | None = None
+        self.on_scroll_to = None
         reference_data = app_state.reference_data
         self.team_data = (
             team_data
@@ -431,7 +433,7 @@ class BattleCompassView:
         return evaluate_strategy_recommendations(
             strategy_key,
             self.team_data,
-            self._strategy_candidate_pokemon_data(),
+            [] if self.app_state.game in ("Scarlet", "Violet") else self._strategy_candidate_pokemon_data(),
             self.moves_data,
             self.learnsets_data,
             pokemon_limit=3,
@@ -453,8 +455,9 @@ class BattleCompassView:
             prepared.append(catalog_team_member(record,moves=moves,
                 ability=str(mon.get('Ability') or ''),form=str(mon.get('Form') or ''),
                 gender=str(mon.get('Gender') or '')))
-        coverage = team_coverage(prepared,self.type_chart,self.moves_data)
-        return team_coverage_panel(self.page,coverage,heading='Projected Team Coverage')
+        gen9 = self.app_state.game in ('Scarlet', 'Violet')
+        coverage = team_coverage(prepared, self.type_chart, self.moves_data, gen9=gen9)
+        return team_coverage_panel(self.page, coverage, heading='Current Team Coverage' if gen9 else 'Projected Team Coverage', gen9=gen9)
 
     def _show_strategy_recommender(
         self,
@@ -462,6 +465,7 @@ class BattleCompassView:
     ) -> None:
         """Compare canonical strategies against the current equipped team."""
         del event
+        gen9 = self.app_state.game in ("Scarlet", "Violet")
         analyses = {
             key: self._strategy_analysis(key)
             for key in RECOMMENDER_STRATEGY_IDS
@@ -473,7 +477,8 @@ class BattleCompassView:
             definition = get_strategy_definition(strategy_key)
             analysis = analyses[strategy_key]
             viability = analysis.viability
-            planned_viability, _, projected_members, omitted_count = self._strategy_planned_snapshot(strategy_key, rank=False)
+            if not gen9:
+                planned_viability, _, projected_members, omitted_count = self._strategy_planned_snapshot(strategy_key, rank=False)
             viability_color = self._strategy_viability_color(viability.viability)
 
             detail_controls: list[ft.Control] = [
@@ -507,19 +512,26 @@ class BattleCompassView:
                 ),
                 ft.Text("Current Team Readiness: " + viability.viability,
                         size=12, color=TEXT_MUTED),
-                ft.Text("Planned Strategy Readiness: " + planned_viability.viability,
-                        size=13, weight=ft.FontWeight.BOLD,
-                        color=self._strategy_viability_color(planned_viability.viability)),
-                # The two snapshots often give identical missing-requirement
-                # explanations. Show that text once instead of duplicating it.
-                ft.Text(viability.summary, size=13, color=TEXT_PRIMARY)
-                if viability.summary != planned_viability.summary
-                else ft.Container(),
-                ft.Text(planned_viability.summary, size=12, color=TEXT_SECONDARY),
-                ft.Text("Counted in plan: " + (", ".join(self._strategy_member_display(p) for p in projected_members) or "none")
-                        + (f" ({omitted_count} planned selection(s) beyond six; see planning details)" if omitted_count else ""),
-                        size=12, color=TEXT_MUTED),
             ]
+            if gen9:
+                detail_controls.append(ft.Text(viability.summary, size=13, color=TEXT_PRIMARY))
+                for change in analysis.move_changes[:3]:
+                    detail_controls.append(ft.Text(change.summary, size=12, color=TEXT_SECONDARY))
+            else:
+                detail_controls.extend([
+                    ft.Text("Planned Strategy Readiness: " + planned_viability.viability,
+                            size=13, weight=ft.FontWeight.BOLD,
+                            color=self._strategy_viability_color(planned_viability.viability)),
+                    # The two snapshots often give identical missing-requirement
+                    # explanations. Show that text once instead of duplicating it.
+                    ft.Text(viability.summary, size=13, color=TEXT_PRIMARY)
+                    if viability.summary != planned_viability.summary
+                    else ft.Container(),
+                    ft.Text(planned_viability.summary, size=12, color=TEXT_SECONDARY),
+                    ft.Text("Counted in plan: " + (", ".join(self._strategy_member_display(p) for p in projected_members) or "none")
+                            + (f" ({omitted_count} planned selection(s) beyond six; see planning details)" if omitted_count else ""),
+                            size=12, color=TEXT_MUTED),
+                ])
             if viability.contributing_pokemon:
                 detail_controls.append(
                     ft.Text(
@@ -557,7 +569,7 @@ class BattleCompassView:
                         self._select_strategy_from_recommender(e, key)
                     ),
                 )
-            else:
+            elif not gen9:
                 action = ft.Button(
                     content="Build toward this strategy",
                     icon=ft.Icons.EDIT_NOTE_ROUNDED,
@@ -566,8 +578,10 @@ class BattleCompassView:
                         self._show_strategy_build_options(e, key)
                     ),
                 )
+            else:
+                action = ft.Text("Choose this strategy directly in Battle Settings to experiment.", size=12, color=TEXT_MUTED)
             detail_controls.append(action)
-            if strategy_key != "strongest_matchup" and viability.viability in {"Viable", "Strong"}:
+            if not gen9 and strategy_key != "strongest_matchup" and viability.viability in {"Viable", "Strong"}:
                 detail_controls.append(ft.Button(
                     content="Continue Planning This Strategy",
                     icon=ft.Icons.ADD_CIRCLE_OUTLINE_ROUNDED,
@@ -588,8 +602,12 @@ class BattleCompassView:
                 )
             )
 
-        _, _, coverage_team, _ = self._strategy_planned_snapshot(self.app_state.team_strategy,rank=False)
-        cards.insert(0,self._team_coverage_in_recommender(coverage_team))
+        if gen9:
+            cards.insert(0, self._team_coverage_in_recommender(self.team_data))
+            cards.append(ft.Text("Journey planning and new teammate suggestions will be enabled with My Journey.", size=12, color=TEXT_MUTED))
+        else:
+            _, _, coverage_team, _ = self._strategy_planned_snapshot(self.app_state.team_strategy,rank=False)
+            cards.insert(0,self._team_coverage_in_recommender(coverage_team))
 
         cards.append(
             ft.Text(
@@ -1055,7 +1073,7 @@ class BattleCompassView:
                     if isinstance(slot, dict) and slot.get("move_name")]
         planned = pokemon_id in data.get("planned_pokemon_ids", [])
         recommended = recommend_strategy_moves_for_added_pokemon(
-            strategy_key, recognize_team_capabilities(self.team_data, self.moves_data),
+            strategy_key, recognize_team_capabilities(self.team_data, self.moves_data, game=self.app_state.game),
             pokemon, self.moves_data, self.learnsets_data)
         guidance = strategy_move_guidance(strategy_key, pokemon, self.moves_data, self.learnsets_data)
         notes = {name.casefold(): (purpose, method) for name, purpose, method in guidance}
@@ -1543,10 +1561,15 @@ class BattleCompassView:
             ),
             border_radius=16,
         )
+        preview_notice = ([ft.Text("Scarlet/Violet Battle Compass — development preview. "
+                                  "Final UI validation is still in development.",
+                                  color=TEXT_SECONDARY, size=13)]
+                          if self.app_state.game in ("Scarlet", "Violet") else [])
         return ft.Column(
             controls=cast(
                 list[ft.Control],
                 [
+                    *preview_notice,
                     settings_card,
                     self.results_host,
                 ],
@@ -1652,7 +1675,15 @@ class BattleCompassView:
             self._select_first_trainer()
         battle_names = self._battle_names()
         if self.selected_battle not in battle_names:
-            self._select_first_battle()
+            legacy = next((self._battle_label(row) for row in self.filtered_opponents
+                           if row.get("Trainer") == self.selected_trainer
+                           and self.selected_battle == f"{row.get('Battle')} (Battle {row.get('BattleOrder')})"), None)
+            if legacy is None:
+                legacy = next((name for name in battle_names if name.startswith(self.selected_battle + " (Battle ")), None)
+            if legacy:
+                self.selected_battle = legacy
+            else:
+                self._select_first_battle()
         self._refresh_battle_opponents()
         opponent_names = [
             row["Pokemon"]
@@ -1692,6 +1723,20 @@ class BattleCompassView:
                 if row.get("Trainer")
             }
         )
+    def _battle_label(self, row: dict) -> str:
+        """Disambiguate repeated Paldean locations without changing engine records."""
+        location = row.get("Battle") or ""
+        if self.app_state.game not in ("Scarlet", "Violet"):
+            return location
+        orders = {r.get("BattleOrder") for r in self.filtered_opponents
+                  if r.get("Trainer") == row.get("Trainer") and r.get("Battle") == location}
+        if len(orders) > 1:
+            order = row.get("BattleOrder")
+            if location.endswith((" Gym", " Squad Base")):
+                return location if order == min(orders) else f"{location} (PG)"
+            return f"{location} (Battle {order})"
+        return location
+
     def _battle_names(self) -> list[str]:
         trainer_rows = [
             row
@@ -1701,7 +1746,7 @@ class BattleCompassView:
         ]
         battle_order_lookup: dict[str, int] = {}
         for row in trainer_rows:
-            battle_name = row.get("Battle")
+            battle_name = self._battle_label(row)
             if not battle_name:
                 continue
             battle_order = row.get(
@@ -1742,7 +1787,7 @@ class BattleCompassView:
             if (
                 row.get("Trainer")
                 == self.selected_trainer
-                and row.get("Battle")
+                and self._battle_label(row)
                 == self.selected_battle
             )
         ]
@@ -1766,6 +1811,8 @@ class BattleCompassView:
             )
         if "Hop" in trainers:
             self.selected_trainer = "Hop"
+        elif self.app_state.game in ("Scarlet", "Violet") and "Nemona" in trainers:
+            self.selected_trainer = "Nemona"
         else:
             self.selected_trainer = trainers[0]
     def _select_first_battle(self) -> None:
@@ -2095,11 +2142,13 @@ class BattleCompassView:
         # Rendering a recommendation must never mutate player-reported weather.
         # Browsing opponents or returning to Not specified is deterministic.
         view_model = calculate()
+        if self.app_state.game in ("Scarlet", "Violet"):
+            self.tera_selection.member_id = view_model.terastallized_member_id
 
         if view_model.recommendation is None:
             explanation = view_model.empty_state_message
             opponent = self._selected_opponent()
-            types = {str(opponent.get(key) or "") for key in ("Type1", "Type2")}
+            types = set(get_effective_pokemon_types(view_model.opponent)) if self.app_state.game in ("Scarlet", "Violet") else {str(opponent.get(key) or "") for key in ("Type1", "Type2")}
             if "Ghost" in types and self.team_data:
                 attacks = [str(member.get(f"Move{i}") or "")
                            for member in self.team_data for i in range(1, 5)]
@@ -2110,9 +2159,16 @@ class BattleCompassView:
                         "opponent. Normal-type attacks such as Tackle have no effect. "
                         "Teach or add a move that can hit Ghost types and save your team."
                     )
-            self.results_host.content = self._build_no_recommendation_state(
-                explanation
-            )
+            if view_model.tera_opportunity_note is not None:
+                explanation = " ".join(filter(None, (explanation, view_model.tera_opportunity_note.text)))
+            empty = self._build_no_recommendation_state(explanation)
+            if self.app_state.game in ("Scarlet", "Violet"):
+                self.results_host.content = ft.Column([
+                    self._build_opponent_card(view_model.opponent, show_threat=False),
+                    empty, self._build_full_analysis(view_model),
+                ], spacing=20)
+            else:
+                self.results_host.content = empty
             return
         self.results_host.content = self._build_results(view_model)
     @staticmethod
@@ -2178,22 +2234,21 @@ class BattleCompassView:
             return None, 0.0
 
         weather = self.current_weather if self.current_weather in {
-            "Rain", "Sun", "Hail", "Sandstorm"} else None
+            "Rain", "Sun", "Hail", "Snow", "Sandstorm"} else None
         if self.current_weather is None:
             plan = view_model.selected_strategy_plan
             heading = str(plan.sequence_heading or "") if plan else ""
-            weather = next((name for name in ("Sandstorm", "Rain", "Hail", "Sun")
+            weather = next((name for name in ("Sandstorm", "Rain", "Hail", "Snow", "Sun")
                             if name in heading), None)
 
         recommended = view_model.recommendation
         if recommended is not None:
-            weather = {"Drizzle": "Rain", "Drought": "Sun",
-                       "Snow Warning": "Hail", "Sand Stream": "Sandstorm"}.get(
-                           str(recommended.pokemon.get("Ability") or ""), weather)
+            weather = entry_weather(recommended.pokemon, context=BattleContext(self.app_state.game)) or weather
 
         files = {"Rain": ("rain.png", 0.34),
                  "Sun": ("harsh_sunlight.png", 0.29),
                  "Hail": ("hail.png", 0.38),
+                 "Snow": ("hail.png", 0.38),
                  "Sandstorm": ("sandstorm.png", 0.21)}
         if weather not in files:
             return None, 0.0
@@ -2269,7 +2324,7 @@ class BattleCompassView:
                     show_move_score = False
                 if selected_plan.attack_score_conditional:
                     if view_model.team_strategy == "weather_control":
-                        weather_name = next((name for name in ("Rain", "Sun", "Sandstorm", "Hail")
+                        weather_name = next((name for name in ("Rain", "Sun", "Sandstorm", "Hail", "Snow")
                                              if name in selected_plan.sequence_heading), "weather")
                         score_label = f"Conditional Move Score ({weather_name.lower()} active)"
                     elif view_model.team_strategy == "status_control_punish":
@@ -2284,21 +2339,20 @@ class BattleCompassView:
         # Show the actual weather-adjusted Move Score even on a direct fallback.
         # This is a display projection: do not alter the shared selection, ratios,
         # OHKO classifications, or raw Full Analysis with this presentation step.
+        active_weather = None
         if view_model.team_strategy == "weather_control" and show_move_score:
             active_weather = self.current_weather if self.current_weather in {
-                "Rain", "Sun", "Sandstorm", "Hail"
+                "Rain", "Sun", "Sandstorm", "Hail", "Snow"
             } else None
             if selected_plan is not None:
-                for candidate_weather in ("Rain", "Sun", "Sandstorm", "Hail"):
+                for candidate_weather in ("Rain", "Sun", "Sandstorm", "Hail", "Snow"):
                     if candidate_weather in selected_plan.sequence_heading:
                         active_weather = candidate_weather
                         break
             # The candidate may override reported weather with its entry Ability.
-            entry_weather = {"Sand Stream": "Sandstorm", "Snow Warning": "Hail",
-                             "Drizzle": "Rain", "Drought": "Sun"}.get(
-                                 str(recommendation.pokemon.get("Ability") or ""))
-            if entry_weather and active_weather:
-                active_weather = entry_weather
+            entry_weather_name = entry_weather(recommendation.pokemon, context=BattleContext(self.app_state.game))
+            if entry_weather_name and active_weather:
+                active_weather = entry_weather_name
             if active_weather and isinstance(card_move, dict):
                 move_data = dict(self.move_lookup.get(str(card_move.get("Move") or ""), card_move))
                 if move_data.get("Category") in {"Physical", "Special"}:
@@ -2315,12 +2369,18 @@ class BattleCompassView:
                             str(recommendation.pokemon.get("Ability")), active_weather,
                             card_move_score / multiplier, card_move_score)
 
+        if show_move_score and isinstance(card_move, dict):
+            # The catalog's type/category can differ from the active attack (Tera
+            # Blast, Raging Bull, Revelation Dance, Galvanize, Weather Ball).
+            source_move = dict(self.move_lookup.get(str(card_move.get("Move") or ""), card_move))
+            card_move = resolve_scored_move(recommendation.pokemon, opponent, source_move, active_weather)
+
         # An Ability's damage modifier is part of the shared calculation in every
         # strategy, not just Weather Control. Surface the *same* modifier beside
         # the Move Score regardless of which strategy selected the attacker.
         # Speed-only and conditional battle-state Abilities do not earn damage badges.
         if show_move_score and isinstance(card_move, dict) and card_move.get("Category") in {"Physical", "Special"}:
-            resolved_move = dict(self.move_lookup.get(str(card_move.get("Move") or ""), card_move))
+            resolved_move = card_move
             direct_modifier = get_direct_ability_power_multiplier(recommendation.pokemon, resolved_move)
             weather_modifier = 1.0
             ability_weather_name = ""
@@ -2329,15 +2389,13 @@ class BattleCompassView:
                     ability_weather_name = ability_weather_bonus[1]
                 else:
                     ability_weather_name = next(
-                        (name for name in ("Rain", "Sun", "Sandstorm", "Hail")
+                        (name for name in ("Rain", "Sun", "Sandstorm", "Hail", "Snow")
                          if selected_plan is not None and name in selected_plan.sequence_heading),
-                        self.current_weather if self.current_weather in {"Rain", "Sun", "Sandstorm", "Hail"} else "",
+                        self.current_weather if self.current_weather in {"Rain", "Sun", "Sandstorm", "Hail", "Snow"} else "",
                     )
-                    entry_weather = {"Sand Stream": "Sandstorm", "Snow Warning": "Hail",
-                                     "Drizzle": "Rain", "Drought": "Sun"}.get(
-                                         str(recommendation.pokemon.get("Ability") or ""))
-                    if entry_weather and ability_weather_name:
-                        ability_weather_name = entry_weather
+                    entry_weather_name = entry_weather(recommendation.pokemon, context=BattleContext(self.app_state.game))
+                    if entry_weather_name and ability_weather_name:
+                        ability_weather_name = entry_weather_name
                 if ability_weather_name:
                     weather_modifier = get_weather_ability_power_multiplier(
                         recommendation.pokemon, resolved_move, ability_weather_name)
@@ -2354,19 +2412,9 @@ class BattleCompassView:
         # Keep the attacking move's matchup indicator alongside it.
         strategic_effectiveness_label = None
         if selected_plan is not None and show_move_score:
-            attacking_type = str(card_move.get("Type") or "")
-            if (view_model.team_strategy == "weather_control"
-                    and str(card_move.get("Move") or "") == "Weather Ball"):
-                weather_type = {"Rain": "Water", "Sun": "Fire",
-                                "Sandstorm": "Rock", "Hail": "Ice"}
-                attacking_type = next((kind for weather, kind in weather_type.items()
-                                       if weather in selected_plan.sequence_heading), attacking_type)
-            if attacking_type:
-                multiplier = get_type_multiplier(attacking_type, get_effective_pokemon_types(opponent))
+            if card_move.get("Type"):
+                multiplier = get_move_type_multiplier(card_move, get_effective_pokemon_types(opponent))
                 strategic_effectiveness_label = get_effectiveness_label(multiplier, mode="offense")
-                # Weather Ball's displayed type should agree with its projected effect.
-                if attacking_type != card_move.get("Type"):
-                    card_move = dict(card_move, Type=attacking_type)
 
         # The shared direct recommendation may have chosen a *different* best
         # move from the weather/strategy attack shown above. Its cached item
@@ -2378,24 +2426,10 @@ class BattleCompassView:
         card_item_base = card_move_score
         card_item_bonus = 0.0
         if show_move_score and isinstance(card_move, dict):
-            selected_attack = dict(self.move_lookup.get(
-                str(card_move.get("Move") or ""), card_move))
-            if selected_attack.get("Category") in {"Physical", "Special"}:
-                if str(selected_attack.get("Move") or "") == "Weather Ball":
-                    selected_attack["Type"] = card_move.get("Type", selected_attack.get("Type"))
-                    if selected_attack["Type"] != "Normal":
-                        selected_attack["Power"] = 100
-                selected_types = get_effective_pokemon_types(opponent)
-                selected_effectiveness = get_type_multiplier(
-                    str(selected_attack.get("Type") or ""), selected_types)
-                item_damage = get_item_damage_multiplier(
-                    recommendation.pokemon, opponent, selected_attack, self.items,
-                    selected_effectiveness,
-                    effective_power=get_effective_move_power(
-                        recommendation.pokemon, opponent, selected_attack, self.items))
-                item_attack = get_item_attack_stat_multiplier(
-                    recommendation.pokemon, selected_attack, self.items)
-                card_item_multiplier = float(item_damage) * float(item_attack)
+            if card_move.get("Category") in {"Physical", "Special"}:
+                card_item_multiplier = move_item_score_multiplier(
+                    recommendation.pokemon, opponent, card_move, self.items, self.ability_rules,
+                    weather_override=active_weather)
                 card_item_boosted = card_item_multiplier > 1.000001
                 if card_item_boosted and card_move_score is not None:
                     card_item_base = card_move_score / card_item_multiplier
@@ -2436,6 +2470,7 @@ class BattleCompassView:
                 use_texture=True,
                 held_item=recommendation.pokemon.get("Held Item"),
                 nature=recommendation.pokemon.get("Nature"),
+                form=recommendation.pokemon.get("Form"),
             ),
             type_badges=self._pokemon_type_badges(
                 recommendation.pokemon
@@ -2459,7 +2494,8 @@ class BattleCompassView:
             item_bonus_amount=card_item_bonus,
             ability_weather_bonus=ability_weather_bonus,
             matchup_label=display_matchup_label,
-            matchup_ratio=recommendation.ratio,
+            matchup_ratio=(None if recommendation.best_move.get("Category") == "Status"
+                           and recommendation.best_move_score == 0 else recommendation.ratio),
             matchup_level=display_matchup_level,
             why_text=view_model.why_text,
             battle_notes=[
@@ -2522,6 +2558,77 @@ class BattleCompassView:
             threat_score_label = "Opener Threat Score"
             threat_move_label = (f"Worst Response to {strategy_plan.lead_move}"
                                  if strategy_plan.lead_move else 'Worst Incoming Move on Entry')
+        opponent_card = self._build_opponent_card(
+            opponent, defender=recommendation.pokemon, threat_score=threat_score,
+            threat_move_name=threat_move_name, threat_category=threat_category,
+            threat_move_type=threat_move_type, threat_multiplier=threat_multiplier,
+            threat_score_label=threat_score_label, threat_move_label=threat_move_label,
+            weather_overlay_src=weather_overlay_src, weather_overlay_opacity=weather_overlay_opacity,
+        )
+        other_options = OtherStrongOptions(
+            options=[
+                self._build_strong_option(
+                    matchup,
+                    rank=index,
+                )
+                for index, matchup in enumerate(
+                    view_model.other_options,
+                    start=1,
+                )
+            ],
+            on_type_badge_click=(
+                self._show_type_matchups
+            ),
+            on_move_type_badge_click=(
+                self._show_offensive_type_matchups
+            ),
+        )
+        # FullAnalysis consumes display-only copies; species-based calculations
+        # and the original member records retain their canonical Pokemon names.
+        full_analysis = self._build_full_analysis(view_model)
+        strategy_action_panel = self._build_strategy_action_panel(view_model)
+        result_controls: list[ft.Control] = []
+        if strategy_action_panel is not None:
+            result_controls.append(strategy_action_panel)
+        result_controls.extend(
+            [
+                ft.ResponsiveRow(
+                        controls=[
+                            ft.Container(
+                                content=recommendation_card,
+                                col={
+                                    "xs": 12,
+                                    "xl": 6,
+                                },
+                            ),
+                            ft.Container(
+                                content=opponent_card,
+                                col={
+                                    "xs": 12,
+                                    "xl": 6,
+                                },
+                            ),
+                        ],
+                        columns=12,
+                        spacing=20,
+                        run_spacing=20,
+                        vertical_alignment=ft.CrossAxisAlignment.START,
+                    ),
+                other_options,
+                full_analysis,
+            ]
+        )
+        return ft.Column(
+            controls=result_controls,
+            spacing=28,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        )
+    def _build_opponent_card(self, opponent, *, defender=None, show_threat=True,
+                             threat_score=0.0, threat_move_name="—", threat_category="Unknown",
+                             threat_move_type="Unknown", threat_multiplier=1.0,
+                             threat_score_label="Incoming Worst Score", threat_move_label="Worst Incoming Move",
+                             weather_overlay_src=None, weather_overlay_opacity=0.0):
+        """Identity and moves remain inspectable even without a recommendation."""
         has_trainer = (
             self.selected_trainer.strip()
             != str(
@@ -2558,6 +2665,9 @@ class BattleCompassView:
             move["Accuracy"] = opponent.get(
                 f"Move{slot}Accuracy"
             )
+            if self.app_state.game in ("Scarlet", "Violet"):
+                from engine.calculations import resolve_move_for_matchup
+                move = resolve_move_for_matchup(opponent, defender or {}, move)
             move["BadgeSrc"] = (
                 self._type_badge_asset(
                     move.get("Type")
@@ -2566,7 +2676,9 @@ class BattleCompassView:
             opponent_moves.append(
                 move
             )
-        opponent_card = OpponentCard(
+        return OpponentCard(
+            gen9=self.app_state.game in ("Scarlet", "Violet"),
+            show_threat=show_threat,
             weather_overlay_src=weather_overlay_src,
             weather_overlay_opacity=weather_overlay_opacity,
             page=self.page,
@@ -2593,6 +2705,9 @@ class BattleCompassView:
                     )
                 ),
                 use_texture=True,
+                gender=opponent.get("Gender") if self.app_state.game in ("Scarlet", "Violet") else None,
+                nature=opponent.get("Nature") if self.app_state.game in ("Scarlet", "Violet") else None,
+                form=opponent.get("Form"),
                 held_item=opponent.get(
                     "Held Item"
                 ),
@@ -2643,84 +2758,42 @@ class BattleCompassView:
             threat_score_label=threat_score_label,
             threat_move_label=threat_move_label,
         )
-        other_options = OtherStrongOptions(
-            options=[
-                self._build_strong_option(
-                    matchup,
-                    rank=index,
-                )
-                for index, matchup in enumerate(
-                    view_model.other_options,
-                    start=1,
-                )
-            ],
-            on_type_badge_click=(
-                self._show_type_matchups
-            ),
-            on_move_type_badge_click=(
-                self._show_offensive_type_matchups
-            ),
-        )
-        # FullAnalysis consumes display-only copies; species-based calculations
-        # and the original member records retain their canonical Pokemon names.
-        full_analysis = FullAnalysis(
+    def _build_full_analysis(self, view_model):
+        gen9 = self.app_state.game in ("Scarlet", "Violet")
+        return FullAnalysis(
             matchups=[replace(matchup, pokemon={**matchup.pokemon,
                       "Pokemon": pokemon_display_name(matchup.pokemon)})
                       for matchup in view_model.all_matchups],
+            tera_members=self.team_data if gen9 else None,
+            tera_member_id=self.tera_selection.member_id if gen9 else None,
+            on_tera_change=self._handle_tera_change if gen9 else None,
         )
-        strategy_action_panel = self._build_strategy_action_panel(view_model)
-        result_controls: list[ft.Control] = []
-        if strategy_action_panel is not None:
-            result_controls.append(strategy_action_panel)
-        result_controls.extend(
-            [
-                ft.ResponsiveRow(
-                        controls=[
-                            ft.Container(
-                                content=recommendation_card,
-                                col={
-                                    "xs": 12,
-                                    "xl": 6,
-                                },
-                            ),
-                            ft.Container(
-                                content=opponent_card,
-                                col={
-                                    "xs": 12,
-                                    "xl": 6,
-                                },
-                            ),
-                        ],
-                        columns=12,
-                        spacing=20,
-                        run_spacing=20,
-                        vertical_alignment=ft.CrossAxisAlignment.START,
-                    ),
-                other_options,
-                full_analysis,
-            ]
-        )
-        return ft.Column(
-            controls=result_controls,
-            spacing=28,
-            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-        )
+
+    def _handle_tera_change(self, member_id, checked):
+        if checked and self.tera_selection.member_id != member_id:
+            self.tera_selection.toggle(member_id, self.team_data)
+        elif not checked and self.tera_selection.member_id == member_id:
+            self.tera_selection.toggle(member_id, self.team_data)
+        self._refresh_results()
+        self.page.update()
+
     def _available_team_weather(self) -> list[str]:
         """Offer only weather the active team can establish, plus clear/unknown."""
-        abilities = {"Drizzle": "Rain", "Drought": "Sun",
-                     "Snow Warning": "Hail", "Sand Stream": "Sandstorm"}
+        context = BattleContext(self.app_state.game)
+        cold = "Snow" if context.mechanics_family == "sv" else "Hail"
         moves = {"Rain Dance": "Rain", "Sunny Day": "Sun",
-                 "Hail": "Hail", "Sandstorm": "Sandstorm"}
+                 "Snowscape" if cold == "Snow" else "Hail": cold,
+                 "Sandstorm": "Sandstorm"}
         found = set()
         for member in self.team_data:
-            weather = abilities.get(str(member.get("Ability") or ""))
+            weather = entry_weather(member, context=context)
             if weather:
                 found.add(weather)
             for slot in range(1, 5):
                 name = member.get(f"Move{slot}")
                 if name in moves:
                     found.add(moves[name])
-        return [weather for weather in ("Rain", "Sun", "Hail", "Sandstorm") if weather in found]
+        return [weather for weather in ("Rain", "Sun", cold, "Sandstorm") if weather in found]
 
     def _build_current_weather_dropdown(self) -> ft.Control:
         options = [ft.DropdownOption(key="", text="Not specified"),
@@ -2755,7 +2828,7 @@ class BattleCompassView:
         if view_model.team_strategy not in {"poison_attrition", "poison_offensive_pressure", "screen_control", "status_control_punish", "setup_offense", "defensive_attrition", "weather_control"}:
             readiness = evaluate_strategy_viability(
                 view_model.team_strategy,
-                recognize_team_capabilities(self.team_data, self.moves_data),
+                recognize_team_capabilities(self.team_data, self.moves_data, game=self.app_state.game),
                 team_data=self.team_data,
             )
             readiness_color = self._strategy_viability_color(readiness.viability)
@@ -2910,6 +2983,7 @@ class BattleCompassView:
             page=self.page,
             pokemon_types=pokemon_types,
             type_chart=self.type_chart,
+            gen9=self.app_state.game in ("Scarlet", "Violet"),
         )
     def _show_offensive_type_matchups(
         self,
@@ -2921,6 +2995,7 @@ class BattleCompassView:
             pokemon_type=move_type,
             type_chart=self.type_chart,
             mode="offensive",
+            gen9=self.app_state.game in ("Scarlet", "Violet"),
         )
     async def _scroll_to_full_analysis(
         self,
@@ -2928,7 +3003,8 @@ class BattleCompassView:
     ) -> None:
         """Scroll smoothly to the Full Analysis section."""
         del event
-        await self.page.scroll_to(
+        scroll = self.on_scroll_to or self.page.scroll_to
+        await scroll(
             scroll_key=FULL_ANALYSIS_SCROLL_KEY,
             duration=600,
             curve=ft.AnimationCurve.EASE_IN_OUT,
@@ -2953,6 +3029,7 @@ class BattleCompassView:
                             nature=pokemon.get(
                     "Nature"
                 ),
+                form=pokemon.get("Form"),
             ),
             type_badges=(
                 self._pokemon_type_badges(
@@ -3012,7 +3089,7 @@ class BattleCompassView:
             (
                 pokemon_type,
                 self._type_badge_asset(
-                    pokemon_type
+                    pokemon_type, tera=bool(get_active_tera_type(pokemon))
                 ),
             )
             for pokemon_type in types
@@ -3032,8 +3109,15 @@ class BattleCompassView:
         use_gmax: bool = False,
         use_texture: bool,
         held_item: object = None,
-    nature: object = None,
+        nature: object = None,
+        form: str | None = None,
     ) -> str:
+        if self.app_state.game in ("Scarlet", "Violet"):
+            from ui.gen9_battle_art import resolve_artwork
+            from ui.constants import SPRITE_DIR
+            asset_path = resolve_artwork(pokemon_name, gender=gender, nature=nature, held_item=held_item, form=form,
+                                         gen9_root=ASSETS_DIR / "raw/pokesprite/pokemon-gen9", gen8_root=SPRITE_DIR, exists=asset_exists)
+            return self._asset_src(asset_path) if asset_path else ""
         asset_path = get_sprite_path(
             pokemon_name,
             gender=gender,
@@ -3077,6 +3161,14 @@ class BattleCompassView:
             filename = (
                 f"{trainer_slug}-texture.png"
             )
+        if self.app_state.game in ("Scarlet", "Violet"):
+            from ui.gen9_battle_art import trainer_art_candidates
+            for filename in trainer_art_candidates(normalized_name, self.app_state.game):
+                for directory in (ASSETS_DIR / "raw/pokesprite/pokemon-gen9", ASSETS_DIR / "raw/pokesprite/pokemon-gen9/regular"):
+                    candidate = directory / filename
+                    if asset_exists(candidate):
+                        return self._asset_src(candidate)
+            return ""
         trainer_path = (
             TRAINER_TEXTURE_DIR
             / filename
@@ -3102,6 +3194,7 @@ class BattleCompassView:
     def _type_badge_asset(
         self,
         pokemon_type: object,
+        *, tera: bool = False,
     ) -> str:
         if (
             not isinstance(
@@ -3113,6 +3206,10 @@ class BattleCompassView:
             raise ValueError(
                 "Move or Pokémon type is missing."
             )
+        if self.app_state.game in ("Scarlet", "Violet"):
+            if pokemon_type not in {"Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground", "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"}:
+                return ""
+            return f"gen9_type_badges/{pokemon_type.lower()}{'-tera' if tera else ''}.png"
         return self._asset_src(
             ASSETS_DIR
             / "type_badges"

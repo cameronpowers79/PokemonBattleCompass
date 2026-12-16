@@ -64,7 +64,7 @@ class RecommendationCard(ft.Container):
         base_move_score: float | None,
         item_bonus_amount: float,
         matchup_label: str,
-        matchup_ratio: float,
+        matchup_ratio: float | None,
         matchup_level: int,
         why_text: str,
         battle_notes: list[tuple[str, str, str]],
@@ -318,7 +318,7 @@ class RecommendationCard(ft.Container):
                 height=180,
                 fit=ft.BoxFit.CONTAIN,
                 semantics_label=self.pokemon_name,
-            ),
+            ) if self.artwork_src else ft.Container(width=180, height=180),
             col={
                 "xs": 12,
                 "sm": 4,
@@ -853,6 +853,14 @@ class RecommendationCard(ft.Container):
         ], spacing=5, horizontal_alignment=ft.CrossAxisAlignment.CENTER)
 
     def _build_matchup_meter(self) -> ft.Control:
+        # A dedicated weather setter can have a valid tactical role without
+        # having a direct damaging matchup. Do not display a fabricated ratio.
+        if self.matchup_ratio is None:
+            return ft.Column(controls=[
+                ft.Text("Direct Matchup" if self.strategy_fit else "Matchup Strength",
+                        size=TEXT_SIZE_BODY, color=TEXT_SECONDARY),
+                ft.Text("No usable damaging move", size=TEXT_SIZE_DETAIL, color=TEXT_MUTED),
+            ], spacing=8)
         segment_colors = [
             "#C84B4B",
             "#D98235",

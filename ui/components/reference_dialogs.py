@@ -7,6 +7,7 @@ Shared reference popups for Pokémon types and Abilities.
 
 
 from __future__ import annotations
+from engine.mechanics import multistrike_navigation_text
 
 
 
@@ -1730,6 +1731,7 @@ def _move_effect_descriptions(
 def _move_navigation_aids(
 
     move: dict,
+    *, gen9=False,
 
 ) -> list[str]:
 
@@ -1755,7 +1757,9 @@ def _move_navigation_aids(
 
 
 
-    if hits is not None and hits > 1:
+    if (hit_text := multistrike_navigation_text(move, gen9=gen9)):
+        aids.append(hit_text)
+    elif hits is not None and hits > 1:
 
         aids.append(
 
@@ -1923,13 +1927,15 @@ def _move_stat_box(
 
 
 
-def _my_team_move_navigation_aids(move: dict) -> list[str]:
+def _my_team_move_navigation_aids(move: dict, *, gen9=False) -> list[str]:
     """Original Gen VIII My Team wording, shared with Gen IX."""
     aids = []
     if bool(move.get("MakesContact")):
         aids.append("Makes contact, so it can trigger contact-based abilities and effects.")
     hits = _numeric_value(move.get("Hits"))
-    if hits is not None and hits > 1:
+    if (hit_text := multistrike_navigation_text(move, gen9=gen9)):
+        aids.append(hit_text)
+    elif hits is not None and hits > 1:
         aids.append(f"Hits {_format_number(hits)} times.")
     priority = _numeric_value(move.get("Priority"))
     if priority is not None:
@@ -2064,7 +2070,7 @@ def show_move_dialog(
 
     )
 
-    navigation_aids = (_my_team_move_navigation_aids(move) if my_team else _move_navigation_aids(move))
+    navigation_aids = (_my_team_move_navigation_aids(move, gen9=gen9) if my_team else _move_navigation_aids(move, gen9=gen9))
 
 
 

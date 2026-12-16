@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Iterable
+from engine.mechanics import move_is_punching, move_has_variable_two_to_five_hits, get_effective_move_type
+from engine.battle_context import BattleContext
 
 
 DAMAGING_CATEGORIES = {
@@ -54,6 +56,7 @@ def recommend_held_items(
     pokemon: dict,
     moves_data: list[dict],
     items_data: list[dict],
+    gen9: bool = False,
 ) -> list[ItemRecommendation]:
     """
     Return every modeled held item that fits the Pokémon's current build.
@@ -71,6 +74,10 @@ def recommend_held_items(
         pokemon,
         move_lookup,
     )
+
+    if gen9:
+        moves = [dict(m, Type=get_effective_move_type(pokemon, m, context=BattleContext("Violet")))
+                 if m.get("Move") in {"Raging Bull", "Revelation Dance"} else m for m in moves]
 
     damaging_moves = [
         move
@@ -201,6 +208,21 @@ def _evaluate_rule(
             pokemon=pokemon,
             moves=moves,
         )
+
+    if rule == "PunchingFocus":
+        names = [m["Move"] for m in damaging_moves if move_is_punching(m)]
+        if names:
+            reasons = [f"Boosts the power of {', '.join(names)} by 10% and prevents contact."]
+            if pokemon.get("Ability") == "Tough Claws":
+                reasons.append("Trade-off: the affected moves lose their Tough Claws bonus.")
+            return reasons
+        return []
+
+    if rule == "VariableHitsFocus":
+        names = [m["Move"] for m in damaging_moves if move_has_variable_two_to_five_hits(m)]
+        if names and pokemon.get("Ability") != "Skill Link":
+            return [f"Raises the modeled average hit count of {', '.join(names)} from 3 to 4.5."]
+        return []
 
     if rule == "CanEvolve":
         return _eviolite_reasons(

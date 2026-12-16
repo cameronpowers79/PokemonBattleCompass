@@ -1,0 +1,26 @@
+[
+  {
+    "Item": "Punching Glove",
+    "EffectType": "PowerMultiplier",
+    "AppliesTo": "Offense",
+    "StatAffected": "None",
+    "MoveTypeAffected": "None",
+    "MoveCategoryAffected": "None",
+    "Multiplier": 1.1,
+    "Condition": "PunchingMove",
+    "Description": "Boosts punching moves by 10% and prevents those moves from making contact.",
+    "RecommendationRule": "PunchingFocus"
+  },
+  {
+    "Item": "Loaded Dice",
+    "EffectType": "HitCountMultiplier",
+    "AppliesTo": "Offense",
+    "StatAffected": "None",
+    "MoveTypeAffected": "None",
+    "MoveCategoryAffected": "None",
+    "Multiplier": 1.5,
+    "Condition": "VariableTwoToFiveHits",
+    "Description": "Makes ordinary 2–5-hit moves hit 4–5 times. The Compass models 4.5 average hits instead of 3. It also changes the accuracy checks for Triple Kick, Triple Axel, and Population Bomb (which can hit 4–10 times); those special effects are not modeled.",
+    "RecommendationRule": "VariableHitsFocus"
+  }
+]

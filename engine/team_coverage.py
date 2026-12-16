@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from typing import Any
+from engine.mechanics import get_effective_move_type
+from engine.battle_context import BattleContext
 
 
 # Battle Compass stores the attacking type -> defending type chart, with
@@ -166,10 +168,14 @@ def team_coverage(
             if category == "status":
                 continue
             method = str(_first(move, "DamageMethod", "damage_method") or "").casefold()
-            if method in NON_STANDARD_DAMAGE:
+            dynamic = gen9 and move_name.casefold() in {"raging bull", "revelation dance"}
+            if method in NON_STANDARD_DAMAGE and not dynamic:
                 warnings.append(f"{name}: '{move_name}' uses nonstandard damage and is not included in type coverage")
                 continue
-            move_type, conditional = _move_type(move, weather)
+            if dynamic:
+                move_type, conditional = get_effective_move_type(dict(member), dict(move), context=BattleContext("Violet")), False
+            else:
+                move_type, conditional = _move_type(move, weather)
             if conditional:
                 warnings.append(f"{name}: '{move_name}' has conditional typing; select a battle condition to assess it")
                 continue

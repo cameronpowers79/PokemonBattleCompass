@@ -57,7 +57,11 @@ class OpponentCard(ft.Container):
         threat_move_label: str = "Worst Incoming Move",
         weather_overlay_src: str | None = None,
         weather_overlay_opacity: float = 0.0,
+        gen9: bool = False,
+        show_threat: bool = True,
     ) -> None:
+        self.gen9 = gen9
+        self.show_threat = show_threat
         self.app_page = page
         self.trainer_name = trainer_name
         self.trainer_artwork_src = trainer_artwork_src
@@ -117,7 +121,7 @@ class OpponentCard(ft.Container):
         """Return whether this encounter has a displayed trainer."""
         return bool(
             self.trainer_name
-            and self.trainer_artwork_src
+            and (self.trainer_artwork_src or self.gen9)
         )
     def _build_content(self) -> ft.Control:
         """Build the complete opponent card."""
@@ -133,11 +137,7 @@ class OpponentCard(ft.Container):
                         color=TEXT_PRIMARY,
                     ),
                     self._build_identity_section(),
-                    ft.Divider(
-                        color=BORDER_DEFAULT,
-                        height=1,
-                    ),
-                    self._build_threat_section(),
+                    *([ft.Divider(color=BORDER_DEFAULT, height=1), self._build_threat_section()] if self.show_threat else []),
                 ],
             ),
             spacing=20,
@@ -207,14 +207,14 @@ class OpponentCard(ft.Container):
         """Build the smaller trainer portrait and name block."""
         if (
             self.trainer_name is None
-            or self.trainer_artwork_src is None
+            or (self.trainer_artwork_src is None and not self.gen9)
         ):
             return ft.Container()
         return ft.Column(
             controls=cast(
                 list[ft.Control],
                 [
-                    ft.Image(
+                    *([ft.Image(
                         src=self.trainer_artwork_src,
                         width=108,
                         height=108,
@@ -222,7 +222,7 @@ class OpponentCard(ft.Container):
                         semantics_label=(
                             f"Trainer {self.trainer_name}"
                         ),
-                    ),
+                    )] if self.trainer_artwork_src else []),
                     ft.Text(
                         self.trainer_name,
                         size=17,
@@ -287,7 +287,7 @@ class OpponentCard(ft.Container):
                         height=150,
                         fit=ft.BoxFit.CONTAIN,
                         semantics_label=self.pokemon_name,
-                    ),
+                    ) if self.artwork_src else ft.Container(width=150, height=150),
                     ft.Text(
                         self.pokemon_name,
                         size=TEXT_SIZE_METRIC_LARGE,
@@ -462,10 +462,8 @@ class OpponentCard(ft.Container):
             move.get("BadgeSrc")
             or ""
         )
-        background = TYPE_COLORS.get(
-            move_type,
-            "#4B5563",
-        )
+        from ui.gen9_detail_style import gen9_move_card_color
+        background = gen9_move_card_color(move_type) if self.gen9 else TYPE_COLORS.get(move_type, "#4B5563")
         card = ft.Container(
             content=ft.Column(
                 controls=cast(
@@ -551,6 +549,7 @@ class OpponentCard(ft.Container):
         show_move_dialog(
             page=self.app_page,
             move=move,
+            gen9=self.gen9,
         )
     def _build_threat_section(
         self,

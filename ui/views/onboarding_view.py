@@ -1032,7 +1032,8 @@ class OnboardingView:
         self.page.update()
 
     def _weather_package_progress(self, capabilities):
-        weather_names = {"SUN": "Sun", "RAIN": "Rain", "SAND": "Sandstorm", "HAIL": "Hail"}
+        weather_names = {"SUN": "Sun", "RAIN": "Rain", "SAND": "Sandstorm"}
+        weather_names.update({"SNOW": "Snow"} if self.pending_game in {"Scarlet", "Violet"} else {"HAIL": "Hail"})
         statuses = []
         for weather, label in weather_names.items():
             setters = [p.pokemon_name for p in capabilities if f"WEATHER_SET_{weather}" in p.capability_keys]
@@ -1055,12 +1056,13 @@ class OnboardingView:
             message = (f"{label}: ready — {matched[0][0]} sets weather for {matched[0][1]}" if matched
                        else f"{label}: setter {', '.join(setters) if setters else 'needed'}; matching beneficiary {'available' if beneficiaries else 'needed'}")
             out.append(ft.Text(message, color=TEXT_SECONDARY))
+        cold = ("SNOW", "Snow") if self.pending_game in {"Scarlet", "Violet"} else ("HAIL", "Hail")
         if self.weather_focus is None:
             out.append(ft.Text("Choose a weather to build around. You can add another weather package later.", color=TEXT_SECONDARY))
         else:
-            out.append(ft.Text(f"Building: { {'SUN':'Sun','RAIN':'Rain','SAND':'Sandstorm','HAIL':'Hail'}[self.weather_focus] }", weight=ft.FontWeight.BOLD))
+            out.append(ft.Text(f"Building: { {'SUN':'Sun','RAIN':'Rain','SAND':'Sandstorm','HAIL':'Hail','SNOW':'Snow'}[self.weather_focus] }", weight=ft.FontWeight.BOLD))
         out.append(ft.Row(controls=[ft.OutlinedButton(content=label, on_click=lambda e, w=weather: self._set_weather_focus(w, 'auto'))
-                                    for weather, label in (("SUN", "Sun"), ("RAIN", "Rain"), ("SAND", "Sandstorm"), ("HAIL", "Hail"))], wrap=True))
+                                    for weather, label in (("SUN", "Sun"), ("RAIN", "Rain"), ("SAND", "Sandstorm"), cold)], wrap=True))
         if self.weather_focus:
             focus = self.weather_focus
             have_setter = any(f"WEATHER_SET_{focus}" in p.capability_keys for p in capabilities)

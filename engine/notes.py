@@ -10,7 +10,8 @@ from engine.mechanics import (
     get_effective_move_type,
     get_weather_damage_multiplier,
     get_weather_defense_stat_multiplier,
-    move_is_wind,
+    move_is_wind, resolve_item_contact, move_is_punching, move_has_variable_two_to_five_hits,
+    accuracy_dependent_strikes, modeled_hit_count,
 )
 NOTE_INFO = "info"
 NOTE_OPPORTUNITY = "opportunity"
@@ -319,22 +320,19 @@ def get_weather_effect_note(
     defender,
     move,
     perspective,
+    modeled_weather=None,
+    context=None,
 ):
-    """Explain guaranteed weather only when it changes this move's score."""
+    """Explain only the weather actually modeled for this move in SV."""
     if not move or move.get("Category") == "Status":
         return None
-    weather = get_guaranteed_weather(attacker, defender)
+    context = context_for_pair(attacker, defender, context)
+    sv = context.mechanics_family == "sv"
+    weather = modeled_weather if sv else get_guaranteed_weather(attacker, defender)
     if not weather:
         return None
-    source_ability = get_weather_source_ability(
-        attacker,
-        defender,
-        weather,
-    )
-    damage_multiplier = get_weather_damage_multiplier(
-        move,
-        weather,
-    )
+    source_ability = None if sv else get_weather_source_ability(attacker, defender, weather)
+    damage_multiplier = get_weather_damage_multiplier(move, weather, context=context)
     if damage_multiplier != 1:
         move_type = str(move.get("Type") or "move")
         if weather == "Sun":
@@ -366,15 +364,12 @@ def get_weather_effect_note(
         return note(
             category,
             (
-                f"{source_text} {effect_text} {move_type}-type "
+                f"{source_text} {effect_text} "
+                f"{move.get('Move') if sv and move.get('Move') in {'Hydro Steam', 'Solar Beam', 'Solar Blade'} else move_type + '-type'} "
                 f"damage by {percent}%"
             ),
         )
-    defense_multiplier = get_weather_defense_stat_multiplier(
-        defender,
-        move,
-        weather,
-    )
+    defense_multiplier = get_weather_defense_stat_multiplier(defender, move, weather, context=context)
     if defense_multiplier > 1:
         defender_name = str(
             defender.get("Pokemon")
@@ -383,7 +378,7 @@ def get_weather_effect_note(
         source_text = (
             f"{source_ability}'s sandstorm"
             if source_ability
-            else "Sandstorm"
+            else weather
         )
         percent = round((defense_multiplier - 1) * 100)
         category = (
@@ -395,7 +390,7 @@ def get_weather_effect_note(
             category,
             (
                 f"{source_text} raises {defender_name}'s "
-                f"Sp. Def by {percent}%"
+                f"{'Defense' if weather == 'Snow' else 'Sp. Def'} by {percent}%"
             ),
         )
     return None
@@ -854,38 +849,13 @@ def build_incoming_ohko_note(
 # ---------- Battle Notes ----------
 
 
-def build_unmodeled_incoming_damage_note(
-    attacker,
-    defender,
-    worst_move,
-    worst_score,
-):
-    """Explain a 1-BP opponent placeholder when it drives the matchup.
-    A 1-BP value in opponents.json is a sentinel for a damaging move whose
-    actual power depends on battle state or other data the Compass does not
-    model. It prevents a false immunity result without pretending to know
-    the move's real damage.
-    """
-    if not worst_move or worst_score <= 0:
-        return None
-    if worst_move.get("Power") != 1:
-        return None
-    if worst_move.get("DamageMethod") not in {"Variable", "Fixed"}:
-        return None
-    move_name = worst_move.get("Move", "This move")
-    target_name = attacker.get("Pokemon", "this Pokémon")
-    condition = worst_move.get("ActivationCondition")
-    if condition and condition != "Always":
-        text = (
-            f"{move_name} can hit {target_name} if triggered, but its "
-            "actual damage is not modeled; Matchup Strength is approximate"
-        )
-    else:
-        text = (
-            f"{move_name} can hit {target_name}, but its actual damage is "
-            "not modeled; Matchup Strength is approximate"
-        )
-    return note(NOTE_CAUTION, text)
+def build_unmodeled_incoming_damage_note(attacker, defender, move, worst_score=None):
+    """Caller confirms that an unmodeled damaging move is not blocked."""
+    name = move.get("Move", "This move")
+    target = attacker.get("Pokemon", "this Pokémon")
+    conditional = move.get("ActivationCondition") not in (None, "Always") or name == "Comeuppance"
+    qualifier = " if triggered" if conditional else ""
+    return note(NOTE_CAUTION, f"{name} can hit {target}{qualifier}, but its damage is not modeled.")
 
 
 def build_battle_notes(
@@ -916,6 +886,7 @@ def build_battle_notes(
     incoming_min_damage=None,
     incoming_max_damage=None,
     incoming_target_hp=None,
+    *, modeled_weather=None, context=None,
 ):
     if ability_rules is None:
         ability_rules = []
@@ -927,9 +898,69 @@ def build_battle_notes(
         items = []
     if attacker_moves is None:
         attacker_moves = []
+    context = context_for_pair(attacker, defender, context)
+    best_move = resolve_item_contact(attacker, best_move, context=context)
+    if worst_move:
+        worst_move = resolve_item_contact(defender, worst_move, context=context.reversed())
     notes = []
-    is_immune = worst_score == 0
-    has_incoming_damage = worst_score > 0
+    if context.mechanics_family == "sv":
+        if attacker.get("Held Item") == "Punching Glove" and move_is_punching(best_move):
+            notes.append(note(NOTE_INFO, f"Punching Glove prevents {best_move.get('Move')} from making contact and provides a 10% base-power modifier."))
+            if attacker.get("Ability") == "Tough Claws":
+                notes.append(note(NOTE_CAUTION, "Punching Glove removes the Tough Claws bonus for punching moves."))
+        if attacker.get("Held Item") == "Loaded Dice" and attacker.get("Ability") != "Skill Link" and move_has_variable_two_to_five_hits(best_move):
+            notes.append(note(NOTE_INFO, "Loaded Dice damage estimates assume 4.5 hits; the actual move hits four or five times if it connects."))
+    # Explain average-hit projections where the player might otherwise read
+    # the random damage band as a guarantee about the number of strikes.
+    for user, target, selected_move, ctx, label in (
+        (attacker, defender, best_move, context, "Outgoing"),
+        (defender, attacker, worst_move, context.reversed(), "Incoming"),
+    ):
+        if not selected_move:
+            continue
+        name = selected_move.get("Move")
+        if accuracy_dependent_strikes(user, selected_move, target):
+            notes.append(note(NOTE_INFO, f"{label} {name} damage assumes the first strike connects and averages subsequent strikes; actual damage varies with the number of hits."))
+            if ctx.mechanics_family == "sv" and user.get("Held Item") == "Loaded Dice":
+                notes.append(note(NOTE_CAUTION, f"Loaded Dice's special interaction with {name} is not included in the estimate."))
+        elif move_has_variable_two_to_five_hits(selected_move):
+            hits = modeled_hit_count(user, selected_move, items, context=ctx)
+            if hits == 5:
+                notes.append(note(NOTE_INFO, f"{label} {name}: Skill Link guarantees five hits if the move connects."))
+            elif not (label == "Outgoing" and hits == 4.5):
+                notes.append(note(NOTE_INFO, f"{label} {name} estimates assume {hits:g} hits; the actual strike count may vary."))
+        if name == "Surging Strikes":
+            notes.append(note(NOTE_CAUTION, f"{label} Surging Strikes always lands critical hits when possible; critical-hit damage is not included in the estimate."))
+    if context.mechanics_family == "sv":
+        caveats = {
+            "Rage Fist": "uses its initial 50 power; prior hits are not tracked.",
+            "Last Respects": "uses its initial 50 power; fainted allies are not tracked.",
+            "Ruination": "depends on remaining target HP; damage is not estimated.",
+            "Comeuppance": "depends on previously received damage; damage is not estimated.",
+            "Glaive Rush": "exposes its user to double damage until its next turn; follow-up damage is not simulated.",
+            "Double Shock": "requires active Electric typing; without Electric Terastallization, repeat use after losing that type is not simulated.",
+            "Flower Trick": "always critically hits when possible; critical-hit damage is not estimated.",
+            "Gigaton Hammer": "cannot be used on consecutive turns; turn history is not tracked.",
+            "Fillet Away": "costs half the user's maximum HP; not used in automatic setup projections.",
+            "Shed Tail": "costs half the user's maximum HP to create a substitute; the HP cost and substitute are not simulated.",
+            "Salt Cure": "ongoing damage is not included in the estimate.",
+        }
+        for user, target, selected, ctx, label in ((attacker, defender, best_move, context, "Outgoing"), (defender, attacker, worst_move, context.reversed(), "Incoming")):
+            if selected and selected.get("Move") in {"Collision Course", "Electro Drift"}:
+                from engine.mechanics import get_effective_pokemon_types
+                if get_type_multiplier(selected.get("Type"), get_effective_pokemon_types(target, context=ctx)) > 1:
+                    notes.append(note(NOTE_INFO, f"{label} {selected['Move']} includes its additional super-effective power bonus."))
+        for label, selected, equipped in (("Outgoing", best_move, attacker_moves), ("Incoming", worst_move, opponent_moves)):
+            for name in dict.fromkeys(m.get("Move") for m in [selected, *equipped] if m):
+                if name in caveats:
+                    notes.append(note(NOTE_CAUTION, f"{label} {name}: {caveats[name]}"))
+    from engine.calculations import incoming_damage_profile
+    is_immune, unknown_incoming = incoming_damage_profile(defender, attacker,
+        opponent_moves or ([worst_move] if worst_move else []), items, ability_rules,
+        weather_override=modeled_weather, context=context.reversed())
+    has_incoming_damage = worst_score > 0 or bool(unknown_incoming)
+    if unknown_incoming:
+        likely_survives_first_hit = False
     offensive_ohko_note = build_offensive_ohko_note(
         offensive_min_damage,
         offensive_max_damage,
@@ -955,14 +986,19 @@ def build_battle_notes(
         notes.append(note(NOTE_INFO, dmax_note))
     if is_immune:
         notes.append(note(NOTE_INFO, "Immune to opponent's attacks"))
-    unmodeled_incoming_note = build_unmodeled_incoming_damage_note(
-        attacker,
-        defender,
-        worst_move,
-        worst_score,
-    )
-    if unmodeled_incoming_note:
-        notes.append(unmodeled_incoming_note)
+        if attacker.get("Held Item") == "Air Balloon":
+            notes.append(note(NOTE_CAUTION, "Air Balloon's Ground immunity lasts only while the balloon is intact."))
+    elif worst_score == 0 and not unknown_incoming:
+        if not any(m.get("Category") in {"Physical", "Special"} for m in opponent_moves):
+            notes.append(note(NOTE_INFO, "The opponent has no known direct damaging moves."))
+        else:
+            notes.append(note(NOTE_INFO, "No incoming damage is modeled under the current battle conditions."))
+    for move in unknown_incoming:
+        notes.append(build_unmodeled_incoming_damage_note(attacker, defender, move))
+    if unknown_incoming:
+        notes.append(note(NOTE_CAUTION, "Matchup Strength is approximate; incoming damage and survival cannot be fully evaluated."))
+        if worst_score == 0:
+            notes.append(note(NOTE_INFO, "No incoming damage estimate is available; the neutral matchup ratio is a ranking fallback only."))
     if offensive_ohko_note:
         notes.append(offensive_ohko_note)
     if incoming_ohko_note:
@@ -981,6 +1017,7 @@ def build_battle_notes(
         defender=defender,
         move=best_move,
         perspective="outgoing",
+        modeled_weather=modeled_weather, context=context,
     )
     if outgoing_weather_note:
         notes.append(outgoing_weather_note)
@@ -1025,6 +1062,8 @@ def build_battle_notes(
             defender=attacker,
             move=worst_move,
             perspective="incoming",
+            modeled_weather=modeled_weather,
+            context=context.reversed() if context is not None else None,
         )
         if incoming_weather_note:
             notes.append(incoming_weather_note)
@@ -1208,7 +1247,11 @@ def build_why_explanation(
         return "Only Pokemon available"
     selected_pokemon = selected_result["pokemon"]
     worst_score = selected_result["worst_score"]
-    if worst_score == 0:
+    if selected_result.get("unknown_incoming"):
+        return "Best available modeled matchup; incoming damage is not fully modeled"
+    if worst_score == 0 and not selected_result.get("is_immune", True):
+        return "No incoming damage is modeled under the current battle conditions"
+    if worst_score == 0 and selected_result.get("is_immune", True):
         return build_durability_reason(
             selected_pokemon,
             opponent,

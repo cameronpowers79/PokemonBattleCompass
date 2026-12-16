@@ -37,5 +37,25 @@
   },
   "Beak Blast": {
     "Priority": -3
+  },
+  "Snowscape": {
+    "MechanicsTags": [
+      "Weather"
+    ]
+  },
+  "Collision Course": {
+    "EffectDescription": "Super-effective hits gain a roughly 33% power bonus. The Compass applies this against the target’s active typing."
+  },
+  "Electro Drift": {
+    "EffectDescription": "Super-effective hits gain a roughly 33% power bonus. The Compass applies this against the target’s active typing."
+  },
+  "Revelation Dance": {
+    "EffectDescription": "Matches the user’s primary type, or its active Tera Type."
+  },
+  "Double Shock": {
+    "EffectDescription": "Requires Electric typing. Removes Electric typing after use unless the user is Terastallized into Electric. The Compass evaluates the initial use only."
+  },
+  "Last Respects": {
+    "EffectDescription": "Power starts at 50 and rises by 50 per allied fainting event, up to 5050. The Compass uses the initial power; faint history is not tracked."
   }
 }

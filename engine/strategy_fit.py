@@ -4,6 +4,7 @@ Separate from ranked team recommendations: candidate ranking remains unchanged.
 """
 from __future__ import annotations
 from dataclasses import dataclass
+from engine.learnsets import with_reference_game
 from engine.strategy_capabilities import (
     _potential_ability_options, _recognize_capability_keys, _weighted_role_quality,
     _role_stat_bonus, _canonical_strategy_key, _planning_types,
@@ -46,7 +47,7 @@ _EXAMPLES = {
     "Sand Tomb": "Sand Tomb traps and deals residual damage",
     "Infestation": "Infestation traps and deals residual damage",
     "Rain Dance": "Rain Dance establishes rain", "Sunny Day": "Sunny Day establishes sun",
-    "Sandstorm": "Sandstorm establishes sandstorm", "Hail": "Hail establishes hail",
+    "Sandstorm": "Sandstorm establishes sandstorm", "Hail": "Hail establishes hail", "Snowscape": "Snowscape establishes snow",
     "Protect": "Protect blocks an attack", "Detect": "Detect blocks an attack",
 }
 _ABILITY = {
@@ -67,7 +68,7 @@ _PRIORITY = {
     "screen_control": ("Reflect", "Light Screen"),
     "setup_offense": ("Swords Dance", "Nasty Plot", "Calm Mind", "Dragon Dance", "Agility"),
     "status_control_punish": ("Will-O-Wisp", "Thunder Wave", "Toxic", "Hypnosis", "Hex", "Venoshock"),
-    "weather_control": ("Rain Dance", "Sunny Day", "Sandstorm", "Hail", "Thunder", "Hurricane", "Blizzard"),
+    "weather_control": ("Rain Dance", "Sunny Day", "Sandstorm", "Hail", "Snowscape", "Thunder", "Hurricane", "Blizzard"),
     "defensive_attrition": ("Recover", "Baneful Bunker", "Obstruct", "Spiky Shield", "Iron Defense", "Body Press", "Leech Seed", "Toxic Spikes", "Sand Tomb", "Protect", "Rest"),
 }
 _RELEVANT_ABILITIES = {
@@ -81,6 +82,7 @@ _RELEVANT_ABILITIES = {
 }
 
 def evaluate_pokemon_fit(strategy: str, pokemon: dict, moves_data: list[dict], learnsets: dict, *, ability: str = "", role: str = "", weather_focus: str = "") -> StrategyFit:
+    pokemon = with_reference_game(pokemon, learnsets)
     key = _canonical_strategy_key(strategy)
     if key == "strongest_matchup":
         return StrategyFit(0.5, "Flexible", "Strongest Matchup has no required team-building roles; choose this Pokémon for its battle coverage and personal preference.", ability)
@@ -130,7 +132,10 @@ def evaluate_pokemon_fit(strategy: str, pokemon: dict, moves_data: list[dict], l
         picked = ["Iron Defense strengthens Body Press's Defense-based damage"] + [p for p in picked if not p.startswith(('Iron Defense ', 'Body Press '))]
     a = selected_ability.casefold()
     if specific is None and a in _RELEVANT_ABILITIES.get(key, set()) and a in _ABILITY:
-        picked.insert(0, _ABILITY[a])
+        description = _ABILITY[a]
+        if pokemon.get("_reference_game") in {"Scarlet", "Violet"}:
+            description = description.replace("hail", "snow")
+        picked.insert(0, description)
     if not picked and raw > 0 and key == "setup_offense":
         if "PHYSICAL_SETUP" in caps or "SPECIAL_SETUP" in caps:
             moves = [n for n in ("Dragon Dance", "Agility", "Swords Dance", "Nasty Plot", "Calm Mind", "Bulk Up", "Coil") if n in names]

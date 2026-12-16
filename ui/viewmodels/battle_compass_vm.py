@@ -17,9 +17,10 @@ from ui.pokemon_display import pokemon_display_name
 from typing import TypedDict
 from engine.calculations import (
     calculate_move_score, evaluate_team_matchups, find_best_team_member,
-    get_moves, get_stat, get_deterministic_fixed_damage, resolve_move_for_matchup,
+    get_moves, get_stat, get_deterministic_fixed_damage, resolve_move_for_matchup, incoming_damage_profile,
 )
 from engine.data_loader import load_json
+from engine.battle_reference_cache import scoped_battle_references, move_reference_lookup
 from engine.strategy_capabilities import (
     describe_poison_attrition_fallback,
     evaluate_poison_attrition_plans,
@@ -265,7 +266,7 @@ def get_effectiveness_label(multiplier: float | None, *, mode: str) -> str:
 
 
 def _build_move_lookup(moves_data: list[dict]) -> dict[str, dict]:
-    return {move["Move"]: move for move in moves_data if move.get("Move")}
+    return move_reference_lookup(moves_data)
 
 
 def _build_note_view_models(battle_notes: list[dict]) -> list[BattleNoteViewModel]:
@@ -301,6 +302,11 @@ def _build_matchup_view_model(
     worst_move["Move"] = worst_move_name
     worst_move["Type"] = result.get("Worst Incoming Move Type")
     worst_move["Category"] = result.get("Worst Incoming Move Category")
+    for field in ("Accuracy", "Power"):
+        if f"Best Move {field}" in result:
+            best_move[field] = result[f"Best Move {field}"]
+        if f"Worst Incoming Move {field}" in result:
+            worst_move[field] = result[f"Worst Incoming Move {field}"]
     ratio = float(result["Ratio"])
     is_immune = bool(result.get("Is Immune", False))
     matchup_label, matchup_level = get_matchup_strength(ratio, is_immune)
@@ -376,6 +382,8 @@ def _screened_worst_incoming(opponent, defender, screen, moves_data, items, abil
 
     infiltrator = str(opponent.get("Ability") or "").strip().casefold() == "infiltrator"
     screen_breakers = {"Brick Break", "Psychic Fangs"}
+    if is_sv(opponent, defender):
+        screen_breakers.add("Raging Bull")
     scored = []
     for move in get_moves(opponent, moves_data):
         resolved = resolve_move_for_matchup(opponent, defender, move)
@@ -435,7 +443,7 @@ def _screen_damage_max(opponent, setter, move, active_screens, items, ability_ru
     low, high = calculate_damage_range(opponent, setter, move, items, ability_rules)
     if high is None:
         return None
-    breaker = str(resolved.get("Move") or "") in {"Brick Break", "Psychic Fangs"}
+    breaker = str(resolved.get("Move") or "") in {"Brick Break", "Psychic Fangs"} or (is_sv(opponent, setter) and resolved.get("Move") == "Raging Bull")
     infiltrator = str(opponent.get("Ability") or "").casefold() == "infiltrator"
     if not breaker and not infiltrator and get_deterministic_fixed_damage(opponent, resolved) is None:
         category = resolved.get("Category")
@@ -581,7 +589,7 @@ def _screen_control_battle_plan(team_data, opponent, matchups, moves_data, items
     for mon in team_data:
         name = str(mon.get("Pokemon") or "")
         result = by_name.get(mon.get("MemberID")) or by_name.get(name)
-        if not result:
+        if not result or result.get("Unmodeled Incoming Damage"):
             continue
         equipped = {str(mon.get(f"Move{i}") or "") for i in range(1, 5)}
         options = (["Reflect"] if physical and "Reflect" in equipped else []) + (["Light Screen"] if special and "Light Screen" in equipped else [])
@@ -903,7 +911,7 @@ def _status_speed_analysis(setter, opponent, status, items, move=None):
     from engine.mechanics import get_item_speed_multiplier, get_guaranteed_weather
     own = float(setter.get("SPE") or 0) * float(get_item_speed_multiplier(setter, items))
     enemy = float(get_stat(opponent, "SPE")) * float(get_item_speed_multiplier(opponent, items))
-    weather = get_guaranteed_weather(setter, opponent)
+    weather = None if is_sv(setter, opponent) else get_guaranteed_weather(setter, opponent)
     ability = str(opponent.get("Ability") or "").casefold()
     weather_speed_abilities = {
         "swift swim": "Rain", "chlorophyll": "Sun",
@@ -947,7 +955,7 @@ def _status_control_battle_plan(team_data, opponent, matchups, moves_data, items
     for member in team_data:
         name = str(member.get("Pokemon") or "")
         result = lookup.get(member.get("MemberID")) or lookup.get(name)
-        if result is None:
+        if result is None or result.get("Unmodeled Incoming Damage"):
             continue
         notes = {str(n.get("text") or "") for n in result.get("Battle Notes", []) if isinstance(n, dict)}
         if {"Likely Incoming OHKO", "Possible Incoming OHKO"} & notes:
@@ -1159,7 +1167,7 @@ def _setup_sweep_continuation(lead_plan, team_data, opponent, matchups,
     from engine.mechanics import get_type_multiplier, get_effective_pokemon_types
     member = next((m for m in team_data
                    if m.get("MemberID") == lead_plan.get("member_id")), None)
-    if member is None:
+    if member is None or incoming_damage_profile(opponent, member, get_moves(opponent, moves_data), items, ability_rules)[1]:
         return None
     setup = _build_move_lookup(moves_data).get(lead_plan.get("lead_move"), {})
     projected = dict(member)
@@ -1429,7 +1437,7 @@ def _setup_offense_battle_plan(team_data, opponent, matchups, moves_data, items,
                     "setup on this later opponent.")
     by_name = _matchup_index(matchups)
     opponent_speed = float(get_stat(opponent, "SPE")) * float(get_item_speed_multiplier(opponent, items))
-    weather = get_guaranteed_weather({}, opponent)
+    weather = None if is_sv({}, opponent) else get_guaranteed_weather({}, opponent)
     weather_ability = {"swift swim": "Rain", "chlorophyll": "Sun",
                        "sand rush": "Sandstorm", "slush rush": "Hail"}
     required = weather_ability.get(str(opponent.get("Ability") or "").casefold())
@@ -1441,7 +1449,7 @@ def _setup_offense_battle_plan(team_data, opponent, matchups, moves_data, items,
     for member in team_data:
         name = str(member.get("Pokemon") or "")
         row = by_name.get(member.get("MemberID")) or by_name.get(name)
-        if row is None:
+        if row is None or row.get("Unmodeled Incoming Damage"):
             continue
         notes = {str(n.get("text") or "") for n in row.get("Battle Notes", []) if isinstance(n, dict)}
         if {"Likely Incoming OHKO", "Possible Incoming OHKO"} & notes:
@@ -1468,7 +1476,7 @@ def _setup_offense_battle_plan(team_data, opponent, matchups, moves_data, items,
             continue
         own_speed = float(get_stat(member, "SPE")) * float(get_item_speed_multiplier(member, items))
         own_weather_ability = weather_ability.get(str(member.get("Ability") or "").casefold())
-        entry_weather = get_guaranteed_weather(member, opponent)
+        entry_weather = None if is_sv(member, opponent) else get_guaranteed_weather(member, opponent)
         if own_weather_ability and entry_weather == own_weather_ability:
             own_speed *= 2
         for equipped_setup in get_moves(member, moves_data):
@@ -1482,7 +1490,7 @@ def _setup_offense_battle_plan(team_data, opponent, matchups, moves_data, items,
                 continue
             if any(value < 0 for value in boosts.values()):
                 continue
-            if str(setup.get("Move") or "") in {"Belly Drum", "Shell Smash"}:
+            if str(setup.get("Move") or "") in {"Belly Drum", "Shell Smash", "Fillet Away"}:
                 # HP payment and defensive drops require additional survival modeling.
                 continue
             speed_after = own_speed * ((2 + boosts["SPE"]) / 2 if boosts["SPE"] else 1)
@@ -2594,9 +2602,21 @@ def _anti_setup_interception(team_data, opponent, matchups, moves_data, items, a
 
 
 # Weather Control uses the same four weather families as guided onboarding.
-_WEATHER_MOVES = {"Rain Dance": "Rain", "Sunny Day": "Sun", "Sandstorm": "Sandstorm", "Hail": "Hail"}
+_WEATHER_MOVES = {"Rain Dance": "Rain", "Sunny Day": "Sun", "Sandstorm": "Sandstorm", "Hail": "Hail", "Snowscape": "Snow"}
 _WEATHER_ABILITIES = {"Drizzle": "Rain", "Drought": "Sun", "Sand Stream": "Sandstorm", "Snow Warning": "Hail"}
 _WEATHER_SPEED_ABILITIES = {"Swift Swim": "Rain", "Chlorophyll": "Sun", "Sand Rush": "Sandstorm", "Slush Rush": "Hail"}
+
+
+def _entry_weather(member):
+    from engine.mechanics import entry_weather
+    return entry_weather(member)
+
+
+def _weather_move(member, name):
+    from engine.status_protection import is_sv
+    if is_sv(member, {}):
+        return None if name == "Hail" else _WEATHER_MOVES.get(name)
+    return None if name == "Snowscape" else _WEATHER_MOVES.get(name)
 
 
 def _weather_can_improve_move_damage(member: dict, move: dict, weather: str) -> bool:
@@ -2611,18 +2631,18 @@ def _weather_can_improve_move_damage(member: dict, move: dict, weather: str) -> 
     ability = str(member.get("Ability") or "")
     category = str(move.get("Category") or "").lower()
     if move_name == "Weather Ball":
-        return weather in {"Rain", "Sun", "Hail", "Sandstorm"}
+        return weather in {"Rain", "Sun", "Hail", "Snow", "Sandstorm"}
     if weather == "Rain" and move_type == "Water":
         return True
     if weather == "Sun":
-        if move_type == "Fire":
+        if move_type == "Fire" or move_name == "Hydro Steam":
             return True
-        if ability == "Solar Power" and category == "special":
+        if ability in {"Solar Power", "Protosynthesis"} and category == "special" or ability in {"Orichalcum Pulse", "Protosynthesis"} and category == "physical":
             return True
     if weather == "Sandstorm" and ability == "Sand Force" and move_type in {"Rock", "Ground", "Steel"}:
         return True
     return False
-_WEATHER_EXTENSION_ITEMS = {"Rain": "Damp Rock", "Sun": "Heat Rock", "Sandstorm": "Smooth Rock", "Hail": "Icy Rock"}
+_WEATHER_EXTENSION_ITEMS = {"Rain": "Damp Rock", "Sun": "Heat Rock", "Sandstorm": "Smooth Rock", "Hail": "Icy Rock", "Snow": "Icy Rock"}
 
 
 
@@ -2632,7 +2652,7 @@ def _unmodeled_weather_notes(member: dict, weather: str | None) -> list[BattleNo
     These effects are NOT applied to Move Score, incoming damage, or OHKO odds.
     Weather is the projected condition *after* the recommended member enters.
     """
-    if weather not in {"Rain", "Sun", "Sandstorm", "Hail"}:
+    if weather not in {"Rain", "Sun", "Sandstorm", "Hail", "Snow"}:
         return []
     ability = str(member.get("Ability") or "").strip()
     name = pokemon_display_name(member)
@@ -2651,16 +2671,16 @@ def _unmodeled_weather_notes(member: dict, weather: str | None) -> list[BattleNo
             add("caution", f"Sandstorm chip: {name} loses 1/16 maximum HP at the end of each turn while Sandstorm is active (not included in matchup calculations).")
         if ability == "Sand Veil":
             add("info", f"Sand Veil: Sandstorm reduces the accuracy of moves targeting {name} to 80% of normal; this evasion benefit is not modeled.")
-    elif weather == "Hail":
+    elif weather in {"Hail", "Snow"}:
         exempt = "Ice" in types or ability in {
             "Overcoat", "Magic Guard", "Snow Cloak", "Ice Body", "Slush Rush"
         }
-        if not exempt:
+        if weather == "Hail" and not exempt:
             add("caution", f"Hail chip: {name} loses 1/16 maximum HP at the end of each turn while Hail is active (not included in matchup calculations).")
         if ability == "Snow Cloak":
-            add("info", f"Snow Cloak: Hail reduces the accuracy of moves targeting {name} to 80% of normal; this evasion benefit is not modeled.")
+            add("info", f"Snow Cloak: {weather} reduces the accuracy of moves targeting {name} to 80% of normal; this evasion benefit is not modeled.")
         if ability == "Ice Body":
-            add("info", f"Ice Body: Hail restores 1/16 of {name}'s maximum HP at the end of each turn; recovery is not modeled.")
+            add("info", f"Ice Body: {weather} restores 1/16 of {name}'s maximum HP at the end of each turn; recovery is not modeled.")
     elif weather == "Rain":
         if ability == "Rain Dish":
             add("info", f"Rain Dish: Rain restores 1/16 of {name}'s maximum HP at the end of each turn; recovery is not modeled.")
@@ -2683,13 +2703,13 @@ def _unmodeled_weather_notes(member: dict, weather: str | None) -> list[BattleNo
 def _weather_for_recommended_member(member: dict, plan: StrategyPlanViewModel | None,
                                     reported_weather: str | None) -> str | None:
     """Use planned weather, not just dropdown; entry Abilities override it."""
-    entry = _WEATHER_ABILITIES.get(str(member.get("Ability") or ""))
+    entry = _entry_weather(member)
     if entry:
         return entry
     if plan is not None and plan.strategy_branch == "weather_control":
         # The plan is the authoritative projection when its setter differs
         # from the beneficiary or the dropdown is unspecified.
-        for candidate in ("Sandstorm", "Hail", "Rain", "Sun"):
+        for candidate in ("Sandstorm", "Hail", "Snow", "Rain", "Sun"):
             if candidate in str(plan.action or "") or candidate in str(plan.sequence_heading or ""):
                 return candidate
     return reported_weather if reported_weather in _WEATHER_EXTENSION_ITEMS else None
@@ -2702,8 +2722,8 @@ def _weather_entry_order(ours, opponent, items):
     Unknown Speed or tied Speed leaves the outcome unresolved.
     """
     from engine.mechanics import get_item_speed_multiplier
-    own_weather = _WEATHER_ABILITIES.get(str(ours.get("Ability") or ""))
-    foe_weather = _WEATHER_ABILITIES.get(str(opponent.get("Ability") or ""))
+    own_weather = _entry_weather(ours)
+    foe_weather = _entry_weather(opponent)
     if not own_weather or not foe_weather or own_weather == foe_weather:
         return None
     try:
@@ -2718,9 +2738,9 @@ def _weather_entry_order(ours, opponent, items):
 
 def _weather_battle_advice(team_data, opponent, items, battle_roster=None, moves_data=None):
     """Short, opponent-specific advisory; never infer currently active weather."""
-    ours = [(p, _WEATHER_ABILITIES.get(str(p.get("Ability") or ""))) for p in team_data]
+    ours = [(p, _entry_weather(p)) for p in team_data]
     ours = [(p, w) for p, w in ours if w]
-    foe_weather = _WEATHER_ABILITIES.get(str(opponent.get("Ability") or ""))
+    foe_weather = _entry_weather(opponent)
     opponent_name = str(opponent.get("Pokemon") or "the opponent")
     if not ours:
         return "No automatic weather setter is on your team; manual setup takes a turn."
@@ -2792,7 +2812,7 @@ def _weather_dmax_counter(team, roster, moves_data, items, ability_rules, report
     if target is None:
         return None, None
     by_member = {member.get('MemberID'): (
-        _WEATHER_ABILITIES.get(str(member.get('Ability') or '')) or reported_weather or '')
+        _entry_weather(member) or reported_weather or '')
         for member in team}
     recommended, _, _ = find_best_team_member(
         team, target, items, ability_rules, moves_data, weather_by_member=by_member)
@@ -2808,7 +2828,7 @@ def _opponent_max_weather_warning(opponent, recommendation, current_weather, mov
                  if name in changes]
     if not available:
         return ''
-    effective = (_WEATHER_ABILITIES.get(str(recommendation.pokemon.get('Ability') or ''))
+    effective = (_entry_weather(recommendation.pokemon)
                  if recommendation else None) or current_weather
     disruptive = list(dict.fromkeys((name, weather) for name, weather in available
                                     if effective is None or weather != effective))
@@ -2834,6 +2854,29 @@ def _opponent_max_weather_warning(opponent, recommendation, current_weather, mov
     return message
 
 
+def _weather_setter_threat_row(setter, opponent, items, ability_rules, moves_data):
+    """Incoming-only evidence for a dedicated setter; not an offensive matchup."""
+    from engine.calculations import (get_worst_incoming_move, calculate_incoming_multiplier,
+                                     get_move_type_multiplier)
+    from engine.mechanics import get_guaranteed_weather, get_effective_pokemon_types
+    weather = get_guaranteed_weather(setter, opponent) or ""
+    worst, score = get_worst_incoming_move(opponent, setter, items, ability_rules,
+                                           moves_data, weather_override=weather)
+    immune, unknown = incoming_damage_profile(opponent, setter, get_moves(opponent, moves_data),
+                                               items, ability_rules, weather_override=weather)
+    worst = worst or {}
+    worst = resolve_move_for_matchup(opponent, setter, worst) if worst else worst
+    return {"Pokemon": setter.get("Pokemon"), "MemberID": setter.get("MemberID"),
+            "Worst Incoming Move": worst.get("Move") or "—",
+            "Worst Incoming Move Type": worst.get("Type"),
+            "Worst Incoming Move Category": worst.get("Category"),
+            "Incoming Worst Score": max(0, score),
+            "Incoming Multiplier": calculate_incoming_multiplier(opponent, setter, worst, items, ability_rules) if worst else 1,
+            "Incoming Type Multiplier": get_move_type_multiplier(worst, get_effective_pokemon_types(setter)) if worst else 1,
+            "Unmodeled Incoming Damage": bool(unknown), "Is Immune": immune,
+            "Battle Notes": [], "Ratio": 0}
+
+
 def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, items, ability_rules, battle_roster=None, *, assumed_weather=None):
     """Rank actionable weather setter -> beneficiary sequences, not isolated moves.
 
@@ -2847,19 +2890,25 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
     weather_options = []
     for setter in team_data:
         name = str(setter.get('Pokemon') or '')
-        result = by_name.get(setter.get("MemberID")) or by_name.get(name)
-        if not result:
-            continue
-        known = _WEATHER_ABILITIES.get(str(setter.get('Ability') or ''))
+        known = _entry_weather(setter)
         options: list[tuple[str, str | None]] = [(known, None)] if known else []
         for move in get_moves(setter, moves_data):
             move_name = str(move.get('Move') or '')
-            if move_name in _WEATHER_MOVES:
-                options.append((_WEATHER_MOVES[move_name], move_name))
+            if _weather_move(setter, move_name):
+                options.append((_weather_move(setter, move_name), move_name))
+        if not options or assumed_weather is not None:
+            continue
+        result = by_name.get(setter.get("MemberID")) or by_name.get(name)
+        incoming_only = not result
+        if incoming_only:
+            result = _weather_setter_threat_row(setter, opponent, items, ability_rules, moves_data)
+            by_name[setter.get("MemberID") or name] = result
+        if result.get("Unmodeled Incoming Damage"):
+            continue
         for weather, setup_move in options:
             if not weather or (assumed_weather is not None and weather != assumed_weather):
                 continue
-            opponent_weather = _WEATHER_ABILITIES.get(str(opponent.get('Ability') or ''))
+            opponent_weather = _entry_weather(opponent)
             if assumed_weather is None and opponent_weather and opponent_weather != weather and setup_move is None:
                 # Only plan a simultaneous-entry payoff when the *desired*
                 # weather activates last. Otherwise leave the counterplay to
@@ -2870,15 +2919,25 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
             notes = {str(n.get('text') or '') for n in result.get('Battle Notes', []) if isinstance(n, dict)}
             if assumed_weather is None and {'Likely Incoming OHKO', 'Possible Incoming OHKO'} & notes:
                 continue
-            if setup_move and assumed_weather is None:
-                # A weather move consumes a vulnerable turn. Test modeled damage,
-                # not IWS (which is not an HP estimate).
-                threat = str(result.get('Worst Incoming Move') or '')
-                incoming = next((m for m in get_moves(opponent, moves_data) if m.get('Move') == threat), None)
-                if incoming is None:
+            if setup_move or incoming_only:
+                # Manual setup consumes a vulnerable turn. An incoming-only
+                # automatic setter also needs a safety check before a handoff.
+                attacks = [m for m in get_moves(opponent, moves_data) if m.get('Category') in {'Physical', 'Special'}]
+                before = get_guaranteed_weather(setter, opponent) or ""
+                conditions = {weather}
+                if setup_move:
+                    # Depending on turn order, the opponent may attack before or after setup.
+                    conditions.add(before)
+                    if known and opponent_weather and known != opponent_weather:
+                        conditions.update((known, opponent_weather))
+                if any(incoming_damage_profile(opponent, setter, attacks, items, ability_rules,
+                                               weather_override=w)[1] for w in conditions):
                     continue
-                _, max_damage = calculate_damage_range(opponent, setter, incoming, items, ability_rules)
-                if max_damage is None or max_damage >= float(get_stat(setter, 'HP')) * 0.8:
+                highs = [calculate_damage_range(opponent, setter, m, items, ability_rules,
+                                                weather_override=w)[1]
+                         for m in attacks for w in conditions]
+                limit = float(get_stat(setter, 'HP')) * (0.8 if setup_move else 1.0)
+                if any(high is None or high >= limit for high in highs):
                     continue
             weather_options.append((setter, result, weather, setup_move))
 
@@ -2890,7 +2949,7 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
         for member in team_data:
             row = by_name.get(member.get('MemberID')) or by_name.get(str(member.get('Pokemon') or ''))
             if row is not None:
-                effective_weather = _WEATHER_ABILITIES.get(str(member.get('Ability') or '')) or assumed_weather
+                effective_weather = _entry_weather(member) or assumed_weather
                 weather_options.append((member, row, effective_weather, None))
     if not weather_options:
         return 'No safe, supported weather setter can establish a useful weather condition here.' 
@@ -2907,16 +2966,21 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
     # Water team. Missing roster moves never count as evidence.
     enemy_team = [row for row in (battle_roster or []) if isinstance(row, dict)] or [opponent]
     elemental_counts = {'Fire': 0, 'Water': 0}
+    hydro_steam_count = 0
     for enemy in enemy_team:
         for enemy_move in get_moves(enemy, moves_data):
             if enemy_move.get('Category') in {'Physical', 'Special'}:
                 move_type = str(enemy_move.get('Type') or '')
                 if move_type in elemental_counts:
                     elemental_counts[move_type] += 1
+                    if is_sv({}, enemy) and enemy_move.get('Move') == 'Hydro Steam':
+                        hydro_steam_count += 1
     # Let a diverse attack list count, without allowing repetitive attacks
     # from a large roster to swamp the direct battle evidence.
     fire_pressure = min(elemental_counts['Fire'], 5)
     water_pressure = min(elemental_counts['Water'], 5)
+    sun_water_pressure = min(elemental_counts['Water'] - hydro_steam_count, 5)
+    sun_fire_pressure = min(elemental_counts['Fire'] + hydro_steam_count, 5)
     candidates = []
     # The weather planner chooses viable field/setup possibilities. The shared
     # recommendation engine, not a separate Weather OHKO heuristic, chooses the
@@ -2936,7 +3000,10 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
                 continue
             # Switching in a different auto-weather setter immediately erases
             # the proposed weather. Never credit a cross-weather payoff.
-            beneficiary_entry_weather = _WEATHER_ABILITIES.get(str(beneficiary.get('Ability') or ''))
+            beneficiary_entry_weather = _entry_weather(beneficiary)
+            if is_sv(beneficiary, opponent) and any(p.get('Ability') in {'Cloud Nine', 'Air Lock'} for p in (beneficiary, opponent)):
+                # Suppressed weather cannot be credited as a tactical payoff.
+                continue
             if assumed_weather is not None and beneficiary.get('MemberID') != setter.get('MemberID'):
                 # This candidate is evaluated under its own entry weather.
                 continue
@@ -2965,7 +3032,7 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
                 continue
             projected, normal, attack = best_attack
             bmove = str(attack.get('Move') or '')
-            accurate_weather_move = (weather == 'Rain' and bmove in {'Thunder', 'Hurricane'}) or (weather == 'Hail' and bmove == 'Blizzard')
+            accurate_weather_move = (weather == 'Rain' and bmove in {'Thunder', 'Hurricane'}) or (weather in {'Hail', 'Snow'} and bmove == 'Blizzard')
             instant_solar_move = weather == 'Sun' and bmove in {'Solar Beam', 'Solar Blade'}
             bability = str(beneficiary.get('Ability') or '')
             # The shared calculate_move_score() already applies Sand Force.
@@ -2973,19 +3040,18 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
             # 30%, changing weather-plan ranking and explanations.
             # Preserve the pre-existing Solar Power projection separately:
             # it is not yet implemented by the shared damage calculator.
-            if weather == 'Sun' and bability == 'Solar Power' and attack.get('Category') == 'Special':
+            if weather == 'Sun' and bability == 'Solar Power' and attack.get('Category') == 'Special' and beneficiary.get('_battle_game') not in ('Scarlet', 'Violet'):
                 projected *= 1.5
-            speed_ability = _WEATHER_SPEED_ABILITIES.get(str(beneficiary.get('Ability') or ''))
             before_speed = float(get_stat(beneficiary, 'SPE')) * float(get_item_speed_multiplier(beneficiary, items))
-            after_speed = before_speed * (2 if speed_ability == weather else 1)
+            from engine.calculations import get_weather_speed_multiplier
+            after_speed = before_speed * get_weather_speed_multiplier(beneficiary, weather, opponent=opponent)
             opponent_speed = float(get_stat(opponent, 'SPE')) * float(get_item_speed_multiplier(opponent, items))
-            enemy_weather = _WEATHER_SPEED_ABILITIES.get(str(opponent.get('Ability') or ''))
-            if enemy_weather == weather:
-                opponent_speed *= 2
-            flip = bool(before_speed <= opponent_speed < after_speed)
+            neutral_opponent_speed = opponent_speed
+            opponent_speed *= get_weather_speed_multiplier(opponent, weather, opponent=beneficiary)
+            flip = bool(before_speed <= neutral_opponent_speed and after_speed > opponent_speed)
             # A nominal STAB attack alone isn't enough: weather must deliver a
             # real payoff in damage, Speed, or sand-based defense.
-            sand_wall = weather == 'Sandstorm' and 'Rock' in set(get_battle_types(beneficiary))
+            sand_wall = (weather == 'Sandstorm' and 'Rock' in set(get_battle_types(beneficiary))) or (weather == 'Snow' and 'Ice' in set(get_battle_types(beneficiary)) and any(m.get('Category') == 'Physical' or m.get('DamageMethod') == 'TargetDEFasSPD' for m in get_moves(opponent, moves_data)))
             benefit = max(projected - normal, 0.0) / max(normal, 1.0)
             # An automatic setter can still be the best immediate attacker even
             # when weather improves accuracy or team utility rather than raw
@@ -2996,13 +3062,6 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
                 and projected >= best_direct_score * 0.95
                 and float(b_row.get("Ratio") or 0) >= best_direct_ratio * 0.95
             )
-            if (benefit < 0.12 and not flip and not sand_wall
-                    and not accurate_weather_move and not instant_solar_move
-                    and not direct_weather_lead
-                    and assumed_weather is None
-                    and not ((weather == 'Rain' and fire_pressure >= 2 and fire_pressure > water_pressure)
-                             or (weather == 'Sun' and water_pressure >= 2 and water_pressure > fire_pressure))):
-                continue
             if assumed_weather is None and beneficiary.get("MemberID") != setter.get("MemberID") and duration - 1 <= 1:
                 continue
             # Score the actual opponent's moves under the proposed weather.
@@ -3020,6 +3079,20 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
                 for m in opposing_attacks]
             worst_baseline_move, baseline_iws = max(
                 baseline_incoming, key=lambda x: x[1], default=(None, 0.0))
+            counter_weather = ((weather == 'Rain' and fire_pressure >= 2 and fire_pressure > water_pressure)
+                               or (weather == 'Sun' and sun_water_pressure >= 2 and sun_water_pressure > sun_fire_pressure))
+            defensive_gain = baseline_iws > 0 and weather_iws < baseline_iws * 0.95
+            if assumed_weather is None:
+                # A manual setup must earn its turn. Roster-wide pressure is
+                # supporting evidence, not permission to weaken the chosen attack.
+                if ((setup_move or beneficiary.get("MemberID") != setter.get("MemberID"))
+                        and projected < normal * 0.95 and not flip and not accurate_weather_move
+                        and not instant_solar_move
+                        and projected / max(weather_iws, 1.0) <= normal / max(baseline_iws, 1.0)):
+                    continue
+                if not (benefit >= 0.12 or flip or defensive_gain or accurate_weather_move
+                        or instant_solar_move or direct_weather_lead or counter_weather):
+                    continue
             # An accuracy-only Rain plan is not an advantage when it mainly
             # strengthens the opposing Water attacks. Compare the opposing
             # damage in rain with neutral conditions before accepting it.
@@ -3032,6 +3105,8 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
             # A switch must be evaluated under the proposed weather, not only
             # the strategy-neutral matchup (which can include Drizzle/Drought).
             if assumed_weather is None and beneficiary.get("MemberID") != setter.get("MemberID") and weather_iws > 0 and projected / weather_iws < 0.85:
+                continue
+            if incoming_damage_profile(opponent, beneficiary, opposing_attacks, items, ability_rules, weather_override=weather)[1]:
                 continue
             max_incoming_hp_damage = 0.0
             for incoming_move in opposing_attacks:
@@ -3056,8 +3131,6 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
             # An established-weather attack must earn its extra switch turn.
             # A near-equal attack can still qualify when the weather counters
             # the *opposing team's* dominant damaging type.
-            counter_weather = ((weather == 'Rain' and fire_pressure >= 2 and fire_pressure > water_pressure)
-                               or (weather == 'Sun' and water_pressure >= 2 and water_pressure > fire_pressure))
             if assumed_weather is None and switching and attack_gain < (0.88 if counter_weather else 1.06):
                 continue
             # Compare *every* proposed weather attack with the team's strongest
@@ -3092,7 +3165,7 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
             if weather == 'Rain':
                 weather_field_value = 1.35 * fire_pressure - 1.65 * water_pressure
             elif weather == 'Sun':
-                weather_field_value = 1.35 * water_pressure - 1.65 * fire_pressure
+                weather_field_value = 1.35 * sun_water_pressure - 1.65 * sun_fire_pressure
             # Preserve the selection's actual offensive payoff and the
             # attacker's survival in weather; do not let a weather-only bonus
             # rescue a plan that cannot survive its first attack.
@@ -3155,8 +3228,8 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
                 modeled_max_hit = float(candidate[19] or 0)
                 # Never promote solely for a tiny hit: require demonstrable
                 # roster-wide weather utility and a real weather setter.
-                sets_weather = (bool(_WEATHER_ABILITIES.get(str(member.get('Ability') or '')))
-                                or any(str(m.get('Move') or '') in _WEATHER_MOVES
+                sets_weather = (bool(_entry_weather(member))
+                                or any(_weather_move(member, str(m.get('Move') or ''))
                                        for m in get_moves(member, moves_data)))
                 strategic_weather, _ = roster_weather_evidence.get(condition, (False, ''))
                 ceiling = 0.12 if (dmax_protected_id is not None
@@ -3347,14 +3420,14 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
     else:
         fit, rank = 'Viable', 2
     speed_note = (f' {attacker_name} Speed {before_speed:.0f} → {after_speed:.0f} versus target {enemy_speed:.0f}; turn order flips.' if flip else '')
-    sand_note = (' Sandstorm raises Rock-type Special Defense against special attacks.' if sand_wall else '')
+    sand_note = ((' Snow raises Ice-type Defense.' if weather == 'Snow' else ' Sandstorm raises Rock-type Special Defense against special attacks.') if sand_wall else '')
     if abs(projected - normal) < 0.01:
         if accurate_weather_move:
             attack_note = f' {weather} leaves {attack_name} damage unchanged but makes it bypass normal accuracy checks.'
         elif instant_solar_move:
             attack_note = f' {weather} removes {attack_name}’s charging turn without increasing its damage.'
         elif sand_wall:
-            attack_note = f' {weather} leaves {attack_name} damage unchanged but boosts Rock-type Special Defense.'
+            attack_note = f' {weather} leaves {attack_name} damage unchanged but boosts ' + ('Ice-type Defense.' if weather == 'Snow' else 'Rock-type Special Defense.')
         else:
             attack_note = f' {weather} does not increase {attack_name} damage; its benefit is defensive or positional.'
     else:
@@ -3369,7 +3442,7 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
             f'{weather} is assumed active for this matchup; use {attack_name} with {attacker_name}. '
             if assumed_weather is not None else
             (f'Step 1: {step}. ' if setup_move else f'Step 1: {setter_name} establishes {weather} on entry via {setter.get("Ability")}. '))
-    other_weather = _WEATHER_ABILITIES.get(str(opponent.get('Ability') or ''))
+    other_weather = _entry_weather(opponent)
     if setup_move and other_weather and other_weather != weather:
         line += f'{setup_move} replaces the opposing {other_weather} weather. '
     if assumed_weather is None:
@@ -3444,14 +3517,14 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
     effective_attack_type = str(attack.get('Type') or '')
     if attack_name == 'Weather Ball':
         effective_attack_type = {'Rain': 'Water', 'Sun': 'Fire',
-                                 'Hail': 'Ice', 'Sandstorm': 'Rock'}.get(weather, effective_attack_type)
+                                 'Hail': 'Ice', 'Snow': 'Ice', 'Sandstorm': 'Rock'}.get(weather, effective_attack_type)
     attack_effectiveness = get_type_multiplier(effective_attack_type, get_effective_pokemon_types(opponent))
     # Explain the winning tradeoff, not merely that the attack is available.
     chosen_tier = conditional_ohko(max(shared_ranked_plans, key=lambda row: row[0]))
     tier_names = {4: 'Likely OHKO', 3: 'Likely Survival OHKO',
                   2: 'Possible OHKO', 1: 'Possible Survival OHKO'}
     if is_switch:
-        rationales.append(f'{setter_name} establishes {weather}, then a switch to {attacker_name} costs an exposed turn.')
+        rationales.append(f'{setter_name} establishes {weather}, then switches to {attacker_name} for {attack_name}; the handoff costs an exposed turn.')
     elif assumed_weather is not None and weather != assumed_weather:
         if setup_move:
             rationales.append(
@@ -3518,15 +3591,15 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
     if attack_effectiveness > 1:
         rationales.append(f'{attack_name} is super effective against {str(opponent.get("Pokemon") or "the opponent")}.')
     if field_value >= 1.0 and weather == 'Rain':
-        rationales.append('Rain weakens the opposing team’s Fire attacks and strengthens Water attacks.')
+        rationales.append('Rain reduces the opposing roster’s Fire-type pressure; Water-type attacks on either side are strengthened.')
     elif field_value >= 1.0 and weather == 'Sun':
-        rationales.append('Sun weakens the opposing team’s Water attacks and strengthens Fire attacks.')
+        rationales.append('Sun reduces the opposing roster’s Water-type pressure; Fire-type attacks on either side are strengthened.')
     if projected > normal * 1.05 and _weather_can_improve_move_damage(beneficiary, attack, weather):
         rationales.append(f'{weather} improves the projected score of {attack_name}.')
     elif accurate_weather_move:
         rationales.append(f'{weather} makes {attack_name} bypass its normal accuracy checks.')
-    elif sand_wall and weather_iws < baseline_iws * 0.95:
-        rationales.append(f'Sandstorm reduces incoming special-attack pressure on {attacker_name}.')
+    elif weather_iws < baseline_iws * 0.95:
+        rationales.append(f'{weather} reduces the modeled incoming threat to {attacker_name} ({baseline_iws:.2f} → {weather_iws:.2f}).')
     return dict(
         member_id=(beneficiary.get("MemberID") if assumed_weather is not None else setter.get("MemberID")),
         setter_member_id=setter.get("MemberID"), payoff_member_id=beneficiary.get("MemberID"),
@@ -3541,7 +3614,7 @@ def _weather_control_battle_plan(team_data, opponent, matchups, moves_data, item
         opener_threat_category=str((by_name.get(setter.get("MemberID")) or by_name[setter_species]).get('Worst Incoming Move Category') or '') or None,
         opener_threat_type=str((by_name.get(setter.get("MemberID")) or by_name[setter_species]).get('Worst Incoming Move Type') or '') or None,
         opener_threat_score=float((by_name.get(setter.get("MemberID")) or by_name[setter_species]).get('Incoming Worst Score') or 0),
-        opener_threat_multiplier=float((by_name.get(setter.get("MemberID")) or by_name[setter_species]).get('Incoming Multiplier') or 1),
+        opener_threat_multiplier=float((by_name.get(setter.get("MemberID")) or by_name[setter_species]).get('Incoming Multiplier', 1)),
         strategy_branch='weather_control', action_type=('Weather Payoff' if assumed_weather is not None else
             'Weather Setup' if setup_move else 'Weather Payoff' if not is_switch else 'Automatic Weather'),
         plan_role=('Weather Beneficiary' if assumed_weather is not None and has_weather_payoff else
@@ -3583,8 +3656,8 @@ def _weather_conditional_ohko_notes(member, opponent, move, weather, items, abil
     if worst_move is not None:
         incoming_low, incoming_high = calculate_damage_range(
             opponent, member, worst_move, items, ability_rules, weather_override=weather)
-    our_speed = float(get_stat(member, 'SPE')) * get_item_speed_multiplier(member, items) * get_weather_speed_multiplier(member, weather)
-    their_speed = float(get_stat(opponent, 'SPE')) * get_item_speed_multiplier(opponent, items) * get_weather_speed_multiplier(opponent, weather)
+    our_speed = float(get_stat(member, 'SPE')) * get_item_speed_multiplier(member, items) * get_weather_speed_multiplier(member, weather, opponent=opponent)
+    their_speed = float(get_stat(opponent, 'SPE')) * get_item_speed_multiplier(opponent, items) * get_weather_speed_multiplier(opponent, weather, opponent=member)
     # Use the same Speed tie handling as the existing shared OHKO evaluator.
     moves_second = our_speed < their_speed
     hp = float(get_stat(member, 'HP') or 0)
@@ -3595,10 +3668,11 @@ def _weather_conditional_ohko_notes(member, opponent, move, weather, items, abil
     possible_hp = float(get_stat(opponent, 'HP', AVERAGE_OPPONENT_IV) or 0)
     if get_opponent_dmax_note(opponent):
         possible_hp *= 2
+    is_immune, unknown = incoming_damage_profile(opponent, member, attacks, items, ability_rules, weather_override=weather)
     off = build_offensive_ohko_note(
         low, high, target_hp, possible_low, possible_high, possible_hp,
-        moves_second, incoming_low is None or incoming_low < hp, worst_score > 0)
-    inc = build_incoming_ohko_note(worst_score == 0, incoming_low, incoming_high, hp)
+        moves_second, not unknown and (incoming_low is None or incoming_low < hp), worst_score > 0 or bool(unknown))
+    inc = build_incoming_ohko_note(is_immune, incoming_low, incoming_high, hp)
     return [BattleNoteViewModel(icon=NOTE_ICONS.get(n.get('category', 'info'), '•'),
                                 category=n.get('category', 'info'), text=n.get('text', ''))
             for n in (off, inc) if n is not None]
@@ -3630,19 +3704,30 @@ def _build_battle_compass_view_model(
     # Preserve every ordinary-opponent path exactly as it was.
     dmax_weather_context = (
         {member.get('MemberID'): (
-            _WEATHER_ABILITIES.get(str(member.get('Ability') or ''))
+            _entry_weather(member)
             or (current_weather if current_weather in _WEATHER_EXTENSION_ITEMS else ''))
          for member in team_data}
         if team_strategy == 'weather_control' and _opponent_is_dynamaxed(opponent)
         else None
     )
+    # In SV, explicit Weather Control is the only place we supply weather
+    # to the shared calculator. Its direct fallback must use the same field
+    # assumptions as the tactical branch, not a hidden neutral score.
+    from engine.mechanics import get_guaranteed_weather
+    sv_weather_context = None
+    if team_strategy == "weather_control" and is_sv({}, opponent):
+        reported = (current_weather if current_weather in _WEATHER_EXTENSION_ITEMS
+                    and str(opponent.get("Slot") or "") not in {"1", "1.0"} else None)
+        sv_weather_context = {p.get("MemberID"): (
+            (_entry_weather(p) or reported) if reported else get_guaranteed_weather(p, opponent)
+        ) or "" for p in team_data}
     recommended_pokemon, _, direct_why_text = find_best_team_member(
         team_data,
         opponent,
         items,
         ability_rules,
         moves_data,
-        weather_by_member=dmax_weather_context,
+        weather_by_member=sv_weather_context if sv_weather_context is not None else dmax_weather_context,
     )
     if recommended_pokemon is None:
         return BattleCompassViewModel(
@@ -3667,6 +3752,7 @@ def _build_battle_compass_view_model(
         items,
         ability_rules,
         moves_data,
+        weather_by_member=sv_weather_context,
     )
     move_lookup = _build_move_lookup(moves_data)
     # Matchup results belong to individual party members, not species names.
@@ -3998,10 +4084,10 @@ def _build_battle_compass_view_model(
                         current_weather="None",
                     )
                     picked = lead_model.recommendation.pokemon if lead_model.recommendation else {}
-                    assumed_weather = _WEATHER_ABILITIES.get(str(picked.get("Ability") or ""))
+                    assumed_weather = _entry_weather(picked)
                     if assumed_weather is None and lead_model.selected_strategy_plan:
                         lead_move = str(lead_model.selected_strategy_plan.lead_move or "")
-                        assumed_weather = _WEATHER_MOVES.get(lead_move)
+                        assumed_weather = _weather_move(picked, lead_move)
             result = _weather_control_battle_plan(
                 team_data, opponent, matchup_results, moves_data, items, ability_rules,
                 battle_roster=battle_roster, assumed_weather=assumed_weather)
@@ -4029,13 +4115,13 @@ def _build_battle_compass_view_model(
                             actor, opponent, attack, items, ability_rules,
                             weather_override=assumed_weather))
                         options = []
-                        actor_entry_weather = _WEATHER_ABILITIES.get(str(actor.get("Ability") or ""))
-                        for alternative in ("Rain", "Sun", "Hail", "Sandstorm"):
+                        actor_entry_weather = _entry_weather(actor)
+                        for alternative in ("Rain", "Sun", "Hail", "Snow", "Sandstorm"):
                             if alternative == assumed_weather or alternative == actor_entry_weather:
                                 continue
                             if not any(
-                                _WEATHER_ABILITIES.get(str(member.get("Ability") or "")) == alternative
-                                or any(_WEATHER_MOVES.get(str(move.get("Move") or "")) == alternative
+                                _entry_weather(member) == alternative
+                                or any(_weather_move(member, str(move.get("Move") or "")) == alternative
                                        for move in get_moves(member, moves_data))
                                 for member in team_data
                             ):
@@ -4048,10 +4134,10 @@ def _build_battle_compass_view_model(
                             # separately, rather than inventing a damage boost.
                             accuracy_gain = (
                                 (alternative == "Rain" and attack_name in {"Thunder", "Hurricane"})
-                                or (alternative == "Hail" and attack_name == "Blizzard")
+                                or (alternative in {"Hail", "Snow"} and attack_name == "Blizzard")
                             ) and not (
                                 (assumed_weather == "Rain" and attack_name in {"Thunder", "Hurricane"})
-                                or (assumed_weather == "Hail" and attack_name == "Blizzard")
+                                or (assumed_weather in {"Hail", "Snow"} and attack_name == "Blizzard")
                             )
                             damage_gain = (
                                 current_score > 0 and new_score > current_score * 1.20
@@ -4065,12 +4151,12 @@ def _build_battle_compass_view_model(
                             from engine.mechanics import get_item_speed_multiplier
                             actor_speed = float(get_stat(actor, "SPE")) * float(get_item_speed_multiplier(actor, items))
                             foe_speed = float(get_stat(opponent, "SPE")) * float(get_item_speed_multiplier(opponent, items))
-                            current_ours = actor_speed * get_weather_speed_multiplier(actor, assumed_weather)
-                            current_foe = foe_speed * get_weather_speed_multiplier(opponent, assumed_weather)
-                            projected_ours = actor_speed * get_weather_speed_multiplier(actor, alternative)
-                            projected_foe = foe_speed * get_weather_speed_multiplier(opponent, alternative)
+                            current_ours = actor_speed * get_weather_speed_multiplier(actor, assumed_weather, opponent=opponent)
+                            current_foe = foe_speed * get_weather_speed_multiplier(opponent, assumed_weather, opponent=actor)
+                            projected_ours = actor_speed * get_weather_speed_multiplier(actor, alternative, opponent=opponent)
+                            projected_foe = foe_speed * get_weather_speed_multiplier(opponent, alternative, opponent=actor)
                             speed_gain = bool(
-                                _WEATHER_SPEED_ABILITIES.get(str(actor.get("Ability") or "")) == alternative
+                                get_weather_speed_multiplier(actor, alternative, opponent=opponent) > 1
                                 and current_ours <= current_foe
                                 and projected_ours > projected_foe
                             )
@@ -4116,6 +4202,17 @@ def _build_battle_compass_view_model(
                                   or select_strategy_member(selected_strategy_plan.pokemon_name,
                                                             selected_strategy_plan.lead_move)
                                   or recommendation)
+                if selected_strategy_plan.member_id not in matchup_lookup:
+                    setter = members_by_id.get(selected_strategy_plan.member_id)
+                    if setter is not None and selected_strategy_plan.plan_kind in {"weather_setup", "weather_entry_payoff"}:
+                        row = _weather_setter_threat_row(setter, opponent, items, ability_rules, moves_data)
+                        lead = move_lookup.get(selected_strategy_plan.lead_move, {})
+                        row.update({"Best Move": selected_strategy_plan.lead_move or str(setter.get("Ability") or "Weather"),
+                                    "Best Move Type": lead.get("Type"), "Best Move Category": "Status",
+                                    "Best MoveScore": 0, "Base MoveScore": 0, "Best Move Multiplier": 1,
+                                    "Item Boosted": False, "Item Multiplier": 1, "Item Bonus Amount": 0,
+                                    "Held Item": setter.get("Held Item")})
+                        recommendation = _build_matchup_view_model(result=row, pokemon=setter, move_lookup=move_lookup)
                 # Why? is composed once by the shared explanation builder.
     elif team_strategy == "setup_offense":
         if _force_strongest_matchup_for_known_doubles(opponent) or _opponent_is_dynamaxed(opponent):
@@ -4290,7 +4387,7 @@ def _build_battle_compass_view_model(
         # shared Battle Notes presentation, rather than a special callout UI.
         opponent_weather_moves = [str(m.get('Move') or '')
                                   for m in get_moves(opponent, moves_data)
-                                  if str(m.get('Move') or '') in _WEATHER_MOVES]
+                                  if _weather_move(opponent, str(m.get('Move') or ''))]
         if opponent_weather_moves:
             label = ', '.join(dict.fromkeys(opponent_weather_moves))
             note = BattleNoteViewModel(
@@ -4375,7 +4472,7 @@ def _build_battle_compass_view_model(
         annotated_alternatives = []
         weather_comparisons = []
         for alternate in other_options:
-            entry_weather = _WEATHER_ABILITIES.get(str(alternate.pokemon.get("Ability") or ""))
+            entry_weather = _entry_weather(alternate.pokemon)
             reference = reference_by_id.get(alternate.pokemon.get("MemberID"))
             if reference is None:
                 reference = next((m for m in full_analysis_matchups
@@ -4458,6 +4555,39 @@ def _tera_note_text(row, baseline, previous):
     return None
 
 
+def sv_battle_record_issue(member: dict) -> str | None:
+    """Do not invent player stats for an incomplete tracker record."""
+    try:
+        if not 1 <= int(member.get("Level") or 0) <= 100 or any(
+                int(member.get(stat) or 0) <= 0 for stat in ("HP", "ATK", "DEF", "SPA", "SPD", "SPE")):
+            return "Complete level and stats in My Team."
+    except (ValueError, TypeError):
+        return "Complete level and stats in My Team."
+    return None
+
+
+def prepare_sv_battle_party(team_data, moves_data):
+    """Hydrate saved name-only move slots on isolated battle records."""
+    lookup = move_reference_lookup(moves_data)
+    party = []
+    for member in team_data:
+        if not member.get("Pokemon") or sv_battle_record_issue(member):
+            continue
+        record = dict(member)
+        for stat in ("Level", "HP", "ATK", "DEF", "SPA", "SPD", "SPE"):
+            record[stat] = int(record[stat])
+        for slot in range(1, 5):
+            key = f"Move{slot}"
+            move = lookup.get(record.get(key))
+            if move is None:
+                record[key] = None
+            for field in ("Type", "Power", "Category", "Accuracy"):
+                record[key + field] = move.get(field) if move else None
+        party.append(record)
+    return party
+
+
+@scoped_battle_references
 def build_battle_compass_view_model(
     *, team_data: list[dict], opponent: dict, items: list[dict],
     ability_rules: list[dict], moves_data: list[dict],
@@ -4477,6 +4607,7 @@ def build_battle_compass_view_model(
             ability_rules=ability_rules, moves_data=moves_data,
             team_strategy=team_strategy, battle_roster=battle_roster,
             current_weather=current_weather)
+    team_data = prepare_sv_battle_party(team_data, moves_data)
     eligible = tuple(p["MemberID"] for p in team_data if eligible_tera(p))
     active_id = terastallized_member_id if terastallized_member_id in eligible else None
     foe = battle_snapshot(opponent, game, active=bool(opponent.get("TeraType")))
@@ -4489,7 +4620,7 @@ def build_battle_compass_view_model(
         return _build_battle_compass_view_model(
             team_data=party, opponent=foe, items=items, ability_rules=ability_rules,
             moves_data=moves_data, team_strategy=team_strategy, battle_roster=roster,
-            current_weather=current_weather)
+            current_weather=("Snow" if current_weather == "Hail" else current_weather) if team_strategy == "weather_control" else None)
 
     model = replace(evaluate(active_id), terastallized_member_id=active_id,
                     tera_eligible_member_ids=eligible)
@@ -4537,9 +4668,10 @@ def build_battle_compass_view_model(
 def load_reference_data(game: str | None = None) -> ReferenceData:
     """Load references for one game. SV battle mechanics remain gated by the app shell."""
     from engine.game_support import matches_game, mechanics_for
+    from engine.generation_references import move_references
 
     if game is not None and mechanics_for(game) == "sv":
-        from engine.generation_references import move_references, modeled_items, ability_descriptions
+        from engine.generation_references import modeled_items, ability_descriptions
         from engine.gen9_data import load_sv_catalogs
         from engine.gen9_team_fields import load_species_types
         from engine.gen9_evolution_info import load_evolution_families, evolution_steps
@@ -4580,7 +4712,7 @@ def load_reference_data(game: str | None = None) -> ReferenceData:
         "ability_descriptions": load_json("ability_descriptions_swsh"),
         "type_chart": load_json("type_chart"),
         "pokemon_validation": load_json("pokemon_validation_swsh"),
-        "moves_data": load_json("moves"),
+        "moves_data": move_references(game or "Sword"),
         "learnsets_swsh": learnsets,
         "learnsets": learnsets,
         "evolutions": load_json("evolutions"),

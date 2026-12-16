@@ -705,12 +705,30 @@ async def main(page: ft.Page) -> None:
                                    on_start_new_journey=start_new_journey_from_app,
                                    on_journey_loaded=show_loaded_application)
 
+            compass = None
+
+            async def scroll_gen9_compass(**kwargs):
+                await app_shell.scroll_to(**kwargs)
+
+            def build_gen9_compass():
+                nonlocal compass
+                if compass is None:
+                    compass = BattleCompassView(
+                        page, app_state=app_state, team_data=app_state.team_data,
+                        selected_starter=app_state.starter,
+                        on_start_new_journey=start_new_journey_from_app,
+                    )
+                    compass.on_scroll_to = scroll_gen9_compass
+                else:
+                    compass.refresh_team_data(app_state.team_data)
+                return compass.build()
+
             def coming_soon(section: str):
                 return ft.Container(content=ft.Column([
                     ft.Text(section, size=29, weight=ft.FontWeight.BOLD),
                     ft.Text("Coming Soon", size=23, color=TEXT_SECONDARY),
-                    ft.Text("Scarlet/Violet preview currently enables My Team growth tracking only. "
-                            "Battle calculations and Journey planning are disabled.",
+                    ft.Text("Scarlet/Violet preview enables My Team and Battle Compass. "
+                            "This section is not yet available.",
                             color=TEXT_SECONDARY),
                 ], spacing=16), padding=32, bgcolor=SURFACE, border_radius=14)
 
@@ -734,11 +752,11 @@ async def main(page: ft.Page) -> None:
 
             app_shell = AppShell(
                 page=page, game=app_state.game,
-                battle_compass_view=lambda: coming_soon("Battle Compass"),
+                battle_compass_view=build_gen9_compass,
                 my_team_view=tracker.build,
                 my_journey_view=gen9_journey_placeholder,
                 about_view=lambda: coming_soon("About"),
-                initial_view="my_team" if app_state.active_view in ("battle_compass", "my_journey") else app_state.active_view,
+                initial_view="my_team" if app_state.active_view == "my_journey" else app_state.active_view,
                 on_view_changed=persist_tracker_view,
                 my_team_has_unsaved_changes=lambda: tracker.has_unsaved_changes,
                 discard_my_team_changes=tracker.discard_unsaved_changes,

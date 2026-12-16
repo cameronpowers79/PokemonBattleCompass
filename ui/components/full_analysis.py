@@ -7,6 +7,7 @@ Displays the complete team matchup comparison for the selected opponent.
 from __future__ import annotations
 
 from typing import cast
+from collections.abc import Callable
 
 import flet as ft
 import flet_datatable2 as fdt
@@ -36,8 +37,14 @@ class FullAnalysis(ft.Container):
         self,
         *,
         matchups: list[MatchupViewModel],
+        tera_members: list[dict] | None = None,
+        tera_member_id: str | None = None,
+        on_tera_change: Callable[[str, bool], None] | None = None,
     ) -> None:
         self.matchups = matchups
+        self.tera_members = tera_members
+        self.tera_member_id = tera_member_id
+        self.on_tera_change = on_tera_change
 
         super().__init__(
             key=ft.ScrollKey(
@@ -90,7 +97,7 @@ class FullAnalysis(ft.Container):
     def _build_table_host(self) -> ft.Control:
         """Build a compact, horizontally scrollable analysis table."""
 
-        if not self.matchups:
+        if not self.matchups and not self.tera_members:
             return ft.Container(
                 content=ft.Text(
                     "No team matchup data is available.",
@@ -122,6 +129,7 @@ class FullAnalysis(ft.Container):
                     "Pokémon",
                     fixed_width=column_widths[0],
                 ),
+                *([self._column("Terastallized", fixed_width=105)] if self.tera_members is not None else []),
                 self._column(
                     "Best Move",
                     fixed_width=column_widths[1],
@@ -158,12 +166,12 @@ class FullAnalysis(ft.Container):
             rows=[
                 self._build_row(matchup)
                 for matchup in self.matchups
-            ],
+            ] + self._unmatched_rows(),
             fixed_left_columns=1,
             fixed_top_rows=1,
             fixed_columns_color=SURFACE,
             fixed_corner_color=SURFACE_RAISED,
-            min_width=sum(column_widths),
+            min_width=sum(column_widths) + (105 if self.tera_members is not None else 0),
             column_spacing=12,
             horizontal_margin=8,
             data_row_height=82,
@@ -226,6 +234,7 @@ class FullAnalysis(ft.Container):
                             bold=True,
                         )
                     ),
+                    *([self._tera_cell(matchup.pokemon)] if self.tera_members is not None else []),
                     ft.DataCell(
                         self._text_cell(
                             best_move_name,
@@ -283,6 +292,34 @@ class FullAnalysis(ft.Container):
                 ],
             ),
         )
+
+    def _tera_cell(self, member: dict) -> ft.DataCell:
+        from engine.tera_selection import eligible_tera
+        from ui.viewmodels.battle_compass_vm import sv_battle_record_issue
+        issue = sv_battle_record_issue(member)
+        member_id = member.get("MemberID")
+        allowed = eligible_tera(member) and not issue
+        return ft.DataCell(ft.Container(
+            content=ft.Checkbox(value=allowed and member_id == self.tera_member_id,
+                disabled=not allowed or self.on_tera_change is None,
+                tooltip=issue or (f"{member['TeraType']} Tera Type" if allowed else "Set a Tera Type in My Team"),
+                on_change=(lambda e, mid=member_id: self.on_tera_change(mid, bool(e.control.value))) if allowed and self.on_tera_change else None),
+            alignment=ft.Alignment.CENTER,
+        ))
+
+    def _unmatched_rows(self) -> list[ft.DataRow]:
+        """Keep Tera selection possible even if natural typing has no usable attack."""
+        if self.tera_members is None:
+            return []
+        from ui.viewmodels.battle_compass_vm import sv_battle_record_issue
+        from ui.pokemon_display import pokemon_display_name
+        matched = {m.pokemon.get("MemberID") for m in self.matchups}
+        return [ft.DataRow(cells=[
+            ft.DataCell(self._text_cell(pokemon_display_name(member), width=105, bold=True)),
+            self._tera_cell(member),
+            *[ft.DataCell(self._text_cell("—", width=w)) for w in (115, 112, 72, 160, 150, 56, 56)],
+            ft.DataCell(self._text_cell(sv_battle_record_issue(member) or "No usable damaging move against this opponent.", width=300)),
+        ]) for member in self.tera_members if member.get("MemberID") not in matched]
 
     @staticmethod
     def _text_cell(

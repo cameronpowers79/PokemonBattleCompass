@@ -1,4 +1,5 @@
 '''calculations.py'''
+from engine.battle_reference_cache import move_reference_lookup
 from engine.mechanics import (
     get_stab_multiplier,
     get_type_multiplier,
@@ -22,9 +23,12 @@ from engine.mechanics import (
     get_battle_types,
     galvanize_applies,
     get_ruin_stat_multiplier,
+    resolve_item_contact, modeled_hit_count, get_item_hit_multiplier, move_has_variable_two_to_five_hits,
+    accuracy_dependent_strikes,
+    get_item_power_multiplier, move_is_punching,
 )
 from engine.battle_context import BattleContext, context_for_pair, BATTLE_GAME_KEY, resolve_battle_context
-from engine.notes import build_notes, build_battle_notes, build_why_explanation
+from engine.notes import note_text, build_battle_notes, build_why_explanation
 from engine.status_protection import status_block_reason, is_sv
 
 
@@ -115,6 +119,8 @@ def resolve_move_for_matchup(
     resolved.pop("_galvanized", None)
     if str(resolved.get("Move") or "").casefold() == "tera blast":
         resolved["Type"] = get_active_tera_type(attacker, context, attacker=True) or "Normal"
+    if context.mechanics_family == "sv" and resolved.get("Move") in {"Raging Bull", "Revelation Dance"}:
+        resolved["Type"] = get_effective_move_type(dict(attacker, Ability=None), resolved, context=context)
     if galvanize_applies(attacker, resolved, context):
         resolved["_galvanize_original_type"] = resolved["Type"]
         resolved["_galvanized"] = True
@@ -189,7 +195,9 @@ def resolve_move_for_matchup(
         resolved["MakesContact"] = (
             resolved["Category"] == "Physical"
         )
-    return resolved
+    if move_has_variable_two_to_five_hits(resolved):
+        resolved["Hits"] = 3
+    return resolve_item_contact(attacker, resolved, context=context)
 
 
 def get_relevant_attack_stat(
@@ -250,6 +258,11 @@ def get_effective_move_power(
     """
     if items is None:
         items = []
+    context = context_for_pair(attacker, defender, context)
+    if context.mechanics_family == "sv" and move.get("Move") == "Double Shock":
+        active_type = get_active_tera_type(attacker, context, attacker=True)
+        if "Electric" not in ([active_type] if active_type else [attacker.get("Type1"), attacker.get("Type2")]):
+            return 0
     damage_method = move.get("DamageMethod")
     if damage_method == "SpeedRatioInverse":
         user_speed = (
@@ -333,7 +346,8 @@ def apply_tera_power_floor(attacker, move, effective_power, power_multiplier, co
         return effective_power, power_multiplier
     if move.get("Category") == "Status" or move.get("DamageMethod") not in (None, "Standard"):
         return effective_power, power_multiplier
-    if float(move.get("Priority") or 0) > 0 or float(move.get("Hits") or 1) != 1:
+    if (float(move.get("Priority") or 0) > 0 or float(move.get("Hits") or 1) != 1
+            or move_has_variable_two_to_five_hits(move) or accuracy_dependent_strikes(attacker, move)):
         return effective_power, power_multiplier
     # Effects with altered power are excluded; only a fixed stored base power
     # lower than 60 can receive the Tera minimum.
@@ -362,6 +376,43 @@ def get_deterministic_fixed_damage(attacker, move):
         except (TypeError, ValueError):
             return None
     return None
+
+
+def damage_is_unmodeled(attacker, move):
+    """Zero/one-power placeholders are not literal base power or immunity."""
+    if move.get("Category") not in {"Physical", "Special"}:
+        return False
+    if get_deterministic_fixed_damage(attacker, move) is not None:
+        return False
+    return (move.get("DamageMethod") in {"Fixed", "Variable"}
+            and float(move.get("Power") or 0) <= 1)
+
+
+def incoming_damage_profile(opponent, defender, moves, items=None, ability_rules=None,
+                            *, weather_override=None, context=None):
+    """Return confirmed all-attack immunity and the unmodeled attacks that can hit.
+
+    Context is oriented opponent -> defender. Status moves do not prove immunity;
+    unavailable moves and weather nullification do not establish type immunity.
+    """
+    context = context_for_pair(opponent, defender, context)
+    weather = _weather_for_calculation(opponent, defender, weather_override, context)
+    attacks = []
+    unknown = []
+    for raw in moves:
+        if raw.get("Category") not in {"Physical", "Special"}:
+            continue
+        move = resolve_move_for_matchup(opponent, defender, raw, context=context)
+        move = _weather_resolved_move(opponent, defender, move,
+                 weather if context.mechanics_family == "sv" else weather_override, context=context)
+        blocked = not fixed_damage_can_hit(opponent, defender, move, items, ability_rules, context=context)
+        attacks.append(blocked)
+        if not blocked and (damage_is_unmodeled(opponent, move) or
+                (get_deterministic_fixed_damage(opponent, move) is None
+                 and get_effective_move_power(opponent, defender, move, items, context=context) <= 0
+                 and not (context.mechanics_family == "sv" and move.get("Move") == "Double Shock"))):
+            unknown.append(move)
+    return bool(attacks) and all(attacks), unknown
 
 
 def fixed_damage_can_hit(
@@ -424,23 +475,27 @@ def fixed_damage_to_move_score(attacker, fixed_damage):
     )
 
 
-def _weather_resolved_move(attacker, defender, move, weather_override):
+def _weather_resolved_move(attacker, defender, move, weather_override, *, context=None):
     """Apply active weather only to move mechanics that alter move identity.
 
     Uses real entry weather for normal scoring, or projected weather for
     conditional tactical scores. Does not fabricate manually activated weather.
     """
-    # Weather Ball changes identity only in explicitly projected weather here.
-    # Ordinary Full Analysis keeps its original unconditioned move identity.
     weather = weather_override
-    if str(move.get('Move') or '') != 'Weather Ball' or weather not in {'Sun', 'Rain', 'Sandstorm', 'Hail'}:
-        return move
-    weather_type = {'Sun': 'Fire', 'Rain': 'Water', 'Sandstorm': 'Rock', 'Hail': 'Ice'}[weather]
-    result = dict(move)
-    result['Type'] = weather_type
-    result.pop('_galvanized', None)
-    result.pop('_galvanize_original_type', None)
-    result['Power'] = 100
+    result = move
+    if str(move.get('Move') or '') == 'Weather Ball' and weather in {'Sun', 'Rain', 'Sandstorm', 'Hail', 'Snow'}:
+        weather_type = {'Sun': 'Fire', 'Rain': 'Water', 'Sandstorm': 'Rock', 'Hail': 'Ice', 'Snow': 'Ice'}[weather]
+        result = dict(move, Type=weather_type, Power=100)
+        result.pop('_galvanized', None)
+        result.pop('_galvanize_original_type', None)
+    # Accuracy remains informational, not a damage multiplier. Weather Control
+    # can use these resolved values without rewriting the reference catalog.
+    if context_for_pair(attacker, defender, context).mechanics_family == 'sv':
+        name = move.get('Move')
+        if (weather == 'Snow' and name == 'Blizzard') or (weather == 'Rain' and name in {'Thunder', 'Hurricane'}):
+            result = dict(result, Accuracy=100, _weather_guaranteed_hit=True)
+        elif weather == 'Sun' and name in {'Thunder', 'Hurricane'}:
+            result = dict(result, Accuracy=50)
     return result
 
 
@@ -453,11 +508,87 @@ def get_weather_ability_power_multiplier(attacker, move, weather):
     return 1.0
 
 
-def get_weather_speed_multiplier(pokemon, weather):
+def weather_stat_multiplier(pokemon, stat, weather, *, context=None, iv=None):
+    """Sun-triggered stat bonuses; no Booster Energy or activation history."""
+    if weather != "Sun" or not is_sv(pokemon, {}, context):
+        return 1.0
+    ability = pokemon.get("Ability")
+    if ability == "Orichalcum Pulse" and stat == "ATK":
+        return 5461 / 4096
+    if ability == "Solar Power" and stat == "SPA":
+        return 1.5
+    if ability == "Protosynthesis":
+        highest = max(("ATK", "DEF", "SPA", "SPD", "SPE"),
+                      key=lambda key: get_stat(pokemon, key, iv))
+        if stat == highest:
+            return 1.5 if stat == "SPE" else 1.3
+    return 1.0
+
+
+def get_weather_speed_multiplier(pokemon, weather, *, opponent=None, context=None):
     """Weather-dependent Speed abilities, using the actual equipped Ability."""
+    sv = is_sv(pokemon, opponent or {}, context)
+    if sv and any(p.get("Ability") in {"Cloud Nine", "Air Lock"} for p in (pokemon, opponent or {})):
+        return 1.0
     required = {"swift swim": "Rain", "chlorophyll": "Sun",
-                "sand rush": "Sandstorm", "slush rush": "Hail"}
-    return 2.0 if required.get(str(pokemon.get("Ability") or "").strip().casefold()) == weather else 1.0
+                "sand rush": "Sandstorm", "slush rush": "Snow" if sv else "Hail"}
+    required_weather = required.get(str(pokemon.get("Ability") or "").strip().casefold())
+    # Preserve the legacy selector's neutral-weather behavior in Galar.
+    if required_weather == weather and (weather or not sv):
+        return 2.0
+    return weather_stat_multiplier(pokemon, "SPE", weather, context=context_for_pair(pokemon, opponent or {}, context))
+
+
+def _weather_for_calculation(attacker, defender, override, context):
+    # Preserve automatic Galar entry weather. Gen IX live/projected weather
+    # is supplied by Weather Control only, not inferred in other strategies.
+    weather = override if override is not None else (
+        None if context.mechanics_family == "sv" else get_guaranteed_weather(attacker, defender))
+    if context.mechanics_family == "sv":
+        if weather == "Hail":
+            weather = None
+        if any(p.get("Ability") in {"Cloud Nine", "Air Lock"} for p in (attacker, defender)):
+            weather = None
+    elif weather == "Snow":
+        weather = None
+    return weather
+
+
+def resolve_scored_move(attacker, defender, move, weather_override=None, *, context=None):
+    """Resolve the type/category/contact used by a score or display projection."""
+    context = context_for_pair(attacker, defender, context)
+    move = resolve_move_for_matchup(attacker, defender, move, context=context)
+    weather = _weather_for_calculation(attacker, defender, weather_override, context)
+    return _weather_resolved_move(attacker, defender, move,
+        weather if context.mechanics_family == "sv" else weather_override, context=context)
+
+
+def move_item_score_multiplier(attacker, defender, move, items, ability_rules=None,
+                               weather_override=None, *, context=None, actual_score=None):
+    """Attribute the modeled item contribution, with identical type/category in UI and engine."""
+    context = context_for_pair(attacker, defender, context)
+    move = resolve_scored_move(attacker, defender, move, weather_override, context=context)
+    if get_deterministic_fixed_damage(attacker, move) is not None or damage_is_unmodeled(attacker, move):
+        return 1.0
+    effectiveness = get_move_type_multiplier(move, get_effective_pokemon_types(defender, context=context))
+    power = get_effective_move_power(attacker, defender, move, items, context=context)
+    return (get_item_damage_multiplier(attacker, defender, move, items, effectiveness, effective_power=power)
+            * get_item_attack_stat_multiplier(attacker, move, items)
+            * get_item_hit_multiplier(attacker, move, items, context=context)
+            * punching_glove_score_multiplier(attacker, defender, move, items, ability_rules,
+                weather_override=weather_override, context=context, actual_score=actual_score))
+
+
+def _weather_attack_stat_bonus(attacker, defender, move, weather, context, a_iv=None, d_iv=None):
+    # Like Ruin and item modifiers, attack modifiers belong to the user.
+    # Body Press and Foul Play borrow a stat, not the owner's Ability bonus.
+    stat = "ATK" if move.get("Category") == "Physical" else "SPA"
+    return weather_stat_multiplier(attacker, stat, weather, context=context, iv=a_iv)
+
+
+def _weather_target_stat_bonus(defender, move, weather, context, iv=None):
+    stat = "DEF" if move.get("Category") == "Physical" or move.get("DamageMethod") == "TargetDEFasSPD" else "SPD"
+    return weather_stat_multiplier(defender, stat, weather, context=context, iv=iv)
 
 
 def calculate_move_score(
@@ -477,13 +608,16 @@ def calculate_move_score(
         move,
         context=context,
     )
-    move = _weather_resolved_move(attacker, defender, move, weather_override)
+    weather = _weather_for_calculation(attacker, defender, weather_override, context)
+    move = _weather_resolved_move(attacker, defender, move, weather if context.mechanics_family == "sv" else weather_override, context=context)
     if move["Category"] == "Status":
         return 0
     if items is None:
         items = []
     if ability_rules is None:
         ability_rules = []
+    if damage_is_unmodeled(attacker, move):
+        return 0
     fixed_damage = get_deterministic_fixed_damage(
         attacker,
         move,
@@ -531,6 +665,7 @@ def calculate_move_score(
         context=context,
     )
     effectiveness *= ability_multiplier
+    effectiveness *= get_item_immunity_multiplier(defender, move, items)
     stab = get_stab_multiplier(
         move["Type"],
         attacker_types,
@@ -549,6 +684,10 @@ def calculate_move_score(
         ability_rules,
         context=context,
     )
+    power_multiplier *= get_item_power_multiplier(attacker, move, items, context=context)
+    if (context.mechanics_family == "sv" and move.get("Move") in {"Collision Course", "Electro Drift"}
+            and get_move_type_multiplier(move, defender_types) > 1):
+        power_multiplier *= 5461 / 4096
     effective_power, power_multiplier = apply_tera_power_floor(
         attacker, move, effective_power, power_multiplier, context,
     )
@@ -557,13 +696,12 @@ def calculate_move_score(
         defender,
         move,
         items,
-        effectiveness,
+        get_move_type_multiplier(move, defender_types),
         effective_power=effective_power,
     )
-    weather = weather_override if weather_override is not None else get_guaranteed_weather(attacker, defender)
     weather_damage_multiplier = get_weather_damage_multiplier(
         move,
-        weather,
+        weather, context=context,
     )
     weather_damage_multiplier *= get_weather_ability_power_multiplier(attacker, move, weather)
     attack_stat = get_relevant_attack_stat(
@@ -578,6 +716,7 @@ def calculate_move_score(
         ability_rules,
     )
     attack_stat *= item_attack_multiplier
+    attack_stat *= _weather_attack_stat_bonus(attacker, defender, move, weather, context)
     # Foul Play-style moves use the target's Attack stat. Defender-side
     # AttackReduction rules such as Intimidate represent lowering the user's
     # own Attack, so they do not reduce a TargetATK calculation.
@@ -599,18 +738,14 @@ def calculate_move_score(
         move,
         items,
     )
+    defense_stat *= _weather_target_stat_bonus(defender, move, weather, context)
     defense_stat *= get_weather_defense_stat_multiplier(
         defender,
         move,
         weather, context=context,
     )
-    hits = move.get("Hits", 1)
-    try:
-        hits = float(hits)
-    except (TypeError, ValueError):
-        hits = 1
-    if hits <= 0:
-        hits = 1
+    strikes = accuracy_dependent_strikes(attacker, move, defender)
+    hits = sum(factor * weight for factor, weight in strikes) if strikes else modeled_hit_count(attacker, move, items, context=context)
     return (
         effective_power
         * hits
@@ -622,6 +757,26 @@ def calculate_move_score(
         * attack_stat
         / defense_stat
     )
+
+
+def punching_glove_score_multiplier(attacker, defender, move, items, ability_rules=None,
+                                     weather_override=None, *, context=None, actual_score=None):
+    """Actual net score contribution, including contact and the Tera floor.
+
+    This is for score attribution, never a second multiplier on damage.
+    """
+    context = context_for_pair(attacker, defender, context)
+    if (attacker.get("Held Item") != "Punching Glove"
+            or not move_is_punching(move)
+            or get_item_power_multiplier(attacker, move, items, context=context) == 1):
+        return 1.0
+    if actual_score is None:
+        actual_score = calculate_move_score(attacker, defender, move, items, ability_rules,
+                                           weather_override=weather_override, context=context)
+    baseline = calculate_move_score(dict(attacker, **{"Held Item": None}), defender, move,
+                                    items, ability_rules, weather_override=weather_override, context=context)
+    ratio = actual_score / baseline if baseline > 0 else 1.0
+    return 1.0 if abs(ratio - 1.0) < 1e-9 else ratio
 
 
 def calculate_damage_range(
@@ -650,13 +805,16 @@ def calculate_damage_range(
         defender_opponent_iv_override,
         context=context,
     )
-    move = _weather_resolved_move(attacker, defender, move, weather_override)
+    weather = _weather_for_calculation(attacker, defender, weather_override, context)
+    move = _weather_resolved_move(attacker, defender, move, weather if context.mechanics_family == "sv" else weather_override, context=context)
     if move["Category"] == "Status":
         return None, None
     if items is None:
         items = []
     if ability_rules is None:
         ability_rules = []
+    if damage_is_unmodeled(attacker, move):
+        return (None, None) if fixed_damage_can_hit(attacker, defender, move, items, ability_rules, context=context) else (0, 0)
     fixed_damage = get_deterministic_fixed_damage(
         attacker,
         move,
@@ -702,6 +860,7 @@ def calculate_damage_range(
         attacker,
         context=context,
     )
+    effectiveness *= get_item_immunity_multiplier(defender, move, items)
     if effectiveness == 0:
         return 0, 0
     stab = get_stab_multiplier(
@@ -722,6 +881,10 @@ def calculate_damage_range(
         ability_rules,
         context=context,
     )
+    power_multiplier *= get_item_power_multiplier(attacker, move, items, context=context)
+    if (context.mechanics_family == "sv" and move.get("Move") in {"Collision Course", "Electro Drift"}
+            and get_move_type_multiplier(move, defender_types) > 1):
+        power_multiplier *= 5461 / 4096
     effective_power, power_multiplier = apply_tera_power_floor(
         attacker, move, effective_power, power_multiplier, context,
     )
@@ -730,13 +893,12 @@ def calculate_damage_range(
         defender,
         move,
         items,
-        effectiveness,
+        get_move_type_multiplier(move, defender_types),
         effective_power=effective_power,
     )
-    weather = weather_override if weather_override is not None else get_guaranteed_weather(attacker, defender)
     weather_damage_multiplier = get_weather_damage_multiplier(
         move,
-        weather,
+        weather, context=context,
     )
     weather_damage_multiplier *= get_weather_ability_power_multiplier(attacker, move, weather)
     attack_stat = get_relevant_attack_stat(
@@ -753,6 +915,7 @@ def calculate_damage_range(
         ability_rules,
     )
     attack_stat *= item_attack_multiplier
+    attack_stat *= _weather_attack_stat_bonus(attacker, defender, move, weather, context, attacker_opponent_iv_override, defender_opponent_iv_override)
     if move.get("DamageMethod") != "TargetATK":
         attack_stat *= get_attack_reduction_multiplier(
             attacker,
@@ -773,6 +936,7 @@ def calculate_damage_range(
             move,
             items,
         )
+        * _weather_target_stat_bonus(defender, move, weather, context, defender_opponent_iv_override)
         * get_weather_defense_stat_multiplier(
             defender,
             move,
@@ -788,49 +952,26 @@ def calculate_damage_range(
     # Pokémon's damage formula floors repeatedly. Keeping those floors is
     # especially important at low levels, where one point is a large swing.
     level_factor = (2 * level) // 5 + 2
-    scaled_damage = int(
-        level_factor
-        * effective_power
-        * attack_stat
-        / defense_stat
-    )
-    base_damage = scaled_damage // 50 + 2
     fixed_modifier = (
-        effectiveness
-        * stab
-        * item_damage_multiplier
-        * weather_damage_multiplier
+        effectiveness * stab * item_damage_multiplier * weather_damage_multiplier
     )
-    hits = move.get("Hits", 1)
-    try:
-        hits = float(hits)
-    except (TypeError, ValueError):
-        hits = 1.0
-    if hits <= 0:
-        hits = 1.0
-    minimum_per_hit = max(
-        int(base_damage * fixed_modifier * 0.85),
-        1,
-    )
-    maximum_per_hit = max(
-        int(base_damage * fixed_modifier),
-        1,
-    )
-    return (
-        minimum_per_hit * hits,
-        maximum_per_hit * hits,
-    )
+    def per_hit(factor):
+        scaled_damage = int(level_factor * effective_power * factor * attack_stat / defense_stat)
+        base_damage = scaled_damage // 50 + 2
+        return (max(int(base_damage * fixed_modifier * 0.85), 1),
+                max(int(base_damage * fixed_modifier), 1))
+
+    strikes = accuracy_dependent_strikes(attacker, move, defender)
+    if not strikes:
+        strikes = ((1, modeled_hit_count(attacker, move, items, context=context)),)
+    damages = [(per_hit(factor), weight) for factor, weight in strikes]
+    return tuple(sum(pair[i] * weight for pair, weight in damages) for i in range(2))
+
 
 
 def get_moves(pokemon, moves_data=None):
     moves = []
-    if moves_data is None:
-        moves_data = []
-    move_lookup = {
-        move.get("Move"): move
-        for move in moves_data
-        if move.get("Move")
-    }
+    move_lookup = move_reference_lookup(moves_data)
     for slot in range(1, 5):
         move_name = pokemon.get(f"Move{slot}")
         if not move_name:
@@ -845,6 +986,8 @@ def get_moves(pokemon, moves_data=None):
             "Accuracy": pokemon.get(f"Move{slot}Accuracy"),
             # Use moves.json for mechanics metadata.
             "Hits": move_info.get("Hits", 1),
+            "MinHits": move_info.get("MinHits"),
+            "MaxHits": move_info.get("MaxHits"),
             "MakesContact": move_info.get("MakesContact"),
             "Priority": move_info.get("Priority"),
             "DamageMethod": move_info.get("DamageMethod"),
@@ -862,18 +1005,12 @@ def get_moves(pokemon, moves_data=None):
         # No terrain tracking: conditional Grassy Glide priority is inactive.
         moves = [dict(m, Priority=0) if m["Move"] == "Grassy Glide" else m for m in moves]
         moves = [resolve_move_for_matchup(pokemon, pokemon, m)
-                 if m["Move"] == "Tera Blast" or galvanize_applies(pokemon, m) else m for m in moves]
+                 if m["Move"] in {"Tera Blast", "Raging Bull", "Revelation Dance"} or galvanize_applies(pokemon, m) else resolve_item_contact(pokemon, m) for m in moves]
     return moves
 
 
 def get_team_status_effects(team, moves_data=None):
-    if moves_data is None:
-        moves_data = []
-    move_lookup = {
-        move.get("Move"): move
-        for move in moves_data
-        if move.get("Move")
-    }
+    move_lookup = move_reference_lookup(moves_data)
     status_effects = set()
     for pokemon in team:
         for slot in range(1, 5):
@@ -978,6 +1115,14 @@ def get_worst_incoming_move(opponent, defender, items, ability_rules=None, moves
         if score > worst_score:
             worst_score = score
             worst_move = move
+    if worst_score == 0:
+        _, unknown = incoming_damage_profile(opponent, defender, get_moves(opponent, moves_data),
+            items, ability_rules, weather_override=weather_override, context=context.reversed())
+        if unknown:
+            worst_move = unknown[0]
+        elif worst_move and worst_move.get("Category") == "Status":
+            worst_move = next((m for m in get_moves(opponent, moves_data)
+                               if m.get("Category") in {"Physical", "Special"}), worst_move)
     return worst_move, worst_score
 
 
@@ -1015,15 +1160,13 @@ def calculate_matchup_ratio(
         weather_override=weather_override,
         context=context,
     )
-    if worst_score == 0:
-        return (
-            best_move,
-            best_score,
-            worst_move,
-            worst_score,
-            99,
-        )
-    ratio = best_score / worst_score
+    _, unknown = incoming_damage_profile(defender, attacker, get_moves(defender, moves_data),
+        items, ability_rules, weather_override=weather_override, context=context.reversed())
+    ratio = best_score / worst_score if worst_score > 0 else 99
+    if unknown and worst_score == 0:
+        # Numeric consumers require a ratio; 1 is a neutral ranking fallback,
+        # not a damage estimate. Keep actual known ratios for mixed movesets.
+        ratio = 1.0
     return (
         best_move,
         best_score,
@@ -1219,11 +1362,13 @@ def find_best_team_member(
         effective_team_speed = (
             pokemon.get("SPE", 0)
             * get_item_speed_multiplier(pokemon, items)
-            * get_weather_speed_multiplier(pokemon, member_weather)
+            * get_weather_speed_multiplier(pokemon, member_weather, opponent=opponent, context=context)
         )
-        effective_opponent_speed = opponent_spe * get_weather_speed_multiplier(opponent, member_weather)
+        effective_opponent_speed = opponent_spe * get_weather_speed_multiplier(opponent, member_weather, opponent=pokemon, context=context.reversed())
         team_moves_second = effective_team_speed < effective_opponent_speed
-        has_incoming_damage = worst_score > 0
+        is_immune, unknown_incoming = incoming_damage_profile(opponent, pokemon, get_moves(opponent, moves_data),
+            items, ability_rules, weather_override=member_weather, context=context.reversed())
+        has_incoming_damage = worst_score > 0 or bool(unknown_incoming)
         likely_ohko = (
             minimum_damage is not None
             and offensive_target_hp > 0
@@ -1248,6 +1393,8 @@ def find_best_team_member(
                 "best_score": best_score,
                 "worst_move": worst_move,
                 "worst_score": worst_score,
+                "unknown_incoming": bool(unknown_incoming),
+                "is_immune": is_immune,
                 "ratio": ratio,
                 "likely_ohko": likely_ohko,
                 "ohko_confidence": ohko_confidence,
@@ -1270,7 +1417,8 @@ def find_best_team_member(
     def recommendation_ratio(result):
         burn_penalty = 0.72 if burn_move and not result["likely_ohko"] and _physical_burn_risk(result["pokemon"], result["best_move"], opponent, moves_data) else 1.0
         return result["ratio"] * burn_penalty
-    ratio_result = max(all_results, key=lambda result: (recommendation_ratio(result), result["ratio"]))
+    ratio_result = max(all_results, key=lambda result: (recommendation_ratio(result), not result["unknown_incoming"], result["ratio"],
+        result["best_score"] if result["unknown_incoming"] and result["worst_score"] == 0 else 0))
     qualifying_ohko_results = [
         result
         for result in all_results
@@ -1435,7 +1583,7 @@ def calculate_incoming_multiplier(
     )
 
 
-def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data=None, *, weather_override=None, context: BattleContext | None = None):
+def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data=None, *, weather_override=None, weather_by_member=None, context: BattleContext | None = None):
     explicit_context = resolve_battle_context(context) if context is not None else None
     results = []
     team_status_effects = get_team_status_effects(team, moves_data)
@@ -1454,13 +1602,16 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
     )
     for pokemon in team:
         context = context_for_pair(pokemon, opponent, explicit_context)
+        member_weather = (weather_by_member.get(pokemon.get("MemberID"), weather_override)
+                          if weather_by_member is not None else weather_override)
+        effective_weather = _weather_for_calculation(pokemon, opponent, member_weather, context)
         best_move, best_score, worst_move, worst_score, ratio = calculate_matchup_ratio(
             pokemon,
             opponent,
             items,
             ability_rules,
             moves_data,
-            weather_override=weather_override,
+            weather_override=member_weather,
             context=context,
         )
         if best_move is None:
@@ -1486,45 +1637,13 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
         # Use that same effective type for the displayed recommendation and
         # effectiveness badges. With no override, Full Analysis remains neutral.
         best_move = _weather_resolved_move(
-            pokemon, opponent, best_move, weather_override,
+            pokemon, opponent, best_move, effective_weather if context.mechanics_family == "sv" else member_weather, context=context,
         )
         worst_move = _weather_resolved_move(
-            opponent, pokemon, worst_move, weather_override,
+            opponent, pokemon, worst_move, effective_weather if context.mechanics_family == "sv" else member_weather, context=context.reversed(),
         )
-        type_effectiveness = get_move_type_multiplier(
-            best_move,
-            get_effective_pokemon_types(
-                opponent, context=context,
-            ),
-        )
-        best_effective_power = get_effective_move_power(
-            pokemon,
-            opponent,
-            best_move,
-            items,
-            context=context,
-        )
-        item_damage_multiplier = (
-            get_item_damage_multiplier(
-                pokemon,
-                opponent,
-                best_move,
-                items,
-                type_effectiveness,
-                effective_power=best_effective_power,
-            )
-        )
-        item_attack_multiplier = (
-            get_item_attack_stat_multiplier(
-                pokemon,
-                best_move,
-                items,
-            )
-        )
-        item_multiplier = (
-            item_damage_multiplier
-            * item_attack_multiplier
-        )
+        item_multiplier = move_item_score_multiplier(pokemon, opponent, best_move, items, ability_rules,
+            weather_override=member_weather, context=context, actual_score=best_score)
         item_boosted = item_multiplier > 1
         base_move_score = (
             best_score / item_multiplier
@@ -1549,7 +1668,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             best_move,
             items,
             ability_rules,
-            weather_override=weather_override,
+            weather_override=member_weather,
             context=context,
         )
         offensive_possible_target_hp = get_stat(
@@ -1567,7 +1686,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             items,
             ability_rules,
             defender_opponent_iv_override=AVERAGE_OPPONENT_IV,
-            weather_override=weather_override,
+            weather_override=member_weather,
             context=context,
         )
         (
@@ -1579,7 +1698,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             worst_move,
             items,
             ability_rules,
-            weather_override=weather_override,
+            weather_override=member_weather,
             context=context.reversed(),
         )
         team_member_hp = get_stat(pokemon, "HP")
@@ -1603,15 +1722,17 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
                 items,
             )
         )
-        team_moves_second = (
-            effective_team_speed
-            < opponent_spe
-        )
+        effective_opponent_speed = opponent_spe
+        if context.mechanics_family == "sv":
+            effective_team_speed *= get_weather_speed_multiplier(pokemon, effective_weather, opponent=opponent, context=context)
+            effective_opponent_speed *= get_weather_speed_multiplier(opponent, effective_weather, opponent=pokemon, context=context.reversed())
+        team_moves_second = effective_team_speed < effective_opponent_speed
         # Survival OHKO only appears when the team member moves second
         # and the opponent's minimum modeled roll does not KO first.
-        likely_survives_first_hit = (
-            incoming_min_damage is None
-            or incoming_min_damage < team_member_hp
+        is_immune, unknown_incoming = incoming_damage_profile(opponent, pokemon, opponent_moves,
+            items, ability_rules, weather_override=member_weather, context=context.reversed())
+        likely_survives_first_hit = not unknown_incoming and (
+            incoming_min_damage is None or incoming_min_damage < team_member_hp
         )
         attacker_moves = get_moves(
             pokemon,
@@ -1645,6 +1766,7 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             incoming_min_damage,
             incoming_max_damage,
             team_member_hp,
+            modeled_weather=effective_weather, context=context,
         )
         incoming_type_multiplier = get_move_type_multiplier(
             worst_move,
@@ -1683,6 +1805,9 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             "Base MoveScore": round(base_move_score, 2),
             "Best Move Type": best_move.get("Type"),
             "Best Move Category": best_move.get("Category"),
+            **({"Best Move Accuracy": best_move.get("Accuracy"), "Best Move Power": best_move.get("Power"),
+                "Worst Incoming Move Accuracy": worst_move.get("Accuracy"), "Worst Incoming Move Power": worst_move.get("Power")}
+               if context.mechanics_family == "sv" else {}),
             "Item Boosted": item_boosted,
             "Item Multiplier": round(item_multiplier, 4),
             "Item Bonus Amount": round(item_bonus_amount, 2),
@@ -1701,38 +1826,11 @@ def evaluate_team_matchups(team, opponent, items, ability_rules=None, moves_data
             ),
             "Incoming Multiplier": round(incoming_multiplier, 2),
             "Incoming Worst Score": round(worst_score, 2),
-            "Is Immune": worst_score == 0,
+            "Is Immune": is_immune,
+            "Unmodeled Incoming Damage": bool(unknown_incoming),
             "Ratio": round(ratio, 2),
             "Battle Notes": battle_notes,
-            "Notes": build_notes(
-                pokemon,
-                opponent,
-                best_move,
-                best_score,
-                worst_move,
-                worst_score,
-                ratio,
-                ability_rules,
-                boosted_body_press_score,
-                team_status_effects,
-                opponent_moves,
-                best_hp_ratio,
-                incoming_hp_ratio,
-                team_moves_second,
-                likely_survives_first_hit,
-                dmax_note,
-                items,
-                attacker_moves,
-                offensive_min_damage,
-                offensive_max_damage,
-                offensive_target_hp,
-                offensive_possible_min_damage,
-                offensive_possible_max_damage,
-                offensive_possible_target_hp,
-                incoming_min_damage,
-                incoming_max_damage,
-                team_member_hp,
-            )
+            "Notes": note_text(battle_notes),
         })
     if not results:
         return []

@@ -200,9 +200,12 @@ def build_recommendation_why(
     if strategy == "weather_control":
         # Use the plan's actual evidence, not its Strategic Fit caption.
         evidence = str(_field(plan, "weather_why_evidence") or "").strip()
-        weather_match = re.search(r"(?:^|→\s*)(Sun|Rain|Hail|Sandstorm)(?: assumed active|\s*→)",
+        weather_match = re.search(r"(?:^|→\s*)(Sun|Rain|Hail|Snow|Sandstorm)(?: assumed active|\s*→)",
                                   str(_field(plan, "sequence_heading")), re.I)
-        weather = weather_match.group(1) if weather_match else "weather"
+        planned_weather = re.match(r"(?:Establish|Continue under) (Sun|Rain|Hail|Snow|Sandstorm)\b",
+                                   str(_field(plan, "action")))
+        weather = (planned_weather.group(1) if planned_weather else
+                   weather_match.group(1) if weather_match else "weather")
         is_followup = kind == "weather_followup"
         attack_name = (str(_field(plan, "lead_move")) if is_followup
                        else str(_field(plan, "sequence_heading")).split("→")[-1].strip())
