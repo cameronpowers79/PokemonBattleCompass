@@ -1104,8 +1104,19 @@ class AppState:
 
 
 
+    def _sync_sv_planner_owned(self, journey: dict) -> None:
+        if self.game not in ("Scarlet", "Violet"):
+            return
+        from engine.data_loader import load_json
+        from engine.game_support import matches_game, resolve_game_record
+        from engine.paldea_planning import owned_objectives
+        state = deepcopy(journey.get("my_journey") or {})
+        catalog = [resolve_game_record(r, self.game) for r in load_json("journey_pokemon") if matches_game(r, self.game)]
+        state["pokemon_objectives"] = owned_objectives(catalog, state, [*journey.get("team", []), *journey.get("box", [])])
+        journey["my_journey"] = state
+
     async def save_gen9_tracker(self, team_data: list[dict], box_data: list[dict]) -> bool:
-        """Store Gen IX tracking data without Sword/Shield Journey objectives or engine calls."""
+        """Store Gen IX tracking data and synchronize the saved Paldea planner."""
         if self.game not in ("Scarlet", "Violet") or self.journey is None:
             return False
         from ui.storage.journey_storage import save_journey
@@ -1137,6 +1148,7 @@ class AppState:
             return output
         replacement["team"] = prepare(team_data)
         replacement["box"] = prepare(box_data)
+        self._sync_sv_planner_owned(replacement)
         try:
             ok = await save_journey(self.storage, replacement)
         except Exception:
@@ -2559,6 +2571,8 @@ class AppState:
 
 
 
+        from engine.game_support import matches_game
+
         catalog_by_id = {
 
             str(item.get("id", "")).strip(): item
@@ -2566,6 +2580,8 @@ class AppState:
             for item in journey_items
 
             if isinstance(item, dict)
+
+            and matches_game(item, self.game)
 
             and str(item.get("id", "")).strip()
 
@@ -2585,7 +2601,7 @@ class AppState:
 
         for pokemon in journey_pokemon:
 
-            if not isinstance(pokemon, dict):
+            if not isinstance(pokemon, dict) or not matches_game(pokemon, self.game):
 
                 continue
 
@@ -2625,6 +2641,14 @@ class AppState:
 
 
 
+        if self.game in ("Scarlet", "Violet"):
+            from engine.paldea_planning import item_requirements
+            from engine.game_support import resolve_game_record
+            derived_requirements = item_requirements(
+                [resolve_game_record(r, self.game) for r in journey_pokemon if isinstance(r, dict) and matches_game(r, self.game)],
+                list(catalog_by_id.values()), self.my_journey_data,
+            )
+
         previous_my_journey = deepcopy(
 
             self.journey.get("my_journey")
@@ -2661,7 +2685,7 @@ class AppState:
 
 
 
-        if not initialized:
+        if not initialized and self.game not in ("Scarlet", "Violet"):
 
             for catalog_id, item in catalog_by_id.items():
 
@@ -2882,6 +2906,7 @@ class AppState:
                                         if not (isinstance(row, dict) and row.get("id") == pokemon_id)]
         old_state = deepcopy(self.journey.get("my_journey"))
         self.journey["my_journey"] = state
+        self._sync_sv_planner_owned(self.journey)
         try:
             saved = await save_journey(self.storage, self.journey)
         except (ValueError, TypeError):
@@ -2952,6 +2977,7 @@ class AppState:
         updated_my_journey["planned_pokemon_ids"] = normalized_ids
 
         self.journey["my_journey"] = updated_my_journey
+        self._sync_sv_planner_owned(self.journey)
 
 
 
@@ -3021,6 +3047,7 @@ class AppState:
         updated = deepcopy(self.my_journey_data)
         updated["planned_pokemon_forms"] = clean
         self.journey["my_journey"] = updated
+        self._sync_sv_planner_owned(self.journey)
         try:
             saved = await save_journey(self.storage, self.journey)
         except (TypeError, ValueError):

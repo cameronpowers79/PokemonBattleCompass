@@ -90,7 +90,12 @@ class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs)
         self.pending_party_action = None
         self.pending_box_index = None
         self.pending_swap_party_index = None
-        self.journey_item_by_name = {}  # Paldea acquisition is intentionally deferred.
+        from engine.data_loader import load_json
+        from engine.game_support import matches_game
+        self.journey_item_by_name = {
+            self._normalize_item_name(row["name"]): row
+            for row in load_json("journey_items") if matches_game(row, app_state.game)
+        }
         self._recommendation_target_source = None
         self._recommendation_target_index = None
         self._pending_recommended_item = None
@@ -160,6 +165,21 @@ class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs)
             return
         self.party.append({'Pokemon': None, 'Level': None, 'MemberID': f'pkm_{uuid4().hex}'})
         self._refresh_after_box_action()
+
+    def begin_prefilled_pokemon_entry(self, pokemon_name: str) -> bool:
+        """Prefill one unsaved editor row, or direct a full party to management."""
+        name = canonical_option(pokemon_name, self.species_types)
+        if not name:
+            self.page.show_dialog(ft.SnackBar(content=ft.Text("Select a valid Scarlet/Violet Pokémon in My Team.")))
+            return True
+        if len(self.party) >= 6:
+            self.page.show_dialog(ft.SnackBar(content=ft.Text("Party full. Move a Pokémon to My Box, then add the new Pokémon.")))
+            return True
+        record = {"Pokemon": name, "Level": None, "MemberID": f"pkm_{uuid4().hex}"}
+        apply_species_types(record, self.species_types)
+        self.party.append(record)
+        self._refresh_after_box_action()
+        return True
 
     def _party_management_artwork(self, pokemon):
         return self._image(pokemon, 46)
@@ -728,6 +748,32 @@ class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs)
                              semantics_label=name)] if sprite else []
         controls.append(ft.Text(name, size=18, weight=ft.FontWeight.BOLD, color=TEXT_PRIMARY, expand=True))
         return ft.Row(controls, spacing=9, vertical_alignment=ft.CrossAxisAlignment.CENTER)
+
+    def _journey_checklist_contains_item(self, item_id):
+        from engine.paldea_planning import item_requirements
+        from engine.data_loader import load_json
+        from engine.game_support import matches_game, resolve_game_record
+        state = self.app_state.my_journey_data
+        if any(r.get("id") == item_id for r in state.get("item_objectives", [])):
+            return True
+        game = self.app_state.game
+        catalog = [resolve_game_record(r, game) for r in load_json("journey_pokemon") if matches_game(r, game)]
+        return item_id in item_requirements(catalog, list(self.journey_item_by_name.values()), state)
+
+    def _add_recommended_item_to_checklist(self, event, item_name):
+        item = self.journey_item_by_name.get(self._normalize_item_name(item_name))
+        if item:
+            self.page.pop_dialog()
+            self.page.run_task(self._persist_recommended_item_to_checklist, item["id"], item_name)
+
+    async def _persist_recommended_item_to_checklist(self, item_id, item_name):
+        try:
+            saved = await self.app_state.add_manual_item_objective(item_id=item_id, quantity=1)
+        except (RuntimeError, ValueError):
+            saved = False
+        self.page.show_dialog(ft.SnackBar(content=ft.Text(
+            f"{item_name} added to Journey Checklist." if saved else f"{item_name} could not be added to Journey Checklist."
+        )))
 
     def _recommendation_target_record(self):
         source, index = self._recommendation_target_source, self._recommendation_target_index

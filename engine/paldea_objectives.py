@@ -127,7 +127,7 @@ def _objective(key: str, row: dict, kind: str, *, preview=False) -> MapObjective
     title = str(row.get("pokemon" if kind == "pokemon" else "name", key))
     target = str(row.get("acquire_as") or title) if kind == "pokemon" else title
     asset = str(row.get("marker_asset") or "")
-    locations_url = (str(row.get("locations_url") or serebii_locations_url(target)) if kind == "pokemon" else "")
+    locations_url = (str(row.get("locations_url") or serebii_locations_url(target)) if kind == "pokemon" else str(row.get("source_url") or ""))
     if kind == "pokemon":
         sources = [row.get("primary_acquisition"), *row.get("alternate_acquisitions", [])]
     else:
@@ -139,7 +139,10 @@ def _objective(key: str, row: dict, kind: str, *, preview=False) -> MapObjective
             continue
         ids = source.get("map_locations", [])
         if not ids:
-            missing.append(str(source.get("location") or "Location unverified"))
+            description = str(source.get("location") or "Location unverified")
+            if kind == "item" and _source_detail(source):
+                description += " · " + _source_detail(source)
+            missing.append(description)
             continue
         for location_id in ids:
             # Optional exact normalized position, tied to a single verified
@@ -160,7 +163,7 @@ def _objective(key: str, row: dict, kind: str, *, preview=False) -> MapObjective
             entry = ObjectiveMarker(
                 key, title, kind, target, asset, marker.location.id, marker.location.name,
                 marker.point, marker.precision, str(source.get("method") or ""),
-                _source_detail(source), preview, locations_url,
+                _source_detail(source), preview, str(source.get("source_url") or locations_url) if kind == "item" else locations_url,
                 _requirements(row, source, kind), _encounter_levels(source, marker.location.id),
             )
             if entry not in markers:
@@ -191,6 +194,12 @@ class ObjectiveCatalog:
         if row is None:
             return None
         return _objective(f"preview:{catalog_id}", row, "pokemon", preview=True)
+
+    def preview_item(self, catalog_id: str) -> MapObjective | None:
+        row = self.items.get(catalog_id)
+        if row is None:
+            return None
+        return _objective(f"preview:item:{catalog_id}", row, "item", preview=True)
 
     def pending(self, state: dict, *, starter: str | None = None) -> tuple[MapObjective, ...]:
         obtained = {r.get("id") for r in state.get("pokemon_objectives", [])

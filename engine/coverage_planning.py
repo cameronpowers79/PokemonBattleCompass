@@ -45,7 +45,7 @@ def planned_moves_from_slots(slots: Sequence[Any]) -> list[str]:
 def planned_coverage(records: Sequence[Mapping[str, Any]],
                      slots_by_id: Mapping[str, Sequence[Any]],
                      type_chart: Mapping[str, Mapping[str, float]], moves_data: Sequence[Mapping[str, Any]],
-                     forms_by_id: Mapping[str, Mapping[str, str]] | None = None) -> dict[str, Any]:
+                     forms_by_id: Mapping[str, Mapping[str, str]] | None = None, *, gen9: bool = False) -> dict[str, Any]:
     members = []
     for record in records[:6]:
         identity = str(record.get("id") or "")
@@ -53,4 +53,4 @@ def planned_coverage(records: Sequence[Mapping[str, Any]],
         members.append(catalog_team_member(record, moves=planned_moves_from_slots(slots_by_id.get(identity, [])),
             ability=str(prefs.get("ability") or record.get("Ability") or ""),
             form=str(prefs.get("form") or ""), gender=str(prefs.get("gender") or "")))
-    return team_coverage(members, type_chart, moves_data)
+    return team_coverage(members, type_chart, moves_data, gen9=gen9)

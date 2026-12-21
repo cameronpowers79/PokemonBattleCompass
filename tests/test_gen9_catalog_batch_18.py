@@ -21,8 +21,8 @@ class Gen9Batch18Tests(unittest.TestCase):
   j=load('journey_pokemon.json');self.assertEqual(len([x for x in j if x.get('pokemon')=='Drifblim' and x.get('Game')==['Scarlet']]),1)
  def test_galar_unchanged(self):
   self.assertEqual(sum('Sword' in str(x.get('Game','')) or 'Shield' in str(x.get('Game','')) for x in load('journey_pokemon.json')),209)
- def test_numel_acquisition_and_unverified_level(self):
+ def test_numel_acquisition_and_verified_level(self):
   records=[r for r in load('journey_pokemon.json') if r.get('pokemon')=='Camerupt' and r.get('acquire_as')=='Numel']
   self.assertEqual(len(records),1)
-  self.assertIsNone(records[0]['primary_acquisition']['encounters'][0]['level_min'])
+  self.assertEqual(records[0]['primary_acquisition']['encounters'][0]['level_min'],18)
 if __name__=='__main__':unittest.main()

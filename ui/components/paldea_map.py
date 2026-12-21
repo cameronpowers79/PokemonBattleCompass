@@ -12,9 +12,10 @@ from engine.paldea_objectives import (
     FILTERS, MapObjective, ObjectiveCatalog, ObjectiveMarker, filter_objectives, group_markers,
 )
 from engine.paldea_readiness import Progress, assess
+from engine.paldea_story_markers import StoryMarker, story_markers
 from ui.constants import ASSETS_DIR, SPRITE_DIR
-from ui.gen9_battle_art import resolve_artwork
-from ui.rendering import asset_exists
+from ui.gen9_battle_art import resolve_artwork, trainer_art_candidates
+from ui.rendering import asset_exists, get_item_sprite_src, slugify_item_name
 from ui.theme import (BORDER_DEFAULT, CARD_RADIUS, PRIMARY_BLUE_LIGHT, SURFACE_RAISED,
                       TEXT_PRIMARY, TEXT_SECONDARY, FONT_FAMILY_HEADER, SUCCESS, WARNING, DANGER)
 
@@ -39,6 +40,23 @@ ACCESS_FILTERS = {"available": "All Available Objectives", "unavailable": "All U
 def _marker_asset(marker: ObjectiveMarker) -> str:
     if marker.asset and asset_exists(ASSETS_DIR / marker.asset):
         return marker.asset
+    if marker.kind == "item":
+        # All SV catalog rows supply an explicit sprite. Try the shared item
+        # resolver and alternate local folder conventions if a sprite is missing.
+        shared = get_item_sprite_src(marker.target)
+        if shared:
+            return shared
+        if marker.asset.startswith("raw/pokesprite/items/tm/"):
+            return ""
+        slug = slugify_item_name(marker.target)
+        folders = ("evo-item", "hold-item", "other-item", "ev-item", "berry", "berries", "material")
+        stems = (slug, slug.removesuffix("-berry")) if slug.endswith("-berry") else (slug,)
+        for folder in folders:
+            for stem in stems:
+                candidate = f"raw/pokesprite/items/{folder}/{stem}.png"
+                if asset_exists(ASSETS_DIR / candidate):
+                    return candidate
+        return ""
     if marker.kind == "pokemon":
         path = resolve_artwork(marker.target, gen9_root=ASSETS_DIR / "raw" / "pokesprite" / "pokemon-gen9",
                                gen8_root=SPRITE_DIR, exists=asset_exists)
@@ -48,11 +66,18 @@ def _marker_asset(marker: ObjectiveMarker) -> str:
 
 
 def marker_layer(point: MapPoint, records: tuple[ObjectiveMarker, ...], selected: bool, on_click, side: float,
-                 *, size=MARKER_SIZE, offset=(0.0, 0.0), split=False, progress=None) -> ft.Container:
+                 *, size=MARKER_SIZE, offset=(0.0, 0.0), split=False, progress=None, pulse_scale=1.0) -> ft.Container:
     """One exact anchor per group. Only the small marker receives click events."""
     first = records[0]
     count = len({m.objective_id for m in records})
-    icon = ft.Icons.CATCHING_POKEMON if first.kind == "pokemon" else ft.Icons.INVENTORY_2_OUTLINED
+    if first.kind == "pokemon":
+        icon = ft.Icons.CATCHING_POKEMON
+    elif first.asset.startswith("raw/pokesprite/items/tm/"):
+        icon = ft.Icons.ALBUM
+    elif first.target.endswith(" Berry"):
+        icon = ft.Icons.ECO
+    else:
+        icon = ft.Icons.INVENTORY_2_OUTLINED
     fallback = ft.Icon(icon, size=16, color=TEXT_PRIMARY)
     asset = _marker_asset(first)
     visual = (ft.Image(src=asset, width=size-6, height=size-6, fit=ft.BoxFit.CONTAIN,
@@ -83,10 +108,15 @@ def marker_layer(point: MapPoint, records: tuple[ObjectiveMarker, ...], selected
             bgcolor="#183A61", border_radius=8, padding=2, right=0, bottom=0,
         ))
     names = ", ".join(dict.fromkeys(m.title for m in records))
+    # A stable key survives marker-layer rebuilds during the pulse. The same
+    # implicit scale animation as Galar interpolates the bounce frames.
+    marker_key = f"paldea-marker:{point.x}:{point.y}:{first.objective_id if split else 'group'}"
     ring = ft.Container(
+        key=ft.ValueKey(marker_key),
+        animate_scale=ft.Animation(300, ft.AnimationCurve.EASE_OUT_BACK),
         content=ft.Stack(contents), width=size, height=size,
         left=point.x * side - size / 2 + offset[0], top=point.y * side - size / 2 + offset[1],
-        visible=side > 0,
+        visible=side > 0, scale=pulse_scale,
         bgcolor="#D9151E2D", border_radius=size / 2,
         border=ft.Border.all(2 if selected or progress is not None else 1, "#FFE66D" if selected else risk_color),
         on_click=on_click, tooltip=f"{first.location_name} · {names}" + readiness_hint + (" · Spread from shared anchor" if split else ""),
@@ -100,15 +130,22 @@ class PaldeaMap:
     def __init__(self, page, *, catalog: ObjectiveCatalog | None = None,
                  objectives: tuple[MapObjective, ...] = (), previews: tuple[MapObjective, ...] = (),
                  expanded=False, selected_point: MapPoint | None = None,
-                 selected_ids: frozenset[str] = frozenset(), filter_id="all", progress: Progress | None = None):
+                 selected_ids: frozenset[str] = frozenset(), filter_id="all", progress: Progress | None = None,
+                 story_game: str | None = None, on_objective_selected=None):
         self.page = page
+        self.on_objective_selected = on_objective_selected
         self.progress = progress
         self.catalog = catalog
+        self.story_game = story_game or (catalog.game if catalog is not None else None)
+        self.story_opponents = story_markers(self.story_game) if self.story_game else ()
+        self.story_hotspots: dict[str, ft.Container] = {}
         self.objectives = objectives
         self.previews = {p.id: p for p in previews}
         self.expanded = expanded
         self.selected_point = selected_point
         self.selected_ids = selected_ids
+        self.pulse_objective_id: str | None = None
+        self.pulse_scale = 1.0
         self.filter_id = filter_id
         self.side = 0.0
         self.zoom_factor = 1.0
@@ -168,9 +205,11 @@ class PaldeaMap:
                     return f"{name} ({id_.split('-', 1)[1].title()})"
                 return f"{name} — {row.get('primary_acquisition', {}).get('location', id_)}"
             self.preview_dropdown = ft.Dropdown(
-                label="Preview Pokémon (temporary)", expand=True, editable=True, enable_filter=True, menu_height=280,
+                label="Preview Pokémon or item (temporary)", expand=True, editable=True, enable_filter=True, menu_height=280,
                 options=[ft.DropdownOption(key=id_, text=option_label(id_, row)) for id_, row in
-                         sorted(catalog.pokemon.items(), key=lambda pair: pair[1]["pokemon"].casefold())],
+                         sorted(catalog.pokemon.items(), key=lambda pair: pair[1]["pokemon"].casefold())] +
+                        [ft.DropdownOption(key=f"item:{id_}", text=f"Item · {row['name']}") for id_, row in
+                         sorted(catalog.items.items(), key=lambda pair: pair[1]["name"].casefold())],
                 on_select=self._preview,
             )
         self.markers: dict[MapPoint, ft.Container] = {}
@@ -197,6 +236,7 @@ class PaldeaMap:
         self.groups = group_markers(visible)
         self.markers = {}
         self.visible_marker_controls = []
+        self.story_hotspots = {m.badge_id: self._story_hotspot(m) for m in self.story_opponents}
         for point, records in self.groups.items():
             by_objective: dict[str, list[ObjectiveMarker]] = {}
             for marker in records:
@@ -213,6 +253,8 @@ class PaldeaMap:
                 anchor_x, anchor_y = point.as_pixels(self.side, self.side)
                 center_x = min(max(anchor_x, half_w), self.side-half_w) if self.side >= 2*half_w else anchor_x
                 center_y = min(max(anchor_y, half_h), self.side-half_h) if self.side >= 2*half_h else anchor_y
+                if any(m.kind == "item" for m in records):
+                    center_x += self._item_story_offset(center_x, center_y, half_w, half_h)
                 # Small central dot indicates the shared geographic point.
                 dot = ft.Container(left=anchor_x-2, top=anchor_y-2, width=4, height=4,
                                    bgcolor="#FFE66D", border_radius=2,
@@ -225,17 +267,23 @@ class PaldeaMap:
                     dy = center_y-anchor_y + (row-(rows-1)/2)*spacing
                     control = marker_layer(point, tuple(entries), objective_id in self.selected_ids,
                                            self._marker_click_handler(point, objective_id), self.side,
-                                           size=SPLIT_MARKER_SIZE, offset=(dx,dy), split=True, progress=self.progress)
+                                           size=SPLIT_MARKER_SIZE, offset=(dx,dy), split=True, progress=self.progress,
+                                           pulse_scale=self._scale_for({objective_id}))
                     self.markers.setdefault(point, control)
                     self.visible_marker_controls.append(control)
             else:
+                offset_x = 0.0
+                if any(m.kind == "item" for m in records):
+                    x, y = point.as_pixels(self.side, self.side)
+                    offset_x = self._item_story_offset(x, y, MARKER_SIZE / 2, MARKER_SIZE / 2)
                 control = marker_layer(point, records,
                                        bool(self.selected_ids & set(by_objective)),
-                                       self._marker_click_handler(point), self.side, progress=self.progress)
+                                       self._marker_click_handler(point), self.side, offset=(offset_x, 0), progress=self.progress,
+                                       pulse_scale=self._scale_for(set(by_objective)))
                 self.markers[point] = control
                 self.visible_marker_controls.append(control)
         # Preserve the native viewer instance and transform when filters change.
-        self.scene.controls = [self.image, *self.visible_marker_controls]
+        self.scene.controls = [self.image, *self.visible_marker_controls, *self.story_hotspots.values()]
         self.missing = [o for o in visible if o.missing]
         number = sum(len({m.objective_id for m in records}) if self.zoom_factor >= SPLIT_ZOOM else 1
                      for records in self.groups.values())
@@ -246,6 +294,112 @@ class PaldeaMap:
         self.unmapped_button.visible = bool(self.missing)
         self.unmapped_button.content = f"Unmapped ({len(self.missing)})"
         self.clear_button.disabled = not self.previews
+
+    def _scale_for(self, objective_ids):
+        if self.pulse_objective_id in objective_ids and self.pulse_objective_id in self.selected_ids:
+            return self.pulse_scale
+        return 1.0
+
+    def has_visible_objective(self, objective_id):
+        return any(m.objective_id == objective_id for records in self.groups.values() for m in records)
+
+    def set_marker_pulse(self, objective_id, scale=1.0):
+        """Rebuild only presentation state; never manipulate the map camera or filter."""
+        self.pulse_objective_id = objective_id
+        self.pulse_scale = scale
+        self._refresh()
+        self.page.update()
+
+    def _item_story_offset(self, x, y, half_w, half_h):
+        """Keep item controls beside printed opponents rather than under their hit targets."""
+        if self.side <= 0:
+            return 0.0
+        for spot in self.story_hotspots.values():
+            if (x + half_w > spot.left and x - half_w < spot.left + spot.width
+                    and y + half_h > spot.top and y - half_h < spot.top + spot.height):
+                right = spot.left + spot.width + half_w + 3
+                left = spot.left - half_w - 3
+                return (right if right + half_w <= self.side else left) - x
+        return 0.0
+
+    def _story_hotspot(self, marker: StoryMarker):
+        # Transparent map-relative rectangle covering the printed pin. On top
+        # of objective controls so the printed opponent remains selectable.
+        width = max(1, marker.hitbox[0] / MAP_SIZE * self.side)
+        height = max(1, marker.hitbox[1] / MAP_SIZE * self.side)
+        x, y = marker.point.as_pixels(self.side, self.side)
+
+        async def click(event):
+            self._story_details(marker)
+
+        return ft.Container(
+            left=x - width / 2, top=y - height / 2, width=width, height=height,
+            visible=self.side > 0, bgcolor="#00000000", on_click=click,
+            tooltip=f"{marker.title} · {', '.join(marker.names)}",
+        )
+
+    def _story_art(self, marker: StoryMarker, name: str, *, width=124, height=142):
+        root = ASSETS_DIR / "raw/pokesprite/pokemon-gen9"
+        if marker.category == "titan":
+            path = resolve_artwork(name, gen9_root=root, gen8_root=SPRITE_DIR, exists=asset_exists)
+        else:
+            path = next((directory / filename
+                         for filename in trainer_art_candidates(name, self.story_game)
+                         for directory in (root, root / "regular")
+                         if asset_exists(directory / filename)), None)
+        icon = ft.Icons.CATCHING_POKEMON if marker.category == "titan" else ft.Icons.PERSON
+        fallback = ft.Icon(icon, size=54, color=TEXT_SECONDARY)
+        return (ft.Image(src=path.relative_to(ASSETS_DIR).as_posix(), width=width, height=height,
+                         fit=ft.BoxFit.CONTAIN, error_content=fallback, semantics_label=name)
+                if path is not None else ft.Container(content=fallback, width=width, height=height,
+                                                     alignment=ft.Alignment.CENTER))
+
+    def _story_details(self, marker: StoryMarker):
+        if marker.category == "league":
+            rows = [
+                ft.Row([
+                    self._story_art(marker, member.name, width=68, height=78),
+                    ft.Column([
+                        ft.Text(member.name, color=TEXT_PRIMARY, weight=ft.FontWeight.BOLD),
+                        ft.Text(member.role, color=TEXT_SECONDARY, size=12),
+                        ft.Text(f"Specialization: {member.specialization}", color=TEXT_PRIMARY, size=13),
+                        ft.Text(f"Ace Level: {member.ace_level}", color=TEXT_PRIMARY, size=13),
+                    ], spacing=2, expand=True),
+                ], spacing=10)
+                for member in marker.league_members
+            ]
+            rows.append(ft.Text("League completion is not tracked by the Badge Tracker.",
+                                color=TEXT_SECONDARY, size=12))
+            self.page.show_dialog(ft.AlertDialog(
+                title=ft.Text(marker.title),
+                content=ft.Container(width=350, height=420, content=ft.Column(rows, tight=True, spacing=6,
+                                                                             scroll=ft.ScrollMode.AUTO)),
+                actions=[ft.TextButton(content="Close", on_click=lambda e: self.page.pop_dialog())],
+            ))
+            return
+        role = {"gym": "Leader", "star": "Boss", "titan": "Titan"}[marker.category]
+        status = marker.badge_status(self.progress.badges if self.progress is not None else None)
+        rows = [
+            ft.Row([self._story_art(marker, name) for name in marker.names],
+                   alignment=ft.MainAxisAlignment.CENTER, spacing=8),
+            ft.Text(f"{role}: {' & '.join(marker.names)}", weight=ft.FontWeight.BOLD, color=TEXT_PRIMARY),
+            ft.Text(f"Specialization: {marker.specialization}", color=TEXT_PRIMARY),
+            ft.Text(f"{marker.level_label}: {marker.level_value}", color=TEXT_PRIMARY),
+        ]
+        if marker.category in ("gym", "star"):
+            rows.append(ft.Text("Initial challenge / post-game " +
+                                ("inspection" if marker.category == "gym" else "rematch"),
+                                color=TEXT_SECONDARY, size=12))
+        if marker.starmobile_level is not None:
+            rows.append(ft.Text(f"Starmobile Level: {marker.starmobile_level}", color=TEXT_PRIMARY))
+        rows.append(ft.Text(f"Badge: {status}", weight=ft.FontWeight.BOLD,
+                            color=SUCCESS if status == "Earned" else TEXT_SECONDARY))
+        self.page.show_dialog(ft.AlertDialog(
+            title=ft.Text(marker.title),
+            content=ft.Container(width=320, content=ft.Column(rows, tight=True, spacing=6,
+                                                                  scroll=ft.ScrollMode.AUTO)),
+            actions=[ft.TextButton(content="Close", on_click=lambda e: self.page.pop_dialog())],
+        ))
 
     def _marker_click_handler(self, point, objective_id=None):
         async def handle(event):
@@ -259,6 +413,8 @@ class PaldeaMap:
                 self.selected_ids = frozenset(m.objective_id for m in records)
                 self._refresh()
                 self.page.update()
+            if self.on_objective_selected and len(self.selected_ids) == 1 and not records[0].preview:
+                self.on_objective_selected(records[0].objective_id)
             self._details(records)
         return handle
 
@@ -273,15 +429,21 @@ class PaldeaMap:
             if location and location.kind == "group" and marker.precision == "region":
                 precision = "Approximate province reference"
             text = f"{marker.location_name} · {precision}"
-            if marker.method:
+            milestone = marker.method == "badge_milestone_reward"
+            if milestone:
+                text = "Badge milestone · Cabo Poco map reference only (not a pickup location)"
+            elif marker.method:
                 text += f" · {marker.method.replace('_', ' ').title()}"
             guidance = []
             if self.progress is not None:
                 rating = assess(marker, self.progress)
                 guidance = [
                     ft.Text(ACCESS_LABELS[rating.access], color={"available":SUCCESS,"unverified":WARNING,"unavailable":DANGER}[rating.access], size=13, weight=ft.FontWeight.BOLD),
+                    *([ft.Text(f"{marker.requirements.gym_badges} Gym badges required · Current Badges: {self.progress.gym_badges}",
+                               size=13, color=TEXT_PRIMARY, weight=ft.FontWeight.BOLD)]
+                      if marker.kind == "item" and marker.requirements.gym_badges else []),
                     *[ft.Text(note, size=12, color=TEXT_SECONDARY) for note in rating.access_notes],
-                    ft.Text(rating.risk_note, size=12, color=RISK_COLORS[rating.risk]),
+                    *([] if milestone else [ft.Text(rating.risk_note, size=12, color=RISK_COLORS[rating.risk])]),
                     *([ft.Text(rating.catch_note, size=12, color=WARNING)] if rating.catch_note else []),
                 ]
             rows.append(ft.Column([
@@ -289,7 +451,7 @@ class PaldeaMap:
                 ft.Text(text, color=TEXT_SECONDARY, size=13),
                 *([ft.Text(marker.detail, color=TEXT_SECONDARY, size=12)] if marker.detail else []),
                 *guidance,
-                *([ft.TextButton(content="Serebii locations", url=marker.locations_url)] if marker.locations_url else []),
+                *([ft.TextButton(content="Serebii locations" if marker.kind == "pokemon" else "Location reference", url=marker.locations_url)] if marker.locations_url else []),
             ], spacing=3))
         self._show_dialog("Map objectives", rows)
 
@@ -306,7 +468,7 @@ class PaldeaMap:
         self._show_dialog("Locations needing detail", [
             ft.Column([ft.Text(o.title + (" (preview)" if o.preview else ""), weight=ft.FontWeight.BOLD),
                        ft.Text("; ".join(o.missing), color=TEXT_SECONDARY, size=13),
-                       *([ft.TextButton(content="Serebii locations", url=o.locations_url)] if o.locations_url else [])], spacing=2)
+                       *([ft.TextButton(content="Serebii locations" if o.kind == "pokemon" else "Location reference", url=o.locations_url)] if o.locations_url else [])], spacing=2)
             for o in self.missing
         ])
 
@@ -320,7 +482,10 @@ class PaldeaMap:
     async def _preview(self, event):
         if self.catalog is None:
             return
-        objective = self.catalog.preview(event.control.value)
+        value = event.control.value
+        if not isinstance(value, str):
+            return
+        objective = self.catalog.preview_item(value[5:]) if value.startswith("item:") else self.catalog.preview(value)
         if objective is None:
             return
         async with self.lock:
@@ -388,8 +553,10 @@ class PaldeaMap:
                 self.side = side
                 self._refresh()
                 self.page.update()
-                if previous or self.selected_point:
+                if self.expanded and (previous or self.selected_point):
                     await self._focus(FOCUS_ZOOM if self.selected_point else 1)
+                elif previous and not self.expanded:
+                    await self._focus(self.zoom_factor)
 
     async def _reset(self, event):
         async with self.lock:
@@ -416,7 +583,7 @@ class PaldeaMap:
     async def _expand(self, event):
         large = PaldeaMap(self.page, objectives=self.objectives, previews=tuple(self.previews.values()),
                           expanded=True, selected_point=self.selected_point, selected_ids=self.selected_ids,
-                          filter_id=self.filter_id, progress=self.progress)
+                          filter_id=self.filter_id, progress=self.progress, story_game=self.story_game)
         side = max(240, min((self.page.width or 1100) - 64, (self.page.height or 900) - 205))
         dialog = ft.AlertDialog(content=large.panel(side), modal=False, bgcolor=SURFACE_RAISED,
                                 inset_padding=12, content_padding=10)
@@ -452,7 +619,7 @@ class PaldeaMap:
         if self.preview_dropdown is not None:
             rows.append(ft.Row([self.preview_dropdown, self.clear_button], spacing=6))
         rows.append(ft.Text(("Scroll to zoom" if self.expanded else "Use slider to zoom") +
-                            " · Drag to pan · Select a marker for details",
+                            " · Drag to pan · Select an opponent or objective marker for details",
                             color=TEXT_SECONDARY, size=12, text_align=ft.TextAlign.CENTER))
         return ft.Container(width=side, content=ft.Column(
             rows, spacing=6, tight=True, horizontal_alignment=ft.CrossAxisAlignment.CENTER))

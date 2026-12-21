@@ -118,7 +118,10 @@ def test_slider_zoom_focus_and_split_groups(monkeypatch):
     async def exercise():
         invoke = AsyncMock()
         monkeypatch.setattr(ft.InteractiveViewer, "_invoke_method", invoke)
-        catalog = ObjectiveCatalog("Violet")
+        rows = [{"id":id_, "pokemon":name, "Game":["Violet"],
+                 "primary_acquisition":{"map_locations":["south_province_area_one"], "method":"wild_encounter"}}
+                for id_, name in (("pawmot","Pawmot"),("clodsire","Clodsire"))]
+        catalog = ObjectiveCatalog("Violet",pokemon_rows=rows)
         view = PaldeaMap(Mock(), previews=(catalog.preview("pawmot"), catalog.preview("clodsire")))
         await view._size_changed(SimpleNamespace(width=600, height=600))
         assert view.status.value.startswith("1 marker")

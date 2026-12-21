@@ -987,9 +987,10 @@ class MyJourneyView:
             records, self.planned_moves,
             self.app_state.reference_data['type_chart'],
             self.app_state.moves_data, self.planned_pokemon_forms,
+            gen9=self.app_state.game in ("Scarlet", "Violet"),
         )
         return team_coverage_panel(self.page, coverage,
-            heading='Planned Team Coverage · My Journey')
+            heading='Planned Team Coverage · My Journey', gen9=self.app_state.game in ('Scarlet', 'Violet'))
 
     def _refresh(self) -> None:
         if self._root is None:
@@ -1906,7 +1907,7 @@ class MyJourneyView:
 
         # 1. Currently catchable Pokémon.
         for pokemon in self.pokemon:
-            if self._pokemon_status(pokemon) != "available":
+            if self._pokemon_status(pokemon) not in {"available", "unverified"}:
                 continue
 
             objective_ids.append(
@@ -1916,7 +1917,7 @@ class MyJourneyView:
         available_items = [
             item
             for item in self._checklist_items()
-            if self._item_status(item) == "available"
+            if self._item_status(item) in {"available", "unverified"}
         ]
 
         prioritized_item_groups = [
@@ -1961,7 +1962,7 @@ class MyJourneyView:
             objectives.append(
                 self._build_objective_row(
                     objective_id=objective_id,
-                    status="available",
+                    status=self._pokemon_status(pokemon),
                     title=str(pokemon.get("pokemon", "Unknown Pokémon")),
                     detail=self._pokemon_acquisition_text(pokemon),
                     sprite_asset=self._normalized_pokemon_sprite_asset(
@@ -1984,7 +1985,7 @@ class MyJourneyView:
         available_items = [
             item
             for item in self._checklist_items()
-            if self._item_status(item) == "available"
+            if self._item_status(item) in {"available", "unverified"}
         ]
 
         # 2. Evolution items required by planned Pokémon.
@@ -2018,7 +2019,7 @@ class MyJourneyView:
                 objectives.append(
                     self._build_objective_row(
                         objective_id=objective_id,
-                        status="available",
+                        status=self._item_status(item),
                         title=self._item_display_name(item),
                         detail=self._current_item_source_text(item),
                         sprite_asset=self._marker_asset_for_record(
@@ -3334,7 +3335,7 @@ class MyJourneyView:
             title="Journey Checklist",
             icon=ft.Icons.CHECKLIST_ROUNDED,
             subtitle=(
-                "Add items, TMs, and TRs to your Journey and track "
+                ("Add items and TMs to your Journey and track " if self.app_state.game in ("Scarlet", "Violet") else "Add items, TMs, and TRs to your Journey and track ") +
                 "their completion."
             ),
             body=ft.Column(
@@ -3922,21 +3923,25 @@ class MyJourneyView:
                 search_key_parts.append(acquire_as)
 
             choices = [pokemon_name]
-            if pokemon_name == "Toxtricity":
+            if self.app_state.game in ("Scarlet", "Violet") and pokemon["id"].startswith("squawkabilly-"):
+                choices = [f"Squawkabilly ({pokemon['id'].split('-', 1)[1].title()})"]
+            elif pokemon_name == "Toxtricity":
                 choices = ["Toxtricity (Amped)", "Toxtricity (Low Key)"]
             elif pokemon_name in {"Indeedee", "Meowstic"}:
                 choices = [f"{pokemon_name} (Male)",
                            f"{pokemon_name} (Female)"]
-            else:
+            elif self.app_state.game not in ("Scarlet", "Violet"):
                 choices = regional_choices(pokemon_name)
             for choice in choices:
                 choice_key = choice.casefold()
+                if self.app_state.game in ("Scarlet", "Violet") and choice_key in self._add_pokemon_name_to_id:
+                    continue
                 self._add_pokemon_name_to_id[choice_key] = str(pokemon["id"])
                 if pokemon_name in {"Indeedee", "Meowstic"}:
                     self._add_pokemon_name_to_gender[choice_key] = (
                         choice[len(pokemon_name) + 2:-1]
                     )
-                elif choice != pokemon_name:
+                elif choice != pokemon_name and not pokemon["id"].startswith("squawkabilly-"):
                     self._add_pokemon_name_to_form[choice_key] = (
                         choice[len("Toxtricity ("):-1]
                         if choice.startswith("Toxtricity (") else choice
@@ -3984,7 +3989,7 @@ class MyJourneyView:
             controls=[
                 ft.Text(
                     (
-                        "Search the current Sword Journey catalog. Its "
+                        f"Search the current {self.app_state.game} Journey catalog. Its "
                         "objective, map marker, and linked evolution items "
                         "will be added automatically."
                     ),
@@ -4893,7 +4898,7 @@ class MyJourneyView:
         )
         if not species_id:
             return ()
-        abilities = eligible_abilities(species_id)
+        abilities = eligible_abilities(species_id, game=self.app_state.game)
         # Some identity keys encode a battle form while the Ability registry
         # indexes its shared species entry (e.g., Aegislash-Shield).
         if not abilities:
@@ -4903,7 +4908,7 @@ class MyJourneyView:
                     normalized = normalized[:-len(suffix)]
                     break
             if normalized != species_id:
-                abilities = eligible_abilities(normalized)
+                abilities = eligible_abilities(normalized, game=self.app_state.game)
         return abilities
 
     def _build_planned_ability_cell(self, pokemon: dict[str, Any]) -> ft.Control:

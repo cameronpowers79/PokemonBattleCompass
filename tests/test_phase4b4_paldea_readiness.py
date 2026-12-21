@@ -21,7 +21,9 @@ class ReadinessTests(TestCase):
             with self.subTest(level=level):
                 self.assertEqual(assess(self.glimmet, Progress(party_levels=(level,))).risk, expected)
         self.assertEqual(assess(self.glimmet,Progress()).risk,"unknown")
-        self.assertEqual(assess(self.catalog.preview("pachirisu_sv").markers[0],Progress(party_levels=(100,))).risk,"unknown")
+        pachi=self.catalog.preview("pachirisu_sv").markers[0]
+        self.assertEqual(assess(pachi,Progress(party_levels=(100,))).risk,"low")
+        self.assertEqual(assess(replace(pachi,encounter_levels=None),Progress(party_levels=(100,))).risk,"unknown")
 
     def test_party_source(self):
         state=SimpleNamespace(paldea_badges=frozenset({"open_sky"}), earned_badges=1,

@@ -1,0 +1,20 @@
+# Phase 4C — Paldea Pokémon acquisition data
+
+Base-game Scarlet/Violet only. All 214 existing SV Journey family/target records now have mapped acquisition sources and encounter level bounds: 169 records have two markers, 45 have one (383 total). The 209 Galar records, evolution paths, version availability, item requirements, textures, battle calculations, and saved Journey schemas are unchanged.
+
+## Source curation
+
+- Encounter-level/location facts checked using the species and form encounter tables at RotomLabs; corresponding Serebii location-page links are retained for every acquired species. Each changed source records its provenance under `source_url`. Existing source-checked starter, shrine and story encounter data are retained.
+- Select the planned acquisition species (usually the base form), not a later evolution of the planned target. Earliest feasible is an estimate: compare encounter minimum and approximate area minimum, using the higher of the two; favor earlier areas, retain the existing area in a tie, and modestly de-prioritize offshore and Alfornada Cavern routes (three and five rank points respectively). The penalties are planning preferences, not asserted traversal requirements. Earlier known Glimmet and Girafarig routes from 4B3a remain intact.
+- Select a verified fixed/static encounter at a different map anchor for the alternative where available; otherwise select the next-ranked wild source. A fixed encounter at the same regional anchor can be mentioned in the primary source detail rather than drawing overlapping duplicates. If only one distinct credible location is documented, keep one. Exclude raids, DLC and other acquisition methods outside the ordinary Journey acquisition scope.
+- Explicitly distinguish regional reference markers from exact points. The existing Girafarig fixed position is retained. Where a fixed encounter is confirmed but exact map coordinates have not been independently calibrated, use its regional marker and label it as approximate. The Western and Northern Paldean Seas now have representative water anchors (not catch coordinates). Use the Serebii links for finer-grained details.
+- Do not infer ride upgrades from a location or encounter level. Unknown traversal remains unverified. The current risk/catch-cap indicators use source-specific encounter levels and existing region estimates.
+- Orthworm retains the Lurking Steel Titan gate for both sources. Great Tusk (Scarlet) and Iron Treads (Violet) now have a Lv. 45 former-Titan encounter in Asado Desert after Quaking Earth, and a later Lv. 57–60 Area Zero source after The Way Home. Quaking Earth badge tracking is wired to the new source flag; no save-format change. Source: https://www.serebii.net/scarletviolet/titanpokemon.shtml and species encounter tables.
+
+## Suggested UAT
+
+Preview the Dragon-run targets (Bagon, Dreepy and Axew family targets, Garchomp, Baxcalibur, Goodra and Dragonite); compare the early and alternate areas, check levels and click the Serebii link. Preview Pachirisu and Gholdengo to see region-based fixed/static encounters. Preview Pawmot and Clodsire to check that their shared South Province Area One markers still cluster, and that additional individual sources display. Preview Great Tusk/Iron Treads in the correct version and earn/undo the Quaking Earth badge to verify the gate.
+
+Known limits: not a full encounter atlas; alternate points are limited to two sources, exact spawn coordinates are still incomplete, encounter abundance is not modeled, and traversal requirements require later UAT. Gen IX Team Planner presentation and Material Locator integration follow separately; this phase supplies the reference data and map previews. Item/TM data are not part of this batch.
+
+Targeted unittest validation: 50 tests passed, including prior acquisition, readiness and changed catalog assertions, plus new whole-catalog mapping/version/level checks. Full suite not run; pytest is unavailable in the current executor, so the updated pytest-based map tests and native interactive Windows rendering are not included in that reported count.

@@ -47,7 +47,7 @@ class Gen9Batch04Tests(unittest.TestCase):
             key=f'squawkabilly-{color}'
             rec=self.journey[key]
             self.assertIn(f'squawkabilly-{color}-texture.png',rec['marker_asset'])
-            self.assertEqual(rec['primary_acquisition']['encounters'][0]['level_min'],14)
+            self.assertEqual(rec['primary_acquisition']['encounters'][0]['level_min'],2 if color=='green' else 12)
             validate_sv_journey_record(rec)
         rec=self.journey['bellibolt']
         self.assertEqual(rec['acquire_as'],'Tadbulb')

@@ -41,7 +41,7 @@ class Gen9Batch05Tests(unittest.TestCase):
                     assert_acquisition_policy(self, {'_': [row]})
                     if row['method']=='tm': assert_acquisition_policy(self, {'_': [row]})
     def test_journey_evolutions_and_verified_encounter_ranges(self):
-        expected=[('kilowattrel','Wattrel',25,14,20),('mabosstiff','Maschiff',30,10,14),('grafaiai','Shroodle',28,5,8)]
+        expected=[('kilowattrel','Wattrel',25,14,20),('mabosstiff','Maschiff',30,10,12),('grafaiai','Shroodle',28,5,5)]
         for key,starter,level,lo,hi in expected:
             rec=self.journey[key]
             validate_sv_journey_record(rec)

@@ -56,10 +56,13 @@ def test_game_filter_and_unknown_location():
     assert scarlet.preview("armarouge") is not None and scarlet.preview("ceruledge") is None
     assert violet.preview("ceruledge") is not None and violet.preview("armarouge") is None
     assert violet.preview("not-real") is None
-    broad = violet.preview("pachirisu_sv")
+    fixture = ObjectiveCatalog("Violet", pokemon_rows=[
+        {"id":"broad", "pokemon":"Broad", "Game":["Violet"], "primary_acquisition":{"map_locations":["south_province"]}},
+        {"id":"unknown", "pokemon":"Unknown", "Game":["Violet"], "primary_acquisition":{"map_locations":["paldea_watchtowers"],"location":"Paldea Watchtowers"}}])
+    broad = fixture.preview("broad")
     assert broad.markers[0].point == paldea_locations().require("South Province").point
     assert broad.markers[0].precision == "region" and not broad.missing
-    unknown = violet.preview("gholdengo")
+    unknown = fixture.preview("unknown")
     assert not unknown.markers and "Paldea Watchtowers" in unknown.missing
     with pytest.raises(ValueError):
         ObjectiveCatalog("Sword")
@@ -75,7 +78,7 @@ def test_saved_plans_individual_ids_obtained_and_starter():
     assert {o.id for o in objectives} == {"pokemon:pawmot~2", "pokemon:clodsire", "pokemon:skeledirge", "pokemon:glimmora"}
     assert not next(o for o in objectives if o.id == "pokemon:skeledirge").markers
     grouped = group_markers(objectives)
-    assert len(grouped) == 3
+    assert len(grouped) == 5
     assert {m.objective_id for m in grouped[paldea_locations().require("South Province Area One").point]} == {
         "pokemon:pawmot~2", "pokemon:clodsire"}
 
@@ -112,7 +115,15 @@ def test_preview_group_click_filters_and_unmapped(monkeypatch):
     async def exercise():
         monkeypatch.setattr(ft.InteractiveViewer, "_invoke_method", AsyncMock())
         page = Mock()
-        catalog = ObjectiveCatalog("Violet")
+        # Keep the clustering/unmapped test independent of the evolving encounter catalog.
+        rows = [{"id":id_, "pokemon":name, "acquire_as":species, "Game":["Violet"],
+                 "primary_acquisition":{"map_locations":[location],"location":label,"method":"wild_encounter"}}
+                for id_,name,species,location,label in (
+                    ("pawmot","Pawmot","Pawmi","south_province_area_one","South Province Area One"),
+                    ("clodsire","Clodsire","Paldean Wooper","south_province_area_one","South Province Area One"),
+                    ("pachirisu_sv","Pachirisu","Pachirisu","south_province","South Province"),
+                    ("gholdengo","Gholdengo","Gimmighoul","paldea_watchtowers","Paldea Watchtowers"))]
+        catalog = ObjectiveCatalog("Violet",pokemon_rows=rows)
         view = PaldeaMap(page, catalog=catalog)
         await view._size_changed(SimpleNamespace(width=600, height=600))
         for id_ in ("pawmot", "clodsire", "pachirisu_sv", "gholdengo"):

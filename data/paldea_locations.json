@@ -764,25 +764,116 @@
       "id": "west_paldean_sea",
       "name": "West Paldean Sea",
       "kind": "sea",
-      "reference_pixel": null,
-      "precision": "unlocated",
+      "reference_pixel": [
+        70,
+        950
+      ],
+      "precision": "region",
       "level_range": null,
       "parent_id": null,
       "aliases": [],
-      "note": "No corresponding label on the supplied map; location anchor awaits verification.",
+      "note": "Representative waterside travel reference; not a precise wild encounter location.",
       "source_url": "https://bulbapedia.bulbagarden.net/wiki/West_Paldean_Sea"
     },
     {
       "id": "north_paldean_sea",
       "name": "North Paldean Sea",
       "kind": "sea",
-      "reference_pixel": null,
-      "precision": "unlocated",
+      "reference_pixel": [
+        1000,
+        130
+      ],
+      "precision": "region",
       "level_range": null,
       "parent_id": null,
       "aliases": [],
-      "note": "No corresponding label on the supplied map; location anchor awaits verification.",
-      "source_url": "https://bulbapedia.bulbagarden.net/wiki/West_Paldean_Sea"
+      "note": "Representative waterside travel reference; not a precise wild encounter location.",
+      "source_url": "https://bulbapedia.bulbagarden.net/wiki/North_Paldean_Sea"
+    },
+    {
+      "id": "segin_base",
+      "name": "Segin Squad Base",
+      "kind": "site",
+      "reference_pixel": [
+        600,
+        1143
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "west_province_area_one",
+      "aliases": [
+        "Segin's Squad Base",
+        "Segin Squad's Base"
+      ],
+      "note": "Printed Team Star base pin; not a specific item pickup coordinate."
+    },
+    {
+      "id": "schedar_base",
+      "name": "Schedar Squad Base",
+      "kind": "site",
+      "reference_pixel": [
+        1431,
+        1344
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "east_province_area_one",
+      "aliases": [
+        "Schedar's Squad Base",
+        "Schedar Squad's Base"
+      ],
+      "note": "Printed Team Star base pin; not a specific item pickup coordinate."
+    },
+    {
+      "id": "navi_base",
+      "name": "Navi Squad Base",
+      "kind": "site",
+      "reference_pixel": [
+        1188,
+        880
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "tagtree_thicket",
+      "aliases": [
+        "Navi's Squad Base",
+        "Navi Squad's Base"
+      ],
+      "note": "Printed Team Star base pin; not a specific item pickup coordinate."
+    },
+    {
+      "id": "ruchbah_base",
+      "name": "Ruchbah Squad Base",
+      "kind": "site",
+      "reference_pixel": [
+        895,
+        326
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "north_province_area_three",
+      "aliases": [
+        "Ruchbah's Squad Base",
+        "Ruchbah Squad's Base"
+      ],
+      "note": "Printed Team Star base pin; not a specific item pickup coordinate."
+    },
+    {
+      "id": "caph_base",
+      "name": "Caph Squad Base",
+      "kind": "site",
+      "reference_pixel": [
+        1626,
+        669
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "north_province_area_two",
+      "aliases": [
+        "Caph's Squad Base",
+        "Caph Squad's Base"
+      ],
+      "note": "Printed Team Star base pin; not a specific item pickup coordinate."
     }
   ]
 }

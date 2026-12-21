@@ -732,25 +732,27 @@ async def main(page: ft.Page) -> None:
                             color=TEXT_SECONDARY),
                 ], spacing=16), padding=32, bgcolor=SURFACE, border_radius=14)
 
+            from ui.views.paldea_planner_view import PaldeaJourneyView
+
+            def go_to_gen9_team(pokemon_name):
+                if tracker.begin_prefilled_pokemon_entry(pokemon_name):
+                    app_shell.show_view("my_team")
+
+            journey_view = PaldeaJourneyView(
+                page, app_state=app_state,
+                on_go_to_my_team=go_to_gen9_team,
+                on_scroll_to=scroll_gen9_compass,
+                on_export_journey=tracker._export_journey,
+                on_load_journey=tracker._load_journey,
+                on_start_new_journey=start_new_journey_from_app,
+                journey_status=tracker.journey_status,
+            )
+
             def build_gen9_journey():
-                from ui.views.gen9_journey_view import build_paldea_journey
-                from ui.components.paldea_map import paldea_map_view
-                from engine.paldea_readiness import Progress
-                map_view = paldea_map_view(page, app_state=app_state)
-                badges = build_paldea_journey(page, app_state, [
-                    ft.Row([
-                        ft.Button(content="Export Journey", icon=ft.Icons.DOWNLOAD_OUTLINED,
-                                  bgcolor="#73508A", color="#FFFFFF", on_click=tracker._export_journey),
-                        ft.Button(content="Load Journey", icon=ft.Icons.UPLOAD_FILE_OUTLINED,
-                                  bgcolor="#4995F5", color="#FFFFFF", on_click=tracker._load_journey),
-                        ft.Button(content="Start New Journey", icon=ft.Icons.EXPLORE_OUTLINED,
-                                  bgcolor="#4DA56A", color="#FFFFFF", on_click=lambda e: start_new_journey_from_app()),
-                    ], wrap=True, spacing=12),
-                    tracker.journey_status,
-                ], on_progress_changed=lambda: map_view.update_progress(Progress.from_state(app_state)))
-                map_panel = map_view.card()
-                return ft.Column([badges, map_panel], spacing=16,
-                                 horizontal_alignment=ft.CrossAxisAlignment.CENTER)
+                if journey_view._root is None:
+                    return journey_view.build()
+                journey_view.refresh_from_app_state()
+                return journey_view._root
 
             def persist_tracker_view(name: str):
                 page.run_task(app_state.save_active_view, name)

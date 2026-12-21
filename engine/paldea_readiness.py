@@ -6,7 +6,7 @@ active party, not the box, planned team or badge-based level cap.
 from dataclasses import dataclass
 
 from engine.gen9_acquisition import SV_CATCH_THRESHOLD_BY_BADGES, TRAVERSAL_ABILITIES
-from engine.paldea_progress import TITANS, SQUADS, traversal_unlocks
+from engine.paldea_progress import GYMS, TITANS, SQUADS, traversal_unlocks
 from engine.paldea_locations import paldea_locations
 
 
@@ -50,6 +50,11 @@ class Readiness:
 
 
 STORY_LABELS = {
+    "auction_unlocked": "Porto Marinada auctions unlocked via Kofu’s Gym Test",
+    "starfall_street_complete": "Starfall Street finale completed",
+    "raifort_treasures_of_ruin": "History classes and all four Treasures of Ruin caught",
+    "pokedex_30_registered": "30 Pokédex species registered",
+    "fifth_gym_nemona_defeated": "Nemona defeated after the fifth Gym",
     "area_zero_unlocked": "Area Zero access (three stories completed)",
     "the_way_home_complete": "The Way Home completed",
     "shrine_wo-chien_eight_stakes": "Wo-Chien's eight stakes removed",
@@ -75,9 +80,26 @@ def access_status(req, progress):
     for flag in req.story_flags:
         if flag in progress.story_flags:
             continue
-        if flag == "titan-steel":
+        if flag.startswith("gym-") and flag[4:] in GYMS:
+            if flag[4:] not in progress.badges:
+                blocked.append(f"Earn the {GYMS[flag[4:]]} Gym Badge first.")
+        elif flag.startswith("star-") and flag[5:] in SQUADS:
+            if flag[5:] not in progress.badges:
+                blocked.append(f"Defeat {SQUADS[flag[5:]]} first.")
+        elif flag == "auction_unlocked" and "cascarrafa" in progress.badges:
+            continue
+        elif flag == "starfall_street_complete" and not SQUADS.keys() <= progress.badges:
+            blocked.append("Defeat all five Team Star squad bosses, then complete the finale.")
+        elif flag.startswith("league_challenge_"):
+            unknown.append("Confirm the required regional Trainer victories; completion is not tracked.")
+        elif flag.startswith("possess_"):
+            unknown.append(f"Confirm possession of {flag[8:].replace('_', ' ').title()}; not tracked.")
+        elif flag == "titan-steel":
             if "lurking_steel" not in progress.badges:
                 blocked.append("Defeat the Lurking Steel Titan first.")
+        elif flag == "titan-earth":
+            if "quaking_earth" not in progress.badges:
+                blocked.append("Defeat the Quaking Earth Titan first.")
         elif flag in {"area_zero_unlocked", "the_way_home_complete"} and (progress.gym_badges < 8 or not (TITANS.keys() | SQUADS.keys()).issubset(progress.badges)):
             # All three badge paths are prerequisites, not sufficient proof of completion.
             blocked.append(f"Requires {STORY_LABELS[flag]}; all 18 badges are prerequisites.")
