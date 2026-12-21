@@ -339,6 +339,11 @@ def _validate_journey(
             or not 0 <= earned_badges <= 8
         ):
             return "Stored My Journey badge progress is invalid."
+        if journey.get("game") in ("Scarlet", "Violet") and "paldea_badges" in my_journey:
+            from engine.paldea_progress import valid_badges, gym_progress
+            badges = my_journey["paldea_badges"]
+            if not valid_badges(badges) or gym_progress(badges)[0] > earned_badges:
+                return "Stored Paldea badge progress is invalid."
         checklist_initialized = my_journey.get(
             "checklist_initialized",
             False,

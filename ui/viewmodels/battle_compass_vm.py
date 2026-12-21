@@ -26,7 +26,7 @@ from engine.strategy_capabilities import (
     evaluate_poison_attrition_plans,
     recognize_team_capabilities,
     select_poison_attrition_plan,
-    project_poisoned_followup,
+    _opener_safety_profile,
 )
 from ui.constants import NOTE_ICONS
 from engine.mechanics import get_battle_types
@@ -139,6 +139,8 @@ class StrategyPlanViewModel:
     continuation_below_threshold: bool = False
     continuation_dig_shelter: bool = False
     weather_why_evidence: str = ""
+    payoff_comparison: str = ""
+    payoff_risk: str = ""
 @dataclass(frozen=True)
 
 
@@ -3679,6 +3681,95 @@ def _weather_conditional_ohko_notes(member, opponent, move, weather, items, abil
 
 
 
+def _poison_direct_reason(plan, direct, rows, opponent, lookup):
+    """Compare one target's payoff with the best available immediate attack."""
+    if not plan or not direct or plan.plan_kind not in {
+        "direct_poison_then_pressure", "direct_poison_then_attrition",
+        "followup_assumed_poison", "low_value_direct_override",
+    }:
+        return None
+    notes = {n.text for n in direct.battle_notes}
+    if notes & {"Likely Incoming OHKO", "Possible Incoming OHKO"} and "Likely OHKO" not in notes:
+        return None
+    name = pokemon_display_name(direct.pokemon)
+    attack = direct.best_move.get("Move")
+    if plan.plan_kind == "low_value_direct_override":
+        if direct.pokemon.get("MemberID") != plan.recommended_member_id and not notes.intersection(
+                {"Likely OHKO", "Likely Survival OHKO"}):
+            return None
+    if notes & {"Likely OHKO", "Likely Survival OHKO"} and not plan.assumed_poisoned:
+        return f"{name} can likely knock out {opponent['Pokemon']} with {attack} without spending a turn on poison."
+    if plan.strategy_branch != "poison_offensive_pressure" or (direct.ratio < 1 and not direct.is_immune):
+        return None
+    payoff = plan.conditional_move_score or 0
+    move = plan.conditional_move_name
+    user = rows.get(plan.followup_member_id or plan.member_id)
+    if not payoff or not user:
+        return f"Use {name}’s {attack}. Poison adds no stronger supported follow-up here."
+    from engine.calculations import get_move_type_multiplier
+    resisted = get_move_type_multiplier(lookup[move], get_battle_types(opponent)) < 1
+    switching = bool(plan.followup_member_id and plan.lead_member_id != plan.followup_member_id)
+    if switching and direct.best_move_score >= payoff * 0.80:
+        return (f"{name} can use {attack} immediately (Move Score {direct.best_move_score:.2f}). "
+                f"Setting poison and switching to {pokemon_display_name(user.pokemon)} for {move} "
+                f"({payoff:.2f} boosted) costs two turns of exposure.")
+    if (direct.best_move_score >= payoff and
+            (resisted or direct.best_move_type_multiplier > 1 or direct.ratio >= user.ratio)):
+        reason = f"{opponent['Pokemon']} resists {move} even after poison. " if resisted else ""
+        return (reason + f"{name} can use {attack} immediately "
+                f"(Move Score {direct.best_move_score:.2f} vs. {payoff:.2f} for {move} after poison).")
+    return None
+
+
+def _with_payoff_projection(plan, rows, opponent, lookup, items, ability_rules):
+    """Keep projected scores and HP estimates separate from Full Analysis."""
+    from engine.calculations import calculate_damage_range
+    from engine.mechanics import get_item_speed_multiplier
+    if not plan or not plan.conditional_move_score:
+        return plan
+    row = rows.get(plan.payoff_member_id or plan.member_id)
+    move = lookup.get(plan.conditional_move_name)
+    if not row or not move:
+        return plan
+    member = row.pokemon
+    base = calculate_move_score(member, opponent, move, items, ability_rules)
+    score = plan.conditional_move_score
+    if score <= base:
+        return plan
+    name = pokemon_display_name(member)
+    label = "After status" if plan.strategy_branch == "status_control_punish" else "Against a poisoned target"
+    comparison = (f"{name} · Current best {row.best_move['Move']} {row.best_move_score:.2f}  |  "
+                  f"{move['Move']} {base:.2f} → {score:.2f} boosted "
+                  f"({score - row.best_move_score:+.2f} vs. current best)")
+    multiplier = float(move.get("ActivationPowerMultiplier") or 1)
+    projected = dict(move, Power=float(move.get("Power") or 0) * multiplier,
+                     ActivationCondition="Always", ActivationPowerMultiplier=1)
+    low, high = calculate_damage_range(member, opponent, projected, items, ability_rules)
+    hp = get_stat(opponent, "HP")
+    details = []
+    if member.get("Ability") == "Merciless" and plan.strategy_branch == "poison_offensive_pressure":
+        details.append("Move Score includes Merciless. Critical-hit damage in HP is not projected.")
+    elif low is not None and high is not None and hp:
+        from engine.calculations import AVERAGE_OPPONENT_IV
+        _, possible = calculate_damage_range(member, opponent, projected, items, ability_rules,
+                                             defender_opponent_iv_override=AVERAGE_OPPONENT_IV)
+        possible_hp = get_stat(opponent, "HP", AVERAGE_OPPONENT_IV)
+        ko = ("Likely OHKO" if low >= hp else "Possible OHKO against average bulk"
+              if (possible or 0) >= possible_hp else "Requires multiple hits from full HP")
+        details.append(f"{label}, {move['Move']} deals an estimated {low:.0f}–{high:.0f} HP "
+                       f"({low/hp:.0%}–{high/hp:.0%}). {ko}.")
+    if plan.payoff_member_id and plan.payoff_member_id != plan.setter_member_id and not plan.assumed_poisoned:
+        threat = lookup.get(row.worst_move.get("Move"))
+        if threat and row.incoming_worst_score > 0:
+            _, upper = calculate_damage_range(opponent, member, threat, items, ability_rules)
+            if upper is not None:
+                details.append(f"On the switch, {threat['Move']} could cost {name} up to "
+                               f"{upper:.0f} of {member['HP']} HP.")
+                if get_stat(member, "SPE") * get_item_speed_multiplier(member, items) <= get_stat(opponent, "SPE"):
+                    details.append(f"{name} may take a second hit before attacking.")
+    return replace(plan, payoff_comparison=comparison, payoff_risk=" ".join(details))
+
+
 def _build_battle_compass_view_model(
     *,
     team_data: list[dict],
@@ -3873,6 +3964,8 @@ def _build_battle_compass_view_model(
             ]
             selected_raw_plan = select_poison_attrition_plan(raw_plans, matchup_results)
             is_dynamaxed = _opponent_is_dynamaxed(opponent)
+            direct_reason = _poison_direct_reason(
+                selected_raw_plan, recommendation, matchup_lookup, opponent, move_lookup)
             allow_dmax_poison_plan = False
             if is_dynamaxed and selected_raw_plan is not None and team_strategy == "poison_offensive_pressure":
                 direct_result = next((row for row in matchup_results if row.get("MemberID") == recommended_pokemon.get("MemberID")), None)
@@ -3889,6 +3982,8 @@ def _build_battle_compass_view_model(
                     "This opponent is Dynamaxed or Gigantamaxed. Because Max moves add secondary effects and other battle-state variables, Battle Compass is conservatively falling back to Strongest Matchup unless an already-active Poison line is materially stronger."
                 )
                 # Why? is composed once by the shared explanation builder.
+            elif direct_reason and not is_dynamaxed:
+                fallback_reason = direct_reason
             elif selected_raw_plan is not None:
                 # Select the exact engine plan object, never a same-named species.
                 selected_index = next(i for i, raw in enumerate(raw_plans)
@@ -3906,7 +4001,10 @@ def _build_battle_compass_view_model(
                 assumed_poison = bool(selected_strategy_plan.assumed_poisoned)
                 payoff = (attack and assumed_poison
                           and selected_strategy_plan.conditional_move_score is not None)
-                if recovery or defensive:
+                bunker_setup = move_name == "Baneful Bunker" and poison_kind.startswith("direct_poison")
+                if bunker_setup:
+                    action_type, plan_role = "Poison Setup", "Poison Setter"
+                elif recovery or defensive:
                     action_type, plan_role = "Attrition", "Attrition Anchor"
                 elif poison_setup_move:
                     action_type, plan_role = "Poison Setup", "Poison Setter"
@@ -3920,7 +4018,11 @@ def _build_battle_compass_view_model(
                     action_type, plan_role = "Attrition", "Attrition Anchor"
                 raw_fit = selected_strategy_plan.fit
                 fit = "Unsafe" if raw_fit == "Blocked" else raw_fit
-                if recovery or defensive:
+                if bunker_setup:
+                    fit_reason = "Only a blocked contact move can poison the attacker. Confirm poison before following up."
+                elif action_type == "Direct Attack":
+                    fit_reason = f"{move_name} can remove the threat without poison setup."
+                elif recovery or defensive:
                     fit_reason = (f"{move_name} sustains the defensive plan. "
                                   "Use it when healing or protection is needed; reassess incoming threats.")
                 elif payoff:
@@ -3953,14 +4055,6 @@ def _build_battle_compass_view_model(
                 )
                 if strategy_matchup is not None:
                     recommendation = strategy_matchup
-                poisoned_followup = None
-                if opponent.get("Slot") != 1 and not selected_strategy_plan.assumed_poisoned:
-                    poisoned_followup = project_poisoned_followup(
-                        team_data, opponent, moves_data, matchup_results, items=items, ability_rules=ability_rules,
-                        strategy_branch=team_strategy,
-                        current_pokemon_name=(selected_raw_plan.recommended_member_id or recommended_name),
-                    )
-                # Why? is composed once by the shared explanation builder.
             else:
                 fallback_reason = describe_poison_attrition_fallback(
                     team_data, opponent, moves_data, matchup_results, items=items, ability_rules=ability_rules,
@@ -3979,6 +4073,8 @@ def _build_battle_compass_view_model(
                 fallback_reason = payoff
                 # Why? is composed once by the shared explanation builder.
             else:
+                if payoff:
+                    status_result.update(conditional_move_name=payoff[1], conditional_move_score=payoff[2])
                 selected_strategy_plan = StrategyPlanViewModel(**status_result)
                 strategy_plans = [selected_strategy_plan]
                 recommendation = (matchup_lookup.get(selected_strategy_plan.member_id)
@@ -4412,6 +4508,26 @@ def _build_battle_compass_view_model(
         if warning and warning['text'] not in {n.text for n in recommendation.battle_notes}:
             recommendation = replace(recommendation, battle_notes=[
                 *recommendation.battle_notes, *_build_note_view_models([warning])])
+    if selected_strategy_plan and team_strategy in {"poison_offensive_pressure", "status_control_punish", "poison_attrition"}:
+        plan = selected_strategy_plan
+        if (plan.action_type in {"Status Setup", "Poison Setup"} and
+                any(opponent.get(f"Move{i}") == "Sucker Punch" for i in range(1, 5))):
+            warning = BattleNoteViewModel(icon=NOTE_ICONS.get("caution", "•"), category="caution",
+                text=f"Sucker Punch fails against {plan.lead_move}, but can punish a later attack.")
+            recommendation = replace(recommendation, battle_notes=[
+                *(n for n in recommendation.battle_notes if "Sucker Punch" not in n.text), warning])
+        if plan.plan_kind == "status_setup":
+            _, _, incoming, threat, mult = _opener_safety_profile(
+                recommendation.pokemon, opponent, plan.lead_move, move_lookup, moves_data, items, ability_rules, set())
+            plan = replace(plan, opener_threat_move=(threat or {}).get("Move"),
+                           opener_threat_score=incoming, opener_threat_multiplier=mult,
+                           opener_threat_type=(threat or {}).get("Type"),
+                           opener_threat_category=(threat or {}).get("Category"))
+        if (plan.action_type in {"Poison Setup", "Status Setup"} and not plan.opener_threat_move
+                and recommendation.worst_move.get("Move") == "Sucker Punch"):
+            plan = replace(plan, opener_threat_move="No damaging response to this opener",
+                           opener_threat_score=0, opener_threat_multiplier=0)
+        selected_strategy_plan = _with_payoff_projection(plan, matchup_lookup, opponent, move_lookup, items, ability_rules)
     # One shared, presentation-only explanation path for every strategy.
     # Selection, Move Scores, tactical sequencing and fallbacks above remain
     # unchanged. Strongest Matchup retains its already-polished engine prose.
@@ -4624,9 +4740,24 @@ def build_battle_compass_view_model(
 
     model = replace(evaluate(active_id), terastallized_member_id=active_id,
                     tera_eligible_member_ids=eligible)
+    if (model.recommendation and str(foe.get("Battle", "")).endswith(" Squad Base")
+            and str(foe.get("BattleOrder")) == "1"
+            and not str(foe.get("Pokemon")).endswith(" Starmobile")):
+        warning = BattleNoteViewModel(icon=NOTE_ICONS.get("warning", "•"), category="warning",
+            text="The Starmobile enters immediately after the last regular Pokémon faints. "
+                 "You won’t get a free switch, so plan who finishes that matchup.")
+        model = replace(model, recommendation=replace(model.recommendation,
+                        battle_notes=[*model.recommendation.battle_notes, warning]))
     if active_id:
         return model
     previous_rows = {m.pokemon.get("MemberID"): m for m in model.all_matchups}
+    # Use all natural alternatives, including the best direct option hidden
+    # behind a setter. Speed matters when it changes who can land a KO.
+    def natural_priority(row):
+        notes = {n.text for n in row.battle_notes}
+        return ("Likely OHKO" in notes, row.is_immune,
+                not bool(notes & {"Possible Incoming OHKO", "Likely Incoming OHKO"}), row.ratio)
+    natural = max(model.all_matchups, key=natural_priority, default=None)
     candidates = []
     for member in team_data:
         if not eligible_tera(member):
@@ -4636,7 +4767,28 @@ def build_battle_compass_view_model(
         row = projected.recommendation
         if not row or row.pokemon.get("MemberID") != member_id:
             continue
-        reason = _tera_note_text(row, model.recommendation, previous_rows.get(member_id))
+        previous = previous_rows.get(member_id)
+        reason = _tera_note_text(row, model.recommendation, previous)
+        if natural and not row.is_immune:
+            current = {n.text for n in row.battle_notes}
+            baseline = {n.text for n in natural.battle_notes}
+            first_ko = "Likely OHKO" in current and "Likely OHKO" not in baseline
+            if ("Likely OHKO" in baseline and not any("Incoming OHKO" in n for n in baseline)
+                    and team_strategy in {"poison_attrition", "poison_offensive_pressure"}):
+                continue
+            rescue = (any("Incoming OHKO" in text for text in baseline)
+                      and not any("Incoming OHKO" in text for text in current))
+            if (natural.is_immune or row.ratio < natural.ratio) and not (first_ko or rescue):
+                continue
+            if (not reason and previous and row.ratio > natural.ratio
+                    and row.ratio >= previous.ratio * 1.25
+                    and row.incoming_worst_score <= previous.incoming_worst_score * 0.7
+                    and row.best_move_score > previous.best_move_score
+                    and ("Likely OHKO" not in baseline or rescue)
+                    and (rescue or not any(n.text == "Likely OHKO" for n in model.recommendation.battle_notes))
+                    and not any("Incoming OHKO" in text for text in current)):
+                reason = (f"strengthens {row.best_move['Move']} and reduces the incoming "
+                          f"Move Score from {previous.incoming_worst_score:.2f} to {row.incoming_worst_score:.2f}")
         if reason is None:
             # Strategy-specific safe setup is a meaningful change only if the
             # same planner previously could not select a viable plan.
@@ -4648,13 +4800,20 @@ def build_battle_compass_view_model(
                     not any("Incoming OHKO" in n.text for n in row.battle_notes)):
                 reason = "enables a safer setup with a likely knockout follow-up"
         if reason:
+            if (previous and row.best_move_score > previous.best_move_score
+                    and row.incoming_worst_score < previous.incoming_worst_score
+                    and previous.worst_move.get("Move") == row.worst_move.get("Move")
+                    and row.incoming_type_multiplier < previous.incoming_type_multiplier):
+                reason = (f"boosts {row.best_move['Move']} and reduces {row.worst_move['Move']} "
+                          f"from {previous.incoming_type_multiplier:g}× to {row.incoming_type_multiplier:g}×")
             candidates.append((row, member, reason))
     if not candidates:
         return model
     def priority(candidate):
         row, _, _ = candidate
-        likely = any(n.text in {"Likely OHKO", "Likely Survival OHKO"} for n in row.battle_notes)
-        return (likely, row.is_immune, row.ratio, row.best_move_score)
+        notes = {n.text for n in row.battle_notes}
+        return ("Likely OHKO" in notes, row.is_immune, "Likely Survival OHKO" in notes,
+                "Possible OHKO" in notes, "Possible Survival OHKO" in notes, row.ratio, row.best_move_score)
     row, member, reason = max(candidates, key=priority)
     text = (f"Terastallizing {pokemon_display_name(member)} into {member['TeraType']} {reason}. "
             "Select its Terastallization control in Full Analysis to evaluate this option.")

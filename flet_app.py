@@ -727,14 +727,14 @@ async def main(page: ft.Page) -> None:
                 return ft.Container(content=ft.Column([
                     ft.Text(section, size=29, weight=ft.FontWeight.BOLD),
                     ft.Text("Coming Soon", size=23, color=TEXT_SECONDARY),
-                    ft.Text("Scarlet/Violet preview enables My Team and Battle Compass. "
+                    ft.Text("Scarlet/Violet preview includes My Team, Battle Compass and badge tracking. "
                             "This section is not yet available.",
                             color=TEXT_SECONDARY),
                 ], spacing=16), padding=32, bgcolor=SURFACE, border_radius=14)
 
-            def gen9_journey_placeholder():
-                placeholder = coming_soon("My Journey")
-                placeholder.content.controls.extend([
+            def build_gen9_journey():
+                from ui.views.gen9_journey_view import build_paldea_journey
+                return build_paldea_journey(page, app_state, [
                     ft.Row([
                         ft.Button(content="Export Journey", icon=ft.Icons.DOWNLOAD_OUTLINED,
                                   bgcolor="#73508A", color="#FFFFFF", on_click=tracker._export_journey),
@@ -745,7 +745,6 @@ async def main(page: ft.Page) -> None:
                     ], wrap=True, spacing=12),
                     tracker.journey_status,
                 ])
-                return placeholder
 
             def persist_tracker_view(name: str):
                 page.run_task(app_state.save_active_view, name)
@@ -754,9 +753,9 @@ async def main(page: ft.Page) -> None:
                 page=page, game=app_state.game,
                 battle_compass_view=build_gen9_compass,
                 my_team_view=tracker.build,
-                my_journey_view=gen9_journey_placeholder,
+                my_journey_view=build_gen9_journey,
                 about_view=lambda: coming_soon("About"),
-                initial_view="my_team" if app_state.active_view == "my_journey" else app_state.active_view,
+                initial_view=app_state.active_view,
                 on_view_changed=persist_tracker_view,
                 my_team_has_unsaved_changes=lambda: tracker.has_unsaved_changes,
                 discard_my_team_changes=tracker.discard_unsaved_changes,

@@ -98,6 +98,8 @@ class AppState:
 
     ) -> None:
 
+        import asyncio
+        self._progress_lock = asyncio.Lock()
         self.storage = storage
 
         self._references: dict[str, ReferenceData] = {}
@@ -634,6 +636,8 @@ class AppState:
 
         return {
 
+            **({"paldea_badges": list(my_journey["paldea_badges"])}
+               if self.game in ("Scarlet", "Violet") and "paldea_badges" in my_journey else {}),
             "earned_badges": earned_badges,
 
             "checklist_initialized": checklist_initialized,
@@ -1788,7 +1792,12 @@ class AppState:
 
 
 
-    async def save_active_view(
+    async def save_active_view(self, view_name: str) -> bool:
+        # Navigation and badge toggles can arrive together on desktop.
+        async with self._progress_lock:
+            return await self._save_active_view(view_name)
+
+    async def _save_active_view(
 
         self,
 
@@ -2069,6 +2078,47 @@ class AppState:
 
 
 
+    @property
+    def paldea_badges(self) -> frozenset[str]:
+        if self.game not in {"Scarlet", "Violet"}:
+            return frozenset()
+        return frozenset((self.journey.get("my_journey") or {}).get("paldea_badges", ()))
+
+    async def set_paldea_badge(self, badge: str, earned: bool) -> bool:
+        """Save only a confirmed change. Keep party, box and planner fields intact."""
+        from engine.paldea_progress import BADGES, gym_progress
+        if badge not in BADGES or type(earned) is not bool:
+            raise ValueError("Invalid Paldea badge change.")
+        async with self._progress_lock:
+            if self.game not in {"Scarlet", "Violet"}:
+                return False
+            current = self.journey
+            badges = set(self.paldea_badges)
+            if earned == (badge in badges):
+                return True
+            if earned:
+                badges.add(badge)
+            else:
+                badges.remove(badge)
+            replacement = deepcopy(current)
+            progress = replacement.setdefault("my_journey", {})
+            progress["paldea_badges"] = [key for key in BADGES if key in badges]
+            # A count-only preview save cannot identify individual Gyms.
+            # Keep that count until the player identifies all earned badges.
+            old_count = progress.get("earned_badges", 0)
+            count = gym_progress(badges)[0]
+            if old_count > gym_progress(self.paldea_badges)[0]:
+                count = max(old_count, count)
+            progress["earned_badges"] = count
+            try:
+                saved = await save_journey(self.storage, replacement)
+            except (OSError, TypeError, ValueError):
+                return False
+            if not saved or self.journey is not current:
+                return False
+            self.journey = replacement
+            return True
+
     async def save_earned_badges(
 
         self,
@@ -2078,6 +2128,8 @@ class AppState:
     ) -> bool:
 
         """Persist sequential Galar badge progress."""
+        if self.game in {"Scarlet", "Violet"}:
+            return False
 
 
 

@@ -4,7 +4,7 @@ Manages battle-selection controls, calls the existing engine through the
 Battle Compass ViewModel, and renders live recommendation components.
 """
 from __future__ import annotations
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import replace
 import json
 from pathlib import Path
@@ -119,7 +119,7 @@ class BattleCompassView:
         self.on_start_new_journey = on_start_new_journey
         self.on_strategy_updated: Callable[[str], None] | None = None
         self.on_journey_updated: Callable[[], None] | None = None
-        self.on_scroll_to = None
+        self.on_scroll_to: Callable[..., Awaitable[None]] | None = None
         reference_data = app_state.reference_data
         self.team_data = (
             team_data
@@ -2904,6 +2904,8 @@ class BattleCompassView:
                 "Screen Control remains selected; use the direct recommendation until a safe "
                 "screen sequence is available."
                 if view_model.team_strategy == "screen_control" else
+                "The selected strategy remains active for other matchups."
+                if view_model.team_strategy in {"poison_attrition", "poison_offensive_pressure"} else
                 "The selected strategy is still active; Battle Compass is deviating "
                 "because the modeled matchup does not support a safe strategic opener."
             )
@@ -2960,6 +2962,10 @@ class BattleCompassView:
                           and detail.startswith("**Weather opportunity:")
                           and detail.count("**") >= 2)
                      else ft.Text(detail, size=14, color=TEXT_SECONDARY)),
+                    *([ft.Text(plan.payoff_comparison, size=16, weight=ft.FontWeight.BOLD,
+                               color=TEXT_PRIMARY),
+                       ft.Text(plan.payoff_risk, size=14, color=TEXT_SECONDARY)]
+                      if plan and plan.payoff_comparison else []),
                     ft.Text(
                         footer,
                         size=12,

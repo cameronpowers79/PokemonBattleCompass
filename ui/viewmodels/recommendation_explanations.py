@@ -69,6 +69,17 @@ def build_recommendation_why(
     alternate = bool(direct_name and direct_name != name)
 
     if strategy in {"poison_offensive_pressure", "poison_attrition"}:
+        if kind.endswith("direct_override") or _field(plan, "action_type") == "Direct Attack":
+            return f"{name} can use {lead} to attack {opponent_name} immediately without spending a turn on poison."
+        if lead == "Baneful Bunker" and kind.startswith("direct_poison"):
+            return f"{name} can block a contact attack with Baneful Bunker. Only contact will poison {opponent_name}."
+        if kind == "lead_team_setup" or kind == "followup_replan_team_setup":
+            return f"{name} can lay Toxic Spikes to poison eligible opponents when they switch in."
+        if lead == "Toxic" and kind.startswith("direct_poison"):
+            intro = f"{name} can badly poison {opponent_name} with Toxic."
+            if strategy == "poison_attrition":
+                return intro + " Each turn it stays in, the poison takes a larger share of its HP."
+            return intro + " This sets up the boosted attack in the plan."
         if _field(plan, "assumed_poisoned"):
             payoff = str(_field(plan, "conditional_move_name") or lead)
             intro = f"If the earlier poison setup is still active, {name} can exploit it with {payoff}."

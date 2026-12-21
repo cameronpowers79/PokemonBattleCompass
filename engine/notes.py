@@ -749,14 +749,19 @@ def has_type_immunity(pokemon, opponent):
 # ---------- Opportunity notes ----------
 
 
-def get_status_boosted_move_notes(attacker, team_status_effects):
+def get_status_boosted_move_notes(attacker, team_status_effects, defender=None, attacker_moves=()):
     notes = []
-    if pokemon_knows_move(attacker, "Hex"):
-        if any(status in team_status_effects for status in ["Burn", "Paralysis", "Poison", "Sleep", "Freeze"]):
-            notes.append(note(NOTE_OPPORTUNITY, "Status-boosted Hex possible"))
-    if pokemon_knows_move(attacker, "Venoshock"):
-        if "Poison" in team_status_effects:
-            notes.append(note(NOTE_OPPORTUNITY, "Poison-boosted Venoshock possible"))
+    for attack, statuses in (("Hex", {"Burn", "Paralysis", "Poison", "Sleep", "Freeze"}),
+                             ("Venoshock", {"Poison"})):
+        available = statuses.intersection(team_status_effects)
+        if not available or not pokemon_knows_move(attacker, attack):
+            continue
+        own = any(m.get("StatusEffect") in available and m.get("Move") != "Toxic Spikes"
+                  and not status_block_reason(attacker, defender or {}, m, m["StatusEffect"])
+                  for m in attacker_moves)
+        condition = "poison" if attack == "Venoshock" else "a major status"
+        source = "This Pokémon" if own else "A teammate"
+        notes.append(note(NOTE_OPPORTUNITY, f"{source} can enable {attack} by inflicting {condition}."))
     return notes
 # ---------- OHKO notes ----------
 
@@ -1075,7 +1080,7 @@ def build_battle_notes(
     ):
         notes.append(note(NOTE_OPPORTUNITY, "One Iron Defense makes Body Press the strongest move"))
     if not (incoming_ohko_note and incoming_ohko_note["text"].startswith("Likely")):
-        notes.extend(get_status_boosted_move_notes(attacker, team_status_effects))
+        notes.extend(get_status_boosted_move_notes(attacker, team_status_effects, defender, attacker_moves))
     notes.extend(
         get_tactical_ability_notes(
             defender,

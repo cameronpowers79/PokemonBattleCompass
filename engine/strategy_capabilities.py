@@ -186,6 +186,7 @@ class PoisonAttritionPlanResult:
     lead_member_id: str | None = None
     recommended_member_id: str | None = None
     followup_member_id: str | None = None
+    setup_hp_fraction: float = 1.0
 
 
 def _member_key(pokemon: dict) -> str:
@@ -2560,12 +2561,36 @@ def _confirmed_lead(battle_roster: list[dict] | None) -> dict | None:
     return next((row for row in battle_roster if isinstance(row, dict) and row.get("Slot") == 1), None)
 
 
+def _contact_opener_supported(pokemon, opponent, moves_data, items, ability_rules):
+    """Use viable attacks and their strength, without assigning AI probabilities."""
+    guard = {"Category": "Status", "Power": 0}
+    contacts = []
+    ranged = []
+    for attack in get_moves(opponent, moves_data):
+        if attack.get("Category") == "Status" or not _opener_allows_response(guard, attack):
+            continue
+        score = calculate_move_score(opponent, pokemon, attack, items, ability_rules)
+        if score > 0:
+            group = contacts if resolve_item_contact(opponent, attack).get("MakesContact") else ranged
+            group.append(score)
+    return bool(contacts and len(contacts) >= len(ranged) and max(contacts) >= max(ranged, default=0))
+
+
+def _response_fraction(pokemon, opponent, attack, items, ability_rules):
+    if not attack:
+        return 0.0
+    _, high = calculate_damage_range(opponent, pokemon, attack, items, ability_rules)
+    return high / max(1, get_stat(pokemon, "HP")) if high is not None else 1.0
+
+
 def _safe_setup_source(pokemon: dict, opponent: dict, move_name: str, move_lookup: dict[str, dict], moves_data: list[dict], items: list[dict], ability_rules: list[dict]) -> tuple[bool, float, float, dict | None, float]:
     keys = set(recognize_pokemon_capabilities(pokemon, move_lookup).capability_keys)
     safety, notes, incoming_score, threat_move, threat_multiplier = _opener_safety_profile(
         pokemon, opponent, move_name, move_lookup, moves_data, items, ability_rules, keys
     )
     safe = safety >= 0 and "Likely Incoming OHKO" not in notes and "Possible Incoming OHKO" not in notes
+    if move_name == "Baneful Bunker":
+        safe = safe and _contact_opener_supported(pokemon, opponent, moves_data, items, ability_rules)
     return safe, safety, incoming_score, threat_move, threat_multiplier
 
 
@@ -2629,8 +2654,11 @@ def _best_offensive_payoff(pokemon: dict, opponent: dict, move_lookup: dict[str,
         score = _conditional_poison_move_score(pokemon, opponent, move, items, ability_rules)
         condition = str(move.get("ActivationCondition") or "Always")
         uses_poison = condition in {"TargetPoisoned", "TargetAnyStatus"} or merciless
-        rank = (1 if uses_poison else 0, score)
-        current_rank = (1 if best_uses_poison else 0, best_score)
+        # A resisted payoff must still beat this member's ordinary attack.
+        if score <= 0:
+            continue
+        rank = (score, uses_poison)
+        current_rank = (best_score, best_uses_poison)
         if rank > current_rank:
             best_name, best_score, best_uses_poison = move_name, score, uses_poison
     return best_name, best_score, best_uses_poison
@@ -2916,8 +2944,16 @@ def _best_followup(team_data: list[dict], opponent: dict, move_lookup: dict[str,
         keys = set(recognize_pokemon_capabilities(pokemon, move_lookup).capability_keys)
         safety = _safety_score(matchup, keys)
         notes = _note_texts(matchup)
-        if "Likely Incoming OHKO" in notes:
+        if not matchup or matchup.get("Unmodeled Incoming Damage") or "Likely Incoming OHKO" in notes:
             continue
+        switching = bool(current_pokemon_name and key != current_pokemon_name)
+        if switching and "Possible Incoming OHKO" in notes:
+            continue
+        if switching and not _moves_before(pokemon, opponent, items):
+            threat = move_lookup.get(matchup.get("Worst Incoming Move"))
+            if threat and _response_fraction(pokemon, opponent, threat, items, ability_rules) >= 0.5:
+                # A slower switch-in risks two hits before its first action.
+                continue
         ratio = float(matchup.get("Ratio") or 0.0)
         stay_bonus = 1.0 if current_pokemon_name and key == current_pokemon_name else 0.0
         if strategy_branch == "poison_offensive_pressure":
@@ -2937,7 +2973,13 @@ def _best_followup(team_data: list[dict], opponent: dict, move_lookup: dict[str,
             depth = _strategic_depth(keys, strategy_branch)
             has_attrition_tools = attrition_move is not None
             denial_bonus = 2.0 if setup_threat and "SETUP_DENIAL" in keys else 0.0
-            rank = (1.0 if has_attrition_tools else 0.0, denial_bonus, safety, attrition_value, depth, stay_bonus, ratio)
+            # Toxic keeps escalating even without a dedicated stall move.
+            # A durable setter can keep its turn instead of paying to switch.
+            threat = move_lookup.get(matchup.get("Worst Incoming Move"))
+            loss = _response_fraction(pokemon, opponent, threat, items, ability_rules)
+            durable_setter = stay_bonus and "Toxic" in _move_names(pokemon) and loss <= 1/3
+            rank = (denial_bonus, float(bool(durable_setter)), float(has_attrition_tools),
+                    safety, -loss, attrition_value, depth, stay_bonus, ratio)
             candidates.append((rank, name, attrition_move, None, key))
     if not candidates:
         first = _member_label(team_data[0]) if team_data else "Unknown Pokémon"
@@ -3017,12 +3059,21 @@ def describe_poison_attrition_fallback(team_data: list[dict], opponent: dict, mo
     global_block = _poison_block_reason(opponent, has_corrosion=any(str(p.get("Ability") or "").strip().casefold() == "corrosion" for p in team_data))
     if global_block and not (is_sv({}, opponent) and raw_sources):
         return f"Poison is blocked against {target_name}: {global_block} Battle Compass is deviating to the strongest direct matchup."
+    if raw_sources and all(method == "Baneful Bunker" for _, _, method in raw_sources) and not any(
+        _contact_opener_supported(p, opponent, moves_data, items, ability_rules)
+        for p in team_data if _member_key(p) in {key for key, _, _ in raw_sources}
+    ):
+        return (f"Baneful Bunker needs contact to poison {target_name}. Its attack options make "
+                "contact unreliable, so use the strongest direct matchup.")
     if raw_sources:
         unsafe: list[str] = []
         safe: list[str] = []
         for source_name, _, source_method in raw_sources:
             pokemon = next((p for p in team_data if _member_key(p) == source_name), {})
             is_safe, _, _, threat_move, _ = _safe_setup_source(pokemon, opponent, source_method, move_lookup, moves_data, items, ability_rules)
+            if source_method == "Baneful Bunker" and not _contact_opener_supported(pokemon, opponent, moves_data, items, ability_rules):
+                unsafe.append(f"{_member_label(pokemon)} needs contact for Baneful Bunker")
+                continue
             if is_safe:
                 safe.append(_member_label(pokemon))
             else:
@@ -3098,12 +3149,15 @@ def evaluate_poison_attrition_plans(team_data: list[dict], opponent: dict, moves
         replan_context = _lead_plan_replan_context(lead_record, lead_plan) if not confirmed_lead and expected_setup is None else None
     raw_direct_sources = _direct_poison_sources(team_data, opponent, move_lookup)
     safe_direct_sources: list[tuple[str, int, str]] = []
+    opener_profiles = {}
     for source_name, reliability, source_method in raw_direct_sources:
         source_pokemon = pokemon_lookup.get(source_name, {})
-        safe, _, _, _, _ = _safe_setup_source(source_pokemon, opponent, source_method, move_lookup, moves_data, items, ability_rules)
+        safe, grade, incoming, threat, multiplier = _safe_setup_source(source_pokemon, opponent, source_method, move_lookup, moves_data, items, ability_rules)
         if safe:
             safe_direct_sources.append((source_name, reliability, source_method))
-    team_source = max(safe_direct_sources, key=lambda source: source[1], default=None)
+            fraction = _response_fraction(source_pokemon, opponent, threat, items, ability_rules)
+            opener_profiles[source_name] = grade, incoming, threat, multiplier, fraction
+
     spikes_current_supported, spikes_targets, spikes_names, spikes_risks = _toxic_spikes_profile(opponent, battle_roster, move_lookup)
     replan_spikes_targets, replan_spikes_names, replan_spikes_risks = _nonlead_toxic_spikes_profile(opponent, battle_roster, move_lookup)
     setup_threat_move, setup_threat_severity = _dangerous_setup_move(opponent, move_lookup)
@@ -3188,7 +3242,7 @@ def evaluate_poison_attrition_plans(team_data: list[dict], opponent: dict, moves
                 opener_threat_type=None, opener_threat_score=0.0, opener_threat_multiplier=0.0, strategy_branch=strategy_branch,
                 assumed_poisoned=True, state_assumption=assumption, fallback_if_assumption_fails=fallback, recommended_pokemon_name=name,
                 conditional_move_name=conditional_name, conditional_move_score=conditional_value,
-                member_id=member_key, lead_member_id=member_key, recommended_member_id=member_key,
+                member_id=member_key, lead_member_id=member_key, recommended_member_id=member_key, followup_member_id=member_key,
             ))
         return results
     for pokemon in team_data:
@@ -3202,7 +3256,10 @@ def evaluate_poison_attrition_plans(team_data: list[dict], opponent: dict, moves
         incoming_score = float(matchup.get("Incoming Worst Score") or 0.0)
         depth = _strategic_depth(effective_keys, strategy_branch)
         own_source = next((source for source in safe_direct_sources if source[0] == member_key), None)
-        source = own_source or team_source
+        # Score each setter once. A teammate's recovery or Venoshock must
+        # never inflate the setter's ability to survive the opening turn.
+        source = own_source
+        setup_fraction = 1.0
         fit = "Blocked"
         summary = "No meaningful Poison strategy role is available for this Pokémon."
         reason = "The selected branch cannot be established or exploited safely in this matchup."
@@ -3327,6 +3384,7 @@ def evaluate_poison_attrition_plans(team_data: list[dict], opponent: dict, moves
                     threat_move = None
                     threat_multiplier = 0.0
                 else:
+                    safety, incoming_score, threat_move, threat_multiplier, setup_fraction = opener_profiles[provider_key]
                     poisoned_after_setup = True
                     follow_name, follow_move, follow_score, follow_key = _best_followup(team_data, opponent, move_lookup, matchup_lookup, items, ability_rules, strategy_branch, poisoned_after_setup, current_pokemon_name=provider_key)
                     plan_kind = "direct_poison_then_pressure" if strategy_branch == "poison_offensive_pressure" else "direct_poison_then_attrition"
@@ -3373,8 +3431,14 @@ def evaluate_poison_attrition_plans(team_data: list[dict], opponent: dict, moves
                     conditional_name = follow_move if strategy_branch == "poison_offensive_pressure" else None
                     conditional_score = follow_score if strategy_branch == "poison_offensive_pressure" else None
                     depth += 3.0
-                    threat_move = None
-                    threat_multiplier = 0.0
+                    if strategy_branch == "poison_attrition" and not follow_move and follow_key == provider_key:
+                        action_detail = action_detail.rstrip(".") + " and let poison wear down the opponent."
+                    if provider_method == "Baneful Bunker":
+                        fit = "Viable"
+                        reason = "Only a blocked contact attack poisons the attacker."
+                        action_detail = action_detail.replace("to establish poison, then", "to block an attack. If contact poisons the opponent,")
+                    elif provider_method == "Toxic":
+                        action_detail = action_detail.replace("to establish poison", "to badly poison the opponent")
             else:
                 threat_move = None
                 threat_multiplier = 0.0
@@ -3395,7 +3459,7 @@ def evaluate_poison_attrition_plans(team_data: list[dict], opponent: dict, moves
             fallback_if_assumption_fails=fallback, recommended_pokemon_name=recommended_name,
             conditional_move_name=conditional_name, conditional_move_score=conditional_score,
             member_id=member_key, lead_member_id=lead_key,
-            recommended_member_id=recommended_key, followup_member_id=follow_key,
+            recommended_member_id=recommended_key, followup_member_id=follow_key, setup_hp_fraction=setup_fraction,
         ))
     return results
 
@@ -3407,6 +3471,9 @@ def select_poison_attrition_plan(plans: list[PoisonAttritionPlanResult], matchup
         return None
     ratio_lookup = {str(result.get("MemberID") or result.get("Pokemon")): float(result.get("Ratio") or 0.0) for result in matchup_results if isinstance(result, dict) and result.get("Pokemon")}
     return max(candidates, key=lambda plan: (
-        plan.team_setup_priority, plan.fit_rank, plan.strategic_depth, plan.safety_score,
+        plan.team_setup_priority, plan.fit_rank,
+        plan.source_reliability if plan.plan_kind.startswith("direct_poison") else 0,
+        -plan.setup_hp_fraction,
+        plan.conditional_move_score or 0, plan.strategic_depth, plan.safety_score,
         -plan.incoming_worst_score, plan.source_reliability, ratio_lookup.get(plan.member_id or plan.pokemon_name, 0.0),
     ))
