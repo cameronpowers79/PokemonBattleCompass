@@ -13464,13 +13464,23 @@
     "required_badge": 0,
     "primary_acquisition": {
       "method": "wild_encounter",
-      "location": "Alfornada Cavern",
+      "location": "East Province (Area Three)",
       "map_locations": [
-        "alfornada_cavern"
+        "east_province_area_three"
       ],
       "traversal_verified": false,
       "required_traversal": [],
-      "encounters": []
+      "encounters": [
+        {
+          "location": "East Province (Area Three)",
+          "method": "Overworld",
+          "weather": "All Weather",
+          "rarity_percent": null,
+          "level_min": 23,
+          "level_max": 37
+        }
+      ],
+      "availability_note": "Early regional cave encounter; the precise cave route and traversal requirements remain unverified."
     },
     "evolution_summary": "Glimmora: level",
     "evolution_steps": [
@@ -13483,7 +13493,7 @@
     ],
     "required_items": [],
     "source_url": "https://rotomlabs.net/dex/scarlet-violet/glimmet",
-    "encounter_data_status": "verified_location_level_pending_traversal_unverified_2026_12_08",
+    "encounter_data_status": "verified_location_level_traversal_unverified_2026_12_21",
     "types": {
       "Glimmet": [
         "Rock",
@@ -13497,7 +13507,30 @@
     "Game": [
       "Scarlet",
       "Violet"
-    ]
+    ],
+    "alternate_acquisitions": [
+      {
+        "method": "wild_encounter",
+        "location": "West Province (Area Two)",
+        "map_locations": [
+          "west_province_area_two"
+        ],
+        "traversal_verified": false,
+        "required_traversal": [],
+        "encounters": [
+          {
+            "location": "West Province (Area Two)",
+            "method": "Overworld",
+            "weather": "All Weather",
+            "rarity_percent": null,
+            "level_min": 23,
+            "level_max": 29
+          }
+        ],
+        "availability_note": "Alternative regional cave encounter; traversal requirements remain unverified."
+      }
+    ],
+    "locations_url": "https://www.serebii.net/pokedex-sv/glimmet/locations.shtml"
   },
   {
     "id": "houndstone",
@@ -13805,13 +13838,23 @@
     "required_badge": 0,
     "primary_acquisition": {
       "method": "wild_encounter",
-      "location": "West Province (Area Three)",
+      "location": "West Province (Area Two)",
       "map_locations": [
-        "west_province_area_three"
+        "west_province_area_two"
       ],
       "traversal_verified": false,
       "required_traversal": [],
-      "encounters": []
+      "encounters": [
+        {
+          "location": "West Province (Area Two)",
+          "method": "Overworld",
+          "weather": "All Weather",
+          "rarity_percent": null,
+          "level_min": 22,
+          "level_max": 29
+        }
+      ],
+      "availability_note": "Standard wild spawns in this province area."
     },
     "evolution_summary": "Farigiraf: level knowing move",
     "evolution_steps": [
@@ -13824,7 +13867,7 @@
     ],
     "required_items": [],
     "source_url": "https://rotomlabs.net/dex/scarlet-violet/girafarig",
-    "encounter_data_status": "location_known_level_pending_traversal_unverified_2026_12_08",
+    "encounter_data_status": "verified_location_level_traversal_unverified_2026_12_21",
     "types": {
       "Girafarig": [
         "Normal",
@@ -13838,7 +13881,34 @@
     "Game": [
       "Scarlet",
       "Violet"
-    ]
+    ],
+    "alternate_acquisitions": [
+      {
+        "method": "fixed_spawn",
+        "location": "West Province (Area Two)",
+        "map_locations": [
+          "west_province_area_two"
+        ],
+        "traversal_verified": false,
+        "required_traversal": [],
+        "encounters": [
+          {
+            "location": "West Province (Area Two)",
+            "method": "Fixed spawn",
+            "weather": "All Weather",
+            "rarity_percent": null,
+            "level_min": 25,
+            "level_max": 25
+          }
+        ],
+        "map_position": [
+          0.13877551020408163,
+          0.4959183673469388
+        ],
+        "availability_note": "Fixed encounter near Porto Marinada; point estimated by aligning the supplied Serebii map screenshot. Traversal requirements remain unverified."
+      }
+    ],
+    "locations_url": "https://www.serebii.net/pokedex-sv/girafarig/locations.shtml"
   },
   {
     "id": "dudunsparce",

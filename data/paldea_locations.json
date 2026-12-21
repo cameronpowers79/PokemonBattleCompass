@@ -1,0 +1,788 @@
+{
+  "schema_version": 1,
+  "region": "Paldea",
+  "map_asset": "paldea_map_base.png",
+  "reference_size": [
+    1960,
+    1960
+  ],
+  "coordinate_basis": "User-supplied Paldea map artwork; reference pixels from the top-left.",
+  "level_range_basis": "Approximate labels printed on the user-supplied map, not encounter-specific levels.",
+  "locations": [
+    {
+      "id": "south_province",
+      "name": "South Province",
+      "kind": "group",
+      "reference_pixel": [
+        860,
+        1660
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Approximate province-wide travel reference; no numbered area or spawn point is confirmed."
+    },
+    {
+      "id": "east_province",
+      "name": "East Province",
+      "kind": "group",
+      "reference_pixel": [
+        1405,
+        1170
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Approximate province-wide travel reference; no numbered area or spawn point is confirmed."
+    },
+    {
+      "id": "west_province",
+      "name": "West Province",
+      "kind": "group",
+      "reference_pixel": [
+        500,
+        1130
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Approximate province-wide travel reference; no numbered area or spawn point is confirmed."
+    },
+    {
+      "id": "north_province",
+      "name": "North Province",
+      "kind": "group",
+      "reference_pixel": [
+        1450,
+        650
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Approximate province-wide travel reference; no numbered area or spawn point is confirmed."
+    },
+    {
+      "id": "south_province_area_one",
+      "name": "South Province (Area One)",
+      "kind": "area",
+      "reference_pixel": [
+        1134,
+        1752
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": "south_province",
+      "aliases": [
+        "South Province Area One",
+        "South Province Area 1"
+      ]
+    },
+    {
+      "id": "south_province_area_two",
+      "name": "South Province (Area Two)",
+      "kind": "area",
+      "reference_pixel": [
+        675,
+        1471
+      ],
+      "precision": "region",
+      "level_range": [
+        7,
+        11
+      ],
+      "parent_id": "south_province",
+      "aliases": [
+        "South Province Area Two",
+        "South Province Area 2"
+      ]
+    },
+    {
+      "id": "south_province_area_three",
+      "name": "South Province (Area Three)",
+      "kind": "area",
+      "reference_pixel": [
+        1181,
+        1424
+      ],
+      "precision": "region",
+      "level_range": [
+        11,
+        17
+      ],
+      "parent_id": "south_province",
+      "aliases": [
+        "South Province Area Three",
+        "South Province Area 3"
+      ]
+    },
+    {
+      "id": "south_province_area_four",
+      "name": "South Province (Area Four)",
+      "kind": "area",
+      "reference_pixel": [
+        667,
+        1761
+      ],
+      "precision": "region",
+      "level_range": [
+        17,
+        23
+      ],
+      "parent_id": "south_province",
+      "aliases": [
+        "South Province Area Four",
+        "South Province Area 4"
+      ]
+    },
+    {
+      "id": "south_province_area_five",
+      "name": "South Province (Area Five)",
+      "kind": "area",
+      "reference_pixel": [
+        1228,
+        1642
+      ],
+      "precision": "region",
+      "level_range": [
+        17,
+        23
+      ],
+      "parent_id": "south_province",
+      "aliases": [
+        "South Province Area Five",
+        "South Province Area 5"
+      ]
+    },
+    {
+      "id": "south_province_area_six",
+      "name": "South Province (Area Six)",
+      "kind": "area",
+      "reference_pixel": [
+        435,
+        1655
+      ],
+      "precision": "region",
+      "level_range": [
+        39,
+        45
+      ],
+      "parent_id": "south_province",
+      "aliases": [
+        "South Province Area Six",
+        "South Province Area 6"
+      ]
+    },
+    {
+      "id": "east_province_area_one",
+      "name": "East Province (Area One)",
+      "kind": "area",
+      "reference_pixel": [
+        1318,
+        1303
+      ],
+      "precision": "region",
+      "level_range": [
+        18,
+        22
+      ],
+      "parent_id": "east_province",
+      "aliases": [
+        "East Province Area One",
+        "East Province Area 1"
+      ]
+    },
+    {
+      "id": "east_province_area_two",
+      "name": "East Province (Area Two)",
+      "kind": "area",
+      "reference_pixel": [
+        1449,
+        1212
+      ],
+      "precision": "region",
+      "level_range": [
+        19,
+        22
+      ],
+      "parent_id": "east_province",
+      "aliases": [
+        "East Province Area Two",
+        "East Province Area 2"
+      ]
+    },
+    {
+      "id": "east_province_area_three",
+      "name": "East Province (Area Three)",
+      "kind": "area",
+      "reference_pixel": [
+        1450,
+        964
+      ],
+      "precision": "region",
+      "level_range": [
+        22,
+        28
+      ],
+      "parent_id": "east_province",
+      "aliases": [
+        "East Province Area Three",
+        "East Province Area 3"
+      ]
+    },
+    {
+      "id": "west_province_area_one",
+      "name": "West Province (Area One)",
+      "kind": "area",
+      "reference_pixel": [
+        350,
+        1310
+      ],
+      "precision": "region",
+      "level_range": [
+        13,
+        18
+      ],
+      "parent_id": "west_province",
+      "aliases": [
+        "West Province Area One",
+        "West Province Area 1"
+      ]
+    },
+    {
+      "id": "west_province_area_two",
+      "name": "West Province (Area Two)",
+      "kind": "area",
+      "reference_pixel": [
+        320,
+        888
+      ],
+      "precision": "region",
+      "level_range": [
+        25,
+        29
+      ],
+      "parent_id": "west_province",
+      "aliases": [
+        "West Province Area Two",
+        "West Province Area 2"
+      ]
+    },
+    {
+      "id": "west_province_area_three",
+      "name": "West Province (Area Three)",
+      "kind": "area",
+      "reference_pixel": [
+        677,
+        873
+      ],
+      "precision": "region",
+      "level_range": [
+        28,
+        31
+      ],
+      "parent_id": "west_province",
+      "aliases": [
+        "West Province Area Three",
+        "West Province Area 3"
+      ]
+    },
+    {
+      "id": "north_province_area_one",
+      "name": "North Province (Area One)",
+      "kind": "area",
+      "reference_pixel": [
+        1422,
+        568
+      ],
+      "precision": "region",
+      "level_range": [
+        48,
+        52
+      ],
+      "parent_id": "north_province",
+      "aliases": [
+        "North Province Area One",
+        "North Province Area 1"
+      ]
+    },
+    {
+      "id": "north_province_area_two",
+      "name": "North Province (Area Two)",
+      "kind": "area",
+      "reference_pixel": [
+        1630,
+        827
+      ],
+      "precision": "region",
+      "level_range": [
+        48,
+        55
+      ],
+      "parent_id": "north_province",
+      "aliases": [
+        "North Province Area Two",
+        "North Province Area 2"
+      ]
+    },
+    {
+      "id": "north_province_area_three",
+      "name": "North Province (Area Three)",
+      "kind": "area",
+      "reference_pixel": [
+        873,
+        295
+      ],
+      "precision": "region",
+      "level_range": [
+        45,
+        50
+      ],
+      "parent_id": "north_province",
+      "aliases": [
+        "North Province Area Three",
+        "North Province Area 3"
+      ]
+    },
+    {
+      "id": "asado_desert",
+      "name": "Asado Desert",
+      "kind": "area",
+      "reference_pixel": [
+        371,
+        1035
+      ],
+      "precision": "region",
+      "level_range": [
+        20,
+        26
+      ],
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "casseroya_lake",
+      "name": "Casseroya Lake",
+      "kind": "area",
+      "reference_pixel": [
+        477,
+        626
+      ],
+      "precision": "region",
+      "level_range": [
+        49,
+        55
+      ],
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "dalizapa_passage",
+      "name": "Dalizapa Passage",
+      "kind": "area",
+      "reference_pixel": [
+        913,
+        855
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "glaseado_mountain",
+      "name": "Glaseado Mountain",
+      "kind": "area",
+      "reference_pixel": [
+        1232,
+        635
+      ],
+      "precision": "region",
+      "level_range": [
+        36,
+        50
+      ],
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "socarrat_trail",
+      "name": "Socarrat Trail",
+      "kind": "area",
+      "reference_pixel": [
+        451,
+        343
+      ],
+      "precision": "region",
+      "level_range": [
+        54,
+        65
+      ],
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "tagtree_thicket",
+      "name": "Tagtree Thicket",
+      "kind": "area",
+      "reference_pixel": [
+        1264,
+        844
+      ],
+      "precision": "region",
+      "level_range": [
+        25,
+        32
+      ],
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "poco_path",
+      "name": "Poco Path",
+      "kind": "area",
+      "reference_pixel": [
+        935,
+        1829
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "area_zero",
+      "name": "Area Zero",
+      "kind": "area",
+      "reference_pixel": [
+        941,
+        1180
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [
+        "The Great Crater of Paldea",
+        "Great Crater of Paldea"
+      ],
+      "note": "Crater reference only; not a verified entrance or pickup point."
+    },
+    {
+      "id": "cabo_poco",
+      "name": "Cabo Poco",
+      "kind": "town",
+      "reference_pixel": [
+        935,
+        1852
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "los_platos",
+      "name": "Los Platos",
+      "kind": "town",
+      "reference_pixel": [
+        940,
+        1696
+      ],
+      "precision": "landmark",
+      "level_range": [
+        3,
+        8
+      ],
+      "parent_id": "south_province_area_one",
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "mesagoza",
+      "name": "Mesagoza",
+      "kind": "town",
+      "reference_pixel": [
+        935,
+        1514
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "cortondo",
+      "name": "Cortondo",
+      "kind": "town",
+      "reference_pixel": [
+        561,
+        1497
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "south_province_area_two",
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "artazon",
+      "name": "Artazon",
+      "kind": "town",
+      "reference_pixel": [
+        1454,
+        1451
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "levincia",
+      "name": "Levincia",
+      "kind": "town",
+      "reference_pixel": [
+        1596,
+        1122
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "cascarrafa",
+      "name": "Cascarrafa",
+      "kind": "town",
+      "reference_pixel": [
+        586,
+        1041
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "porto_marinada",
+      "name": "Porto Marinada",
+      "kind": "town",
+      "reference_pixel": [
+        192,
+        964
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "west_province_area_two",
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "medali",
+      "name": "Medali",
+      "kind": "town",
+      "reference_pixel": [
+        779,
+        891
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "west_province_area_three",
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "zapapico",
+      "name": "Zapapico",
+      "kind": "town",
+      "reference_pixel": [
+        1221,
+        1060
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "montenevera",
+      "name": "Montenevera",
+      "kind": "town",
+      "reference_pixel": [
+        1065,
+        572
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "glaseado_mountain",
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "alfornada",
+      "name": "Alfornada",
+      "kind": "town",
+      "reference_pixel": [
+        335,
+        1734
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "south_province_area_six",
+      "aliases": [],
+      "note": "Town-level reference for shop and service locations."
+    },
+    {
+      "id": "academy",
+      "name": "Naranja / Uva Academy",
+      "kind": "site",
+      "reference_pixel": [
+        933,
+        1404
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "mesagoza",
+      "aliases": [
+        "Naranja Academy",
+        "Uva Academy",
+        "Naranja/Uva Academy",
+        "Academy"
+      ]
+    },
+    {
+      "id": "pokemon_league",
+      "name": "Pokémon League",
+      "kind": "site",
+      "reference_pixel": [
+        755,
+        1303
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [
+        "Pokemon League",
+        "pokémon_league"
+      ],
+      "note": "Existing trainer-pin cluster on the supplied map; not an exact entrance."
+    },
+    {
+      "id": "glaseado_gym",
+      "name": "Glaseado Gym",
+      "kind": "site",
+      "reference_pixel": [
+        1101,
+        687
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "glaseado_mountain",
+      "aliases": [
+        "Glaseado"
+      ],
+      "note": "Existing Gym pin, separate from the mountain region."
+    },
+    {
+      "id": "inlet_grotto",
+      "name": "Inlet Grotto",
+      "kind": "site",
+      "reference_pixel": [
+        992,
+        1814
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Map label reference, not an entrance coordinate."
+    },
+    {
+      "id": "alfornada_cavern",
+      "name": "Alfornada Cavern",
+      "kind": "site",
+      "reference_pixel": [
+        372,
+        1569
+      ],
+      "precision": "landmark",
+      "level_range": null,
+      "parent_id": "south_province_area_six",
+      "aliases": [],
+      "note": "Entrance indicated by user on the zoomed map (screenshot aligned to the 1960 × 1960 reference; approximate entrance anchor).",
+      "source_url": "https://bulbapedia.bulbagarden.net/wiki/Alfornada_Cavern"
+    },
+    {
+      "id": "paldea_watchtowers",
+      "name": "Paldea Watchtowers",
+      "kind": "group",
+      "reference_pixel": null,
+      "precision": "unlocated",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Multiple possible sites; no single verified location."
+    },
+    {
+      "id": "east_paldean_sea",
+      "name": "East Paldean Sea",
+      "kind": "sea",
+      "reference_pixel": [
+        1865,
+        1468
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Sea label is a broad reference, not a verified encounter spot."
+    },
+    {
+      "id": "south_paldean_sea",
+      "name": "South Paldean Sea",
+      "kind": "sea",
+      "reference_pixel": [
+        963,
+        1929
+      ],
+      "precision": "region",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "Sea label is a broad reference, not a verified encounter spot."
+    },
+    {
+      "id": "west_paldean_sea",
+      "name": "West Paldean Sea",
+      "kind": "sea",
+      "reference_pixel": null,
+      "precision": "unlocated",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "No corresponding label on the supplied map; location anchor awaits verification.",
+      "source_url": "https://bulbapedia.bulbagarden.net/wiki/West_Paldean_Sea"
+    },
+    {
+      "id": "north_paldean_sea",
+      "name": "North Paldean Sea",
+      "kind": "sea",
+      "reference_pixel": null,
+      "precision": "unlocated",
+      "level_range": null,
+      "parent_id": null,
+      "aliases": [],
+      "note": "No corresponding label on the supplied map; location anchor awaits verification.",
+      "source_url": "https://bulbapedia.bulbagarden.net/wiki/West_Paldean_Sea"
+    }
+  ]
+}

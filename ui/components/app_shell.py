@@ -284,6 +284,16 @@ class AppShell:
             self._scroll_pixels >= self._return_to_top_threshold
         )
 
+    @property
+    def scroll_position(self) -> float:
+        """Current offset of the shell-owned scroll viewport."""
+        return self._scroll_pixels
+
+    async def restore_paldea_map_scroll(self, offset: float) -> None:
+        """Restore the Journey position after a wheel event over the embedded map."""
+        if self.game in ("Scarlet", "Violet") and self.active_view == "my_journey":
+            await self.scroll_host.scroll_to(offset=offset, duration=0)
+
     async def scroll_to(
         self,
         *,

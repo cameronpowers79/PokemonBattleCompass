@@ -734,7 +734,10 @@ async def main(page: ft.Page) -> None:
 
             def build_gen9_journey():
                 from ui.views.gen9_journey_view import build_paldea_journey
-                return build_paldea_journey(page, app_state, [
+                from ui.components.paldea_map import paldea_map_view
+                from engine.paldea_readiness import Progress
+                map_view = paldea_map_view(page, app_state=app_state)
+                badges = build_paldea_journey(page, app_state, [
                     ft.Row([
                         ft.Button(content="Export Journey", icon=ft.Icons.DOWNLOAD_OUTLINED,
                                   bgcolor="#73508A", color="#FFFFFF", on_click=tracker._export_journey),
@@ -744,7 +747,10 @@ async def main(page: ft.Page) -> None:
                                   bgcolor="#4DA56A", color="#FFFFFF", on_click=lambda e: start_new_journey_from_app()),
                     ], wrap=True, spacing=12),
                     tracker.journey_status,
-                ])
+                ], on_progress_changed=lambda: map_view.update_progress(Progress.from_state(app_state)))
+                map_panel = map_view.card()
+                return ft.Column([badges, map_panel], spacing=16,
+                                 horizontal_alignment=ft.CrossAxisAlignment.CENTER)
 
             def persist_tracker_view(name: str):
                 page.run_task(app_state.save_active_view, name)

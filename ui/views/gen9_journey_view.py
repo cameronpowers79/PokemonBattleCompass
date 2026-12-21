@@ -109,7 +109,7 @@ GROUP_PADDING = 8
 WIDE_TRACKER = 1040
 
 
-def build_paldea_journey(page, app_state, actions):
+def build_paldea_journey(page, app_state, actions, *, on_progress_changed=None):
     ride = "Koraidon" if app_state.game == "Scarlet" else "Miraidon"
     paths = (
         ("Victory Road", GYMS, PRIMARY_BLUE_LIGHT),
@@ -151,6 +151,8 @@ def build_paldea_journey(page, app_state, actions):
     async def finish(event):
         nonlocal busy
         refresh()
+        if on_progress_changed is not None:
+            on_progress_changed()
         busy = False
         page.update()
 
