@@ -1107,11 +1107,9 @@ class AppState:
     def _sync_sv_planner_owned(self, journey: dict) -> None:
         if self.game not in ("Scarlet", "Violet"):
             return
-        from engine.data_loader import load_json
-        from engine.game_support import matches_game, resolve_game_record
-        from engine.paldea_planning import owned_objectives
+        from engine.paldea_planning import owned_objectives, sv_planner_catalog
         state = deepcopy(journey.get("my_journey") or {})
-        catalog = [resolve_game_record(r, self.game) for r in load_json("journey_pokemon") if matches_game(r, self.game)]
+        catalog = sv_planner_catalog(self.game)
         state["pokemon_objectives"] = owned_objectives(catalog, state, [*journey.get("team", []), *journey.get("box", [])])
         journey["my_journey"] = state
 
@@ -2642,10 +2640,9 @@ class AppState:
 
 
         if self.game in ("Scarlet", "Violet"):
-            from engine.paldea_planning import item_requirements
-            from engine.game_support import resolve_game_record
+            from engine.paldea_planning import item_requirements, sv_planner_catalog
             derived_requirements = item_requirements(
-                [resolve_game_record(r, self.game) for r in journey_pokemon if isinstance(r, dict) and matches_game(r, self.game)],
+                sv_planner_catalog(self.game, journey_pokemon),
                 list(catalog_by_id.values()), self.my_journey_data,
             )
 

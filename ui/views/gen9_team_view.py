@@ -750,14 +750,12 @@ class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs)
         return ft.Row(controls, spacing=9, vertical_alignment=ft.CrossAxisAlignment.CENTER)
 
     def _journey_checklist_contains_item(self, item_id):
-        from engine.paldea_planning import item_requirements
-        from engine.data_loader import load_json
-        from engine.game_support import matches_game, resolve_game_record
+        from engine.paldea_planning import item_requirements, sv_planner_catalog
         state = self.app_state.my_journey_data
         if any(r.get("id") == item_id for r in state.get("item_objectives", [])):
             return True
         game = self.app_state.game
-        catalog = [resolve_game_record(r, game) for r in load_json("journey_pokemon") if matches_game(r, game)]
+        catalog = sv_planner_catalog(game)
         return item_id in item_requirements(catalog, list(self.journey_item_by_name.values()), state)
 
     def _add_recommended_item_to_checklist(self, event, item_name):

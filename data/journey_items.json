@@ -12708,8 +12708,8 @@
         "location_detail": "Search: south, on island in pond. Regional reference, not exact coordinates.",
         "source_url": "https://pokemondb.net/scarlet-violet/tms/149",
         "required_gym_badges": 0,
-        "traversal_verified": false,
-        "required_traversal": [],
+        "traversal_verified": true,
+        "required_traversal": ["swim"],
         "id": "tm065_air_slash_sv_1"
       },
       {
@@ -15120,8 +15120,8 @@
         "location_detail": "Search: southeast, on island. Regional reference, not exact coordinates.",
         "source_url": "https://pokemondb.net/scarlet-violet/tms/149",
         "required_gym_badges": 0,
-        "traversal_verified": false,
-        "required_traversal": [],
+        "traversal_verified": true,
+        "required_traversal": ["swim"],
         "id": "tm123_surf_sv_2"
       }
     ],

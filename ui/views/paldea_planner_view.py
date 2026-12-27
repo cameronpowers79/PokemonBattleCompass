@@ -6,7 +6,8 @@ import flet as ft
 
 from engine.paldea_objectives import ObjectiveCatalog, _requirements, serebii_locations_url
 from engine.paldea_readiness import Progress, access_status
-from engine.paldea_planning import item_requirements, owned_objectives, planned_record, family_path
+from engine.paldea_planning import (item_requirements, owned_objectives, planned_record, family_path,
+                                   TRANSFER_LOCATION, TRANSFER_NOTE)
 from engine.pokemon_identity import normalized_display_name
 from engine.gen9_identity import resolve_sv_candidates
 from ui.components.paldea_map import PaldeaMap
@@ -21,7 +22,8 @@ from ui.theme import TEXT_SECONDARY, TEXT_PRIMARY, WARNING, TEXT_MUTED, PRIMARY_
 class PaldeaJourneyView(MyJourneyView):
     def __init__(self, *args, journey_status=None, **kwargs):
         super().__init__(*args, **kwargs)
-        self.catalog = ObjectiveCatalog(self.app_state.game, self.pokemon_catalog, self.items)
+        self.catalog = ObjectiveCatalog(self.app_state.game,
+                                        [r for r in self.pokemon_catalog if not r.get("transfer_only")], self.items)
         self.map_view = None
         self.map_card = None
         self.journey_status = journey_status
@@ -57,6 +59,9 @@ class PaldeaJourneyView(MyJourneyView):
 
     def _pending_objectives(self):
         state = self._planner_state()
+        transfer_ids = {r["id"] for r in self.pokemon_catalog if r.get("transfer_only")}
+        state["planned_pokemon_ids"] = [pid for pid in state["planned_pokemon_ids"]
+                                        if self._catalog_id(pid) not in transfer_ids]
         state["pokemon_objectives"] = [{"id": pid, "obtained": True} for pid, got in self.pokemon_obtained.items() if got]
         state["item_objectives"] = [
             {**r, "quantity_required": self._required_item_quantity(r["id"])}
@@ -220,6 +225,8 @@ class PaldeaJourneyView(MyJourneyView):
     def _pokemon_status(self, pokemon):
         if self.pokemon_obtained.get(pokemon["id"]):
             return "obtained"
+        if pokemon.get("transfer_only"):
+            return "transfer"
         sources = self._pokemon_acquisitions(pokemon)
         if sources and sources[0].get("method") == "starter_choice":
             return "available" if str(pokemon["acquire_as"]).casefold() == str(self.app_state.starter).casefold() else "unavailable"
@@ -227,6 +234,8 @@ class PaldeaJourneyView(MyJourneyView):
 
     @staticmethod
     def _status_icon(status, tooltip=None):
+        if status == "transfer":
+            return ft.Icon(ft.Icons.SWAP_HORIZ_ROUNDED, color=PRIMARY_BLUE, size=22, tooltip=TRANSFER_LOCATION)
         if status == "unverified":
             return ft.Icon(ft.Icons.HELP_OUTLINE_ROUNDED, color=WARNING, size=22, tooltip=tooltip or "Access unverified")
         return MyJourneyView._status_icon(status, tooltip)
@@ -254,17 +263,57 @@ class PaldeaJourneyView(MyJourneyView):
                     return sprite
         return super()._marker_asset_for_record(record)
 
+    async def _add_planned_pokemon(self, pokemon_id, selected_form=None, selected_gender=None):
+        previous_count = len(self.planned_pokemon_ids)
+        await super()._add_planned_pokemon(pokemon_id, selected_form, selected_gender)
+        row = next((r for r in self.pokemon_catalog if r["id"] == pokemon_id), None)
+        if row and row.get("transfer_only") and len(self.planned_pokemon_ids) > previous_count:
+            self.page.show_dialog(ft.AlertDialog(
+                title=ft.Text(f"{row['pokemon']} — Trade / HOME"),
+                content=ft.Text(f"{row['pokemon']} is not available through a modeled base-game Paldea encounter. "
+                                "You can obtain it via trade or Pokémon HOME; DLC encounters are not tracked. "
+                                "It has been added to your Team Planner, but will not have a capture marker."),
+                actions=[ft.TextButton("Got it", on_click=lambda e: self.page.pop_dialog())],
+            ))
+
+    def _build_pokemon_obtained_action(self, pokemon, status):
+        control = super()._build_pokemon_obtained_action(pokemon, status)
+        if pokemon.get("transfer_only") and isinstance(control, ft.Checkbox):
+            control.tooltip = "I've obtained this Pokémon!"
+        return control
+
+    def _show_pokemon_acquired_prompt(self, pokemon):
+        if not pokemon.get("transfer_only"):
+            return super()._show_pokemon_acquired_prompt(pokemon)
+        def add(e):
+            self.page.pop_dialog()
+            if self.on_go_to_my_team:
+                self.on_go_to_my_team(self._my_team_pokemon_name(pokemon["pokemon"]))
+        actions = [ft.TextButton("Not yet", on_click=lambda e: self.page.pop_dialog())]
+        if self.on_go_to_my_team:
+            actions.append(ft.Button("Add in My Team", on_click=add))
+        self.page.show_dialog(ft.AlertDialog(
+            title=ft.Text(f"Obtained {pokemon['pokemon']}?"),
+            content=ft.Text("Saving the Pokémon in your party or My Box will complete this objective."),
+            actions=actions))
+
     def _pokemon_acquisition_text(self, pokemon):
+        if pokemon.get("transfer_only"):
+            return TRANSFER_LOCATION
         name = self._my_team_pokemon_name(pokemon.get("acquire_as") or pokemon["pokemon"])
         if pokemon.get("primary_acquisition", {}).get("method") == "starter_choice":
             return f"Choose {name} as starter"
         return f"Catch {name}"
 
     def _pokemon_more_locations_control(self, pokemon):
+        if pokemon.get("transfer_only"):
+            return ft.Text("No base-game location", size=12, color=TEXT_MUTED)
         return ft.TextButton("View locations", url=serebii_locations_url(pokemon.get("acquire_as") or pokemon["pokemon"]),
                              icon=ft.Icons.OPEN_IN_NEW_ROUNDED)
 
     def _pokemon_encounter_options_control(self, pokemon):
+        if pokemon.get("transfer_only"):
+            return ft.Text(TRANSFER_NOTE, size=12, color=TEXT_SECONDARY)
         controls = []
         for source in self._pokemon_acquisitions(pokemon)[:2]:
             desc = source.get("location", "Location unverified")

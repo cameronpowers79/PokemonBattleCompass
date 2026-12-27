@@ -1,9 +1,70 @@
 """Paldea-only planner derivations. Reference records are never rewritten."""
 from collections import Counter
 from copy import deepcopy
+from functools import lru_cache
 import unicodedata
 
 from engine.gen9_identity import resolve_sv_candidates
+from engine.data_loader import load_json
+from engine.game_support import matches_game, resolve_game_record
+
+
+TRANSFER_LOCATION = "Trade or Pokémon HOME"
+TRANSFER_NOTE = ("No base-game Paldea acquisition is modeled. Obtain through trade "
+                 "or Pokémon HOME; DLC encounters are outside the Compass's current scope.")
+
+
+@lru_cache(maxsize=1)
+def _transfer_references():
+    """Use only certified SV-compatible identities, not arbitrary Galar species."""
+    extra = load_json("pokemon_team_extra_sv")["pokemon"]
+    battle = load_json("pokemon_battle_extra_sv")["learnsets"]["pokemon"]
+    return extra, frozenset(battle)
+
+
+def sv_planner_catalog(game, rows=None):
+    """Base-game acquisition records plus compatible Galar transfer targets.
+
+    Synthesized rows carry no Galar locations, evolution requirements or move data.
+    IDs reuse the existing Galar target ID when it does not collide with an SV row.
+    """
+    if game not in ("Scarlet", "Violet"):
+        raise ValueError("SV planner catalog requires Scarlet or Violet")
+    rows = load_json("journey_pokemon") if rows is None else rows
+    native = [resolve_game_record(row, game) for row in rows if matches_game(row, game)]
+    occupied = {row["id"] for row in native}
+    native_ids = {identity for row in native for name in row.get("types", {})
+                  for identity in resolve_sv_candidates(name)}
+    extra, supported = _transfer_references()
+    transfers = []
+    for row in rows:
+        if not any(matches_game(row, g) for g in ("Sword", "Shield")) or row["id"] in occupied:
+            continue
+        target = row["pokemon"]
+        # In the legacy Galar catalog, an unqualified regional default may
+        # refer to Galarian Weezing, etc. Match its actual natural types.
+        old_types = row.get("types", {}).get(target) or row.get("types", {}).get("Galarian " + target)
+        for name in (target, "Galarian " + target):
+            profile = extra.get(name)
+            if not profile or profile["types"] != old_types:
+                continue
+            ids = set(resolve_sv_candidates(name))
+            if not ids or not ids <= supported or ids & native_ids:
+                continue
+            transfers.append({
+                "id": row["id"], "pokemon": name, "acquire_as": name,
+                "marker_pokemon": name, "marker_asset": row.get("marker_asset", ""),
+                "Game": [game], "transfer_only": True, "required_badge": 0,
+                "types": {name: list(profile["types"])},
+                "primary_acquisition": {"method": "trade_or_home", "location": TRANSFER_LOCATION,
+                                        "map_locations": [], "encounters": [], "availability_note": TRANSFER_NOTE},
+                "alternate_acquisitions": [], "evolution_steps": [], "required_items": [],
+                "evolution_summary": "Transfer the planned Pokémon",
+            })
+            occupied.add(row["id"])
+            native_ids.update(ids)
+            break
+    return native + transfers
 
 
 def _name(value):

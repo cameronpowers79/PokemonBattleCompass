@@ -230,8 +230,12 @@ class MyJourneyView:
             DATA_DIR / "journey_pokemon.json"
         )
         from engine.game_support import matches_game, resolve_game_record
-        self.pokemon_catalog = [resolve_game_record(row, app_state.game) for row in self.pokemon_catalog
-                                if matches_game(row, app_state.game)]
+        if app_state.game in ("Scarlet", "Violet"):
+            from engine.paldea_planning import sv_planner_catalog
+            self.pokemon_catalog = sv_planner_catalog(app_state.game, self.pokemon_catalog)
+        else:
+            self.pokemon_catalog = [resolve_game_record(row, app_state.game) for row in self.pokemon_catalog
+                                    if matches_game(row, app_state.game)]
         self.planned_pokemon_ids = self._load_planned_pokemon_ids()
         self.planned_pokemon_forms = self._load_planned_pokemon_forms()
         self.planned_moves = self._load_planned_moves()
