@@ -74,9 +74,11 @@ STARTER_DEFAULTS = {
         "Move1": "Pound",
         "Move2": "Growl",
     },
-    "Sprigatito": {"Type1": "Grass", "Ability": "Overgrow", "Move1": "Scratch", "Move2": "Tail Whip"},
-    "Fuecoco": {"Type1": "Fire", "Ability": "Blaze", "Move1": "Tackle", "Move2": "Leer"},
-    "Quaxly": {"Type1": "Water", "Ability": "Torrent", "Move1": "Pound", "Move2": "Growl"},
+    # Cabo Poco gift movesets (not inferred from general level-up learnsets).
+    # https://www.serebii.net/scarletviolet/giftpokemon.shtml
+    "Sprigatito": {"Type1": "Grass", "Ability": "Overgrow", "Move1": "Scratch", "Move2": "Tail Whip", "Move3": "Leafage"},
+    "Fuecoco": {"Type1": "Fire", "Ability": "Blaze", "Move1": "Tackle", "Move2": "Leer", "Move3": "Ember"},
+    "Quaxly": {"Type1": "Water", "Ability": "Torrent", "Move1": "Pound", "Move2": "Growl", "Move3": "Water Gun"},
 }
 
 

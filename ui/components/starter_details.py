@@ -261,14 +261,8 @@ class StarterDetails(ft.Container):
         move_cards = cast(
             list[ft.Control],
             [
-                self._build_move_card(
-                    self.starter_defaults["Move1"]
-                ),
-                self._build_move_card(
-                    self.starter_defaults["Move2"]
-                ),
-                self._build_move_card(None),
-                self._build_move_card(None),
+                self._build_move_card(self.starter_defaults.get(f"Move{slot}"))
+                for slot in range(1, 5)
             ],
         )
 
@@ -735,10 +729,8 @@ class StarterDetails(ft.Container):
             "Type2": None,
             "Level": 5,
             **stats,
-            "Move1": self.starter_defaults["Move1"],
-            "Move2": self.starter_defaults["Move2"],
-            "Move3": None,
-            "Move4": None,
+            **{f"Move{slot}": self.starter_defaults.get(f"Move{slot}")
+               for slot in range(1, 5)},
             "Ability": self.starter_defaults["Ability"],
             "Held Item": None,
             **({"TeraType": self.starter_defaults["Type1"]}

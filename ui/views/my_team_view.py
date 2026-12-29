@@ -20,6 +20,8 @@ from ui.pokemon_display import pokemon_display_name
 from ui.components.party_box_actions import PartyBoxActions
 from ui.components.item_recommendation_dialogs import ItemRecommendationDialogs
 from ui.components.evolution_dialogs import EvolutionDialogs
+from ui.components.next_milestone import next_milestone
+from engine.next_milestone import swsh_evolution_levels
 from ui.components.box_tiles import box_tiles, saved_member_location
 from ui.diagnostics import log_event
 from ui.storage.journey_storage import (
@@ -2862,6 +2864,14 @@ class MyTeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs):
                                     ),
                                     self._build_evolution_summary(
                                         pokemon
+                                    ),
+                                    next_milestone(
+                                        pokemon, self.learnsets,
+                                        swsh_evolution_levels(
+                                            pokemon, self.evolutions,
+                                            self._evolution_steps_for(pokemon.get("Pokemon")),
+                                        ),
+                                        game=self.app_state.game,
                                     ),
                                 ],
                             ),

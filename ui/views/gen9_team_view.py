@@ -31,6 +31,8 @@ from ui.components.team_coverage_panel import team_coverage_panel
 from ui.components.party_box_actions import PartyBoxActions
 from ui.components.item_recommendation_dialogs import ItemRecommendationDialogs
 from ui.components.evolution_dialogs import EvolutionDialogs
+from ui.components.next_milestone import next_milestone
+from engine.next_milestone import sv_evolution_levels
 from ui.components.box_tiles import box_tiles, saved_member_location
 from engine.team_coverage import team_coverage
 from engine.mechanics import get_effective_move_type
@@ -977,6 +979,12 @@ class Gen9TeamView(PartyBoxActions, ItemRecommendationDialogs, EvolutionDialogs)
                 ft.Text(f'Lv. {row.get("Level") or "—"}', size=18,
                         color=TEXT_SECONDARY),
                 self._evolution_summary(row),
+                next_milestone(
+                    row, self.learnsets,
+                    sv_evolution_levels(row, evolution_steps(
+                        self.evolution_families, row.get('Pokemon'), row.get('Gender'))[1]),
+                    game=self.app_state.game,
+                ),
             ], spacing=10, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
                 col={'xs': 12, 'sm': 8}, alignment=ft.Alignment.CENTER),
         ], columns=12, spacing=16, run_spacing=12,
