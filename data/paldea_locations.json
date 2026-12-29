@@ -74,7 +74,10 @@
         1752
       ],
       "precision": "region",
-      "level_range": null,
+      "level_range": [
+        3,
+        8
+      ],
       "parent_id": "south_province",
       "aliases": [
         "South Province Area One",

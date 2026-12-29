@@ -94,7 +94,15 @@ class PaldeaItemTests(unittest.TestCase):
         self.assertEqual(assess(dragon,Progress(frozenset({"lurking_steel"}))).access,"available")
         earth = self.violet.preview_item("tm133_earth_power").markers[0]
         self.assertEqual(earth.location_id,"asado_desert")
-        self.assertFalse(earth.requirements.traversal_verified)
+        # Playtest edits are authoritative. Do not require the original unverified
+        # value; assert that the actual source requirements are passed through.
+        source = next(s for s in self.violet.items["tm133_earth_power"]["sources"]
+                      if "asado_desert" in s.get("map_locations", []))
+        self.assertEqual(earth.requirements.traversal_verified, source.get("traversal_verified") is True)
+        self.assertEqual(earth.requirements.traversal, tuple(source.get("required_traversal", ())))
+        if earth.requirements.traversal_verified and "climb" in earth.requirements.traversal:
+            self.assertEqual(assess(earth, Progress()).access, "unavailable")
+            self.assertEqual(assess(earth, Progress(frozenset({"false_dragon"}))).access, "available")
 
     def test_versions_and_pending_items(self):
         self.assertIsNone(self.violet.preview_item("auspicious_armor"))
@@ -116,25 +124,23 @@ class PaldeaItemTests(unittest.TestCase):
             self.assertEqual(assess(marker,Progress(gym_badges=4)).access,"unavailable")
             self.assertEqual(assess(marker,Progress(gym_badges=5)).access,"available")
 
-    def test_preview_dropdown_and_story_overlap(self):
+    def test_item_marker_and_story_overlap(self):
         import flet as ft
         from ui.components.paldea_map import PaldeaMap
         async def run():
             page=Mock(width=1100,height=900)
-            view=PaldeaMap(page,catalog=self.violet,progress=Progress())
+            item=self.violet.preview_item("tm021_pounce")
+            view=PaldeaMap(page,catalog=self.violet,previews=(item,),progress=Progress())
             with patch.object(ft.InteractiveViewer,"_invoke_method",new_callable=AsyncMock):
                 await view._size_changed(SimpleNamespace(width=600,height=600))
-                self.assertIn("item:tm021_pounce",{o.key for o in view.preview_dropdown.options})
-                view.preview_dropdown.value="item:tm021_pounce"
-                await view._preview(SimpleNamespace(control=view.preview_dropdown))
-                self.assertEqual(set(view.previews),{"preview:item:tm021_pounce"})
-                control=view.markers[view.selected_point]
+                self.assertNotIn("item:tm021_pounce",{o.key for o in view.material_dropdown.options})
+                control=view.markers[item.markers[0].point]
                 spot=view.story_hotspots["cortondo"]
                 self.assertTrue(control.left >= spot.left+spot.width or control.left+control.width <= spot.left)
                 await control.on_click(None)
-                dialog=page.show_dialog.call_args.args[0]
-                self.assertEqual(dialog.title.value,"Map objectives")
-                self.assertIn("Location reference",[getattr(c,"content",None) for c in dialog.content.content.controls[0].controls])
+                dialog=view.detail_layer.controls[1].content
+                self.assertEqual(dialog.content.controls[0].value,"Map objectives")
+                self.assertIn("Location reference",[getattr(c,"content",None) for c in dialog.content.controls[1].controls[0].controls])
         asyncio.run(run())
 
     def test_item_sprite_catalog_and_resolution(self):
@@ -182,8 +188,8 @@ class PaldeaItemTests(unittest.TestCase):
                 control=view.markers[point]
                 self.assertTrue(any(getattr(c.content,"value",None)=="+1" for c in control.content.controls))
                 await control.on_click(None)
-                dialog=page.show_dialog.call_args.args[0]
-                texts=[getattr(c,"value","") for row in dialog.content.content.controls for c in row.controls]
+                dialog=view.detail_layer.controls[1].content
+                texts=[getattr(c,"value","") for row in dialog.content.controls[1].controls for c in row.controls]
                 self.assertEqual(sum("Current Badges: 4" in t for t in texts),2)
                 self.assertEqual(sum("not a pickup location" in t for t in texts),2)
                 view.update_progress(Progress(gym_badges=5))
@@ -194,8 +200,8 @@ class PaldeaItemTests(unittest.TestCase):
                 self.assertEqual({c.content.controls[0].content.src for c in controls},
                                  {p.markers[0].asset for p in previews})
                 await controls[0].on_click(None)
-                dialog=page.show_dialog.call_args.args[0]
-                texts=[getattr(c,"value","") for c in dialog.content.content.controls[0].controls]
+                dialog=view.detail_layer.controls[1].content
+                texts=[getattr(c,"value","") for c in dialog.content.controls[1].controls[0].controls]
                 self.assertTrue(any("Current Badges: 5" in t for t in texts))
                 await view._reset(None)
                 self.assertEqual(len(view.visible_marker_controls),1)

@@ -122,7 +122,7 @@ def _requirements(row, source, kind):
     )
 
 
-def _objective(key: str, row: dict, kind: str, *, preview=False) -> MapObjective:
+def _objective(key: str, row: dict, kind: str, *, preview=False, limit_pokemon=True) -> MapObjective:
     registry = paldea_locations()
     title = str(row.get("pokemon" if kind == "pokemon" else "name", key))
     target = str(row.get("acquire_as") or title) if kind == "pokemon" else title
@@ -170,7 +170,7 @@ def _objective(key: str, row: dict, kind: str, *, preview=False) -> MapObjective
                 markers.append(entry)
     if not markers and not missing:
         missing.append("Location unverified")
-    if kind == "pokemon":
+    if kind == "pokemon" and limit_pokemon:
         markers = _preferred_pokemon_markers(markers)
     return MapObjective(key, title, kind, tuple(markers), tuple(dict.fromkeys(missing)), preview, locations_url)
 
@@ -236,19 +236,26 @@ class ObjectiveCatalog:
         return tuple(objectives)
 
 
-FILTERS = {"all": "Everything", "pokemon": "Pokémon", "items": "Items", "highlighted": "Highlighted Marker Only"}
+FILTERS = {"all": "Everything", "pokemon": "Pokémon", "items": "Items",
+           "current": "Current Objectives Only", "highlighted": "Highlighted Marker Only",
+           "materials": "Material Locator Only"}
 
 
 def filter_objectives(objectives: Iterable[MapObjective], filter_id: str,
-                      selected_ids: frozenset[str] = frozenset()) -> tuple[MapObjective, ...]:
+                      selected_ids: frozenset[str] = frozenset(), *,
+                      current_ids: frozenset[str] = frozenset()) -> tuple[MapObjective, ...]:
     if filter_id == "all":
         return tuple(objectives)
     if filter_id == "pokemon":
         return tuple(o for o in objectives if o.kind == "pokemon")
     if filter_id == "items":
         return tuple(o for o in objectives if o.kind == "item")
+    if filter_id == "current":
+        return tuple(o for o in objectives if o.id in current_ids and not o.preview)
     if filter_id == "highlighted":
         return tuple(o for o in objectives if o.id in selected_ids)
+    if filter_id == "materials":
+        return tuple(o for o in objectives if o.kind == "material")
     raise ValueError(f"Unknown Paldea objective filter: {filter_id}")
 
 

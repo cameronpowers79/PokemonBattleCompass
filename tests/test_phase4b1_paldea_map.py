@@ -31,7 +31,7 @@ def test_square_scene_and_marker_geometry():
     asyncio.run(exercise())
 
 
-def test_preview_zoom_reset_and_resize(monkeypatch):
+def test_material_zoom_reset_and_resize(monkeypatch):
     async def exercise():
         invoke = AsyncMock()
         monkeypatch.setattr(ft.InteractiveViewer, "_invoke_method", invoke)
@@ -39,11 +39,15 @@ def test_preview_zoom_reset_and_resize(monkeypatch):
         view = PaldeaMap(page, catalog=ObjectiveCatalog("Violet"))
         await view._size_changed(SimpleNamespace(width=600, height=600))
         invoke.assert_not_awaited()
-        view.preview_dropdown.value = "glimmora"
-        await view._preview(SimpleNamespace(control=view.preview_dropdown))
-        point = view.selected_point
+        view.material_dropdown.value = "glimmora"
+        await view._select_material(SimpleNamespace(control=view.material_dropdown))
+        invoke.assert_not_awaited()
+        point = view.material_objective.markers[0].point
         assert point in view.markers
-        assert view.selected_ids == frozenset({"preview:glimmora"})
+        await view._marker_click_handler(point)(None)
+        assert view.selected_ids == frozenset({"material:glimmet"})
+        await view._close_map_details(None)
+        await view._zoom(SimpleNamespace(control=SimpleNamespace(data=4)))
 
         def check_focus(scale, side):
             calls = invoke.await_args_list[-3:]
@@ -58,13 +62,13 @@ def test_preview_zoom_reset_and_resize(monkeypatch):
         await view._zoom(SimpleNamespace(control=SimpleNamespace(data=6)))
         check_focus(6, 600)
         await view._size_changed(SimpleNamespace(width=450, height=450))
-        check_focus(4, 450)
+        check_focus(6, 450)
         await view._reset(None)
         assert view.selected_point is None and not view.selected_ids
         assert view.zoom_slider.value == 1
         assert invoke.await_args.args[0] == "reset"
         assert len(view.markers) == 2  # Reset changes the camera, not objectives.
-        await view._clear_previews(None)
+        await view._clear_material(None)
         assert not view.markers
 
     asyncio.run(exercise())

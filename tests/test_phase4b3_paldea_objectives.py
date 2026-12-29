@@ -124,11 +124,9 @@ def test_preview_group_click_filters_and_unmapped(monkeypatch):
                     ("pachirisu_sv","Pachirisu","Pachirisu","south_province","South Province"),
                     ("gholdengo","Gholdengo","Gimmighoul","paldea_watchtowers","Paldea Watchtowers"))]
         catalog = ObjectiveCatalog("Violet",pokemon_rows=rows)
-        view = PaldeaMap(page, catalog=catalog)
+        view = PaldeaMap(page, catalog=catalog, previews=tuple(
+            catalog.preview(id_) for id_ in ("pawmot", "clodsire", "pachirisu_sv", "gholdengo")))
         await view._size_changed(SimpleNamespace(width=600, height=600))
-        for id_ in ("pawmot", "clodsire", "pachirisu_sv", "gholdengo"):
-            view.preview_dropdown.value = id_
-            await view._preview(SimpleNamespace(control=view.preview_dropdown))
         assert len(view.groups) == 2 and len(view.previews) == 4
         assert view.unmapped_button.visible
         assert view.missing[0].title == "Gholdengo"
@@ -137,9 +135,9 @@ def test_preview_group_click_filters_and_unmapped(monkeypatch):
         assert view.markers[point].content.controls[-1].content.value == "+1"
         await view.markers[point].on_click(None)
         assert view.selected_ids == {"preview:pawmot", "preview:clodsire"}
-        page.show_dialog.assert_called_once()
-        dialog = page.show_dialog.call_args.args[0]
-        assert dialog.content.content.controls[0].controls[-1].url.endswith("/pawmi/locations.shtml") or dialog.content.content.controls[0].controls[-1].url.endswith("/pawmo/locations.shtml")
+        page.show_dialog.assert_not_called()
+        dialog = view.detail_layer.controls[1].content
+        assert dialog.content.controls[1].controls[0].controls[-1].url.endswith("/pawmi/locations.shtml") or dialog.content.controls[1].controls[0].controls[-1].url.endswith("/pawmo/locations.shtml")
         view.zoom_slider.value = 2
         await view._slider_zoom(SimpleNamespace(control=view.zoom_slider))
         assert len(view.visible_marker_controls) == 4  # Shared anchor, two individual sprites, Pachirisu.
@@ -172,6 +170,9 @@ def test_preview_group_click_filters_and_unmapped(monkeypatch):
         view.marker_filter.value = "highlighted"
         await view._filter(SimpleNamespace(control=view.marker_filter))
         assert len(view.groups) == 1 and len(view.groups[point]) == 2
-        await view._clear_previews(None)
+        # Temporary previews are now fixture-only; the generic UI is retired.
+        view.previews.clear()
+        view.filter_id = "all"
+        view._refresh()
         assert not view.previews and not view.markers and view.filter_id == "all"
     asyncio.run(exercise())

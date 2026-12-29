@@ -65,24 +65,24 @@ class StoryMarkerTests(unittest.TestCase):
             self.assertEqual(len(view.visible_marker_controls), 2)
             before = (view.selected_point, view.selected_ids, view.zoom_factor)
             await katy.on_click(None)
-            d = page.show_dialog.call_args.args[0]
-            self.assertEqual(d.title.value, "Cortondo Gym")
-            self.assertIn("Ace Level: 15/66", [getattr(x,"value",None) for x in d.content.content.controls])
-            self.assertEqual(d.content.content.controls[-1].value, "Badge: Not Yet Earned")
+            d = view.detail_layer.controls[1].content
+            self.assertEqual(d.content.controls[0].value, "Cortondo Gym")
+            self.assertIn("Ace Level: 15/66", [getattr(x,"value",None) for x in d.content.controls[1].controls])
+            self.assertEqual(d.content.controls[1].controls[-1].value, "Badge: Not Yet Earned")
             self.assertEqual(before, (view.selected_point, view.selected_ids, view.zoom_factor))
             view.update_progress(Progress(frozenset({"cortondo"}),1))
             await view.story_hotspots["cortondo"].on_click(None)
-            self.assertEqual(page.show_dialog.call_args.args[0].content.content.controls[-1].value, "Badge: Earned")
+            self.assertEqual(view.detail_layer.controls[1].content.content.controls[1].controls[-1].value, "Badge: Earned")
             view.update_progress(Progress())
             await view.story_hotspots["cortondo"].on_click(None)
-            self.assertEqual(page.show_dialog.call_args.args[0].content.content.controls[-1].value, "Badge: Not Yet Earned")
+            self.assertEqual(view.detail_layer.controls[1].content.content.controls[1].controls[-1].value, "Badge: Not Yet Earned")
             view.filter_id="items"; view._refresh()
             self.assertFalse(view.visible_marker_controls)
             self.assertEqual(len(view.story_hotspots),19)
             await view.story_hotspots["pokemon_league"].on_click(None)
-            d = page.show_dialog.call_args.args[0]
-            self.assertEqual(d.title.value, "Pokémon League")
-            self.assertEqual([x.controls[1].controls[0].value for x in d.content.content.controls[:-1]],
+            d = view.detail_layer.controls[1].content
+            self.assertEqual(d.content.controls[0].value, "Pokémon League")
+            self.assertEqual([x.controls[1].controls[0].value for x in d.content.controls[1].controls[:-1]],
                              ["Rika", "Poppy", "Larry", "Hassel", "Geeta"])
             await view._expand(None)
             large = page.show_dialog.call_args.args[0].content.content.controls[0].controls[-1].on_click.__self__

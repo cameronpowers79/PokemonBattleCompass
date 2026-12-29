@@ -26,6 +26,7 @@ class PaldeaJourneyView(MyJourneyView):
                                         [r for r in self.pokemon_catalog if not r.get("transfer_only")], self.items)
         self.map_view = None
         self.map_card = None
+        self._current_map_ids = frozenset()
         self.journey_status = journey_status
         self._reload_planner_dependencies()
 
@@ -89,7 +90,8 @@ class PaldeaJourneyView(MyJourneyView):
         if self.map_view is None:
             self.map_view = PaldeaMap(self.page, catalog=self.catalog,
                                       objectives=self._pending_objectives(), progress=Progress.from_state(self.app_state),
-                                      on_objective_selected=self._map_objective_selected)
+                                      on_objective_selected=self._map_objective_selected,
+                                      current_objective_ids=self._current_map_ids)
         else:
             self._refresh_visible_map_markers()
         if self.map_card is None:
@@ -103,13 +105,24 @@ class PaldeaJourneyView(MyJourneyView):
             return
         previous = self._selected_map_objective_id or ""
         self._selected_map_objective_id = objective_id
+        changed = []
         for key, selected in ((previous, False), (objective_id, True)):
             for row in self._objective_row_containers.get(key, []):
                 row.bgcolor = self._selected_row_color(selected)
                 row.border = self._selected_row_border(selected)
+                changed.append(row)
             for row in self._objective_data_rows.get(key, []):
                 row.color = ft.Colors.with_opacity(0.16, PRIMARY_BLUE) if selected else None
-        self.page.update()
+                changed.append(row)
+        if changed:
+            self.page.update(*changed)
+
+    def _current_objective_ids(self):
+        ids = super()._current_objective_ids()
+        # This is called when the actual Current Objectives card is built.
+        # Reuse the exact six displayed priorities for the map filter.
+        self._current_map_ids = frozenset(ids)
+        return ids
 
     def _build_current_objectives_card(self):
         card = super()._build_current_objectives_card()
@@ -167,7 +180,8 @@ class PaldeaJourneyView(MyJourneyView):
             self._selected_map_objective_id = None
             self.map_view.selected_ids = frozenset()
             self.map_view.selected_point = None
-        self.map_view.update_progress(Progress.from_state(self.app_state))
+        self.map_view.update_progress(Progress.from_state(self.app_state),
+                                      current_objective_ids=self._current_map_ids)
 
     async def _pulse_selected_markers(self):
         """Pulse the visible selected objective without touching the camera."""

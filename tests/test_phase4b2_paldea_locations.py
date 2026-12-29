@@ -68,7 +68,7 @@ def test_level_ranges_are_local_and_unknowns_stay_unknown():
     assert registry.require("Los Platos").level_range == (3, 8)
     assert registry.require("West Province Area Three").level_range == (28, 31)
     assert registry.require("Glaseado Mountain").level_range == (36, 50)
-    assert registry.require("South Province Area One").level_range is None
+    assert registry.require("South Province Area One").level_range == (3, 8)
     assert registry.require("South Province").level_range is None
     cavern = registry.require("Alfornada Cavern")
     assert cavern.parent_id == "south_province_area_six"
