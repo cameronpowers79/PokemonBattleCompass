@@ -12463,8 +12463,8 @@
         "location_detail": "Confirmed regional TM location; exact pickup and route unverified.",
         "source_url": "https://bulbapedia.bulbagarden.net/wiki/List_of_TMs_in_Pok%C3%A9mon_Scarlet_and_Violet",
         "required_gym_badges": 0,
-        "traversal_verified": false,
-        "required_traversal": [],
+        "traversal_verified": true,
+        "required_traversal": ["high_jump"],
         "id": "tm059_zen_headbutt_sv_1"
       }
     ],
